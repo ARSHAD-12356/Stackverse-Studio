@@ -1,0 +1,543 @@
+/* Maison Neue New */
+@font-face {
+    font-family: 'Maison Neue New';
+    src: url('../fonts/maisoneue/MaisonNeue-Book.woff2') format('woff2'),
+        url('../fonts/maisoneue/MaisonNeue-Book.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Maison Neue */
+
+/*Font-face Maison Neue*/
+@font-face {
+    font-family: 'Maison Neue';
+    src: url('../fonts/maison/MaisonNeue-Medium.woff2') format('woff2'),
+        url('../fonts/maison/MaisonNeue-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Maison Neue';
+    src: url('../fonts/maison/MaisonNeue-Bold.woff2') format('woff2'),
+        url('../fonts/maison/MaisonNeue-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Maison Neue';
+    src: url('../fonts/maison/MaisonNeue-Book.woff2') format('woff2'),
+        url('../fonts/maison/MaisonNeue-Book.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'Maison Neue';
+    src: url('../fonts/maison/MaisonNeue-Demi.woff2') format('woff2'),
+        url('../fonts/maison/MaisonNeue-Demi.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+}
+
+body.nsb{
+text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Maison Neue New', sans-serif;
+}
+body.nsb h1, 
+body.nsb h2, 
+body.nsb h3, 
+body.nsb h4, 
+body.nsb h5, 
+body.nsb h6, 
+body.nsb p{
+    font-family: 'Maison Neue New', sans-serif;
+}
+@media (min-width: 992px) {
+.nbs_container .ns-nav-wrapper a{
+padding-left: .5rem;
+padding-right: .5rem;
+line-height: 1;
+    letter-spacing: normal;
+}
+}
+@media (min-width: 1300px) {
+    /* .nbs_container {
+        max-width: 1230px;
+    }
+
+    html {
+        font-size: 143%;
+    } */
+}
+
+@media (min-width: 1400px) {
+    /* .nbs_container {
+        max-width: 1320px;
+    } */
+
+    /* html {
+        font-size: 143%;
+    } */
+}
+
+@media (min-width: 2000px) {
+.nbs_container .quote-slider-wrapper .quote-text-wrap ,.nbs_container .quote-slider-wrapper .ph-content {
+    padding-right: 10px;
+}
+    .nbs_container {
+        max-width: 1900px;
+    }
+
+    html {
+        font-size: 143%;
+    }
+    .nbs_container{
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .ns_section.nbs_container{
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+    .home .nbs_container .logo-wrapper a{
+        max-width: unset;
+        width: 10.625rem;
+    }
+    .nbs_container .logo-wrapper{
+        max-width: 250px;
+padding: .3125rem 0;
+    }
+    .nbs_container .ns-nav-wrapper a{
+        font-size: 1.1875rem;
+    }
+    .nbs_container.ns_banner.ns_section .git a{
+        margin-left: 28rem;
+        font-size: 1.1875rem;
+        max-width: 235px;
+    }
+    .nbs_container.ns_banner.ns_section .git span{
+        font-size: 1.1875rem;
+    }
+    .nbs_container.ns_banner p{
+        font-size: 1.2188rem;
+        line-height: 1.64;
+        max-width: 35rem;
+    }
+    .nbs_container .olive-content{
+        font-size: 1.2188rem;
+        line-height: 1.64;
+        max-width: 35rem;
+        padding-left: 0px !important;
+    }
+    .nbs_container .olive-content p{
+        font-size: 1.125rem;
+        line-height: 1.25;
+        color: #808080;
+    }
+    .nbs_container .olive-content {
+        max-width: 28rem;
+        margin-right: 0px !important;
+        margin-left: auto;
+    }
+    
+    .nbs_container .olive-content h3{
+        font-size: 2.5rem;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-bottom: 3.4375rem;
+    }
+    .nbs_container h2{
+        font-size: 3.75rem;
+    line-height: 1;
+    }
+    .nbs_container .ta-partner-subtitle{
+        font-size: 1.125rem;
+    line-height: 1.25;
+    }
+    .nbs_container .ta-partner-haeding{
+        max-width: 48.75rem;
+    }
+    .nbs_container #pf-image-slider .swiper-slide-inner{
+        width: 77%;
+    }
+    .nbs_container  .ns_ind_left iframe{
+        /* width: 100% !important; */
+    }
+    .nbs_service  .pt-img{
+        padding-left: 10%;
+        width: 59vw;
+    }
+    .nbs_service  .at.onview{
+        max-width: 700px;
+    }
+    .nsb_awards img.point_star{
+        left: 32% !important;
+    }
+    .nsb_awards p.aw_fixed{
+        padding-left: 0px;
+            font-size: 2.5rem;
+            color: #0f1013;
+            max-width: 43.125rem;
+            width: 2000px;
+            margin: 0 auto;
+            margin-left: 15rem;
+    }
+    .nsb_awards h3{
+        font-size: 3.75rem;
+    line-height: 1;
+    color: #0f1013;
+    /* margin-top: 3.4375rem; */
+    }
+    .nsb_awards .philosophie .point{
+        padding: 160px 75px 0px 75px;
+    }
+    .nsb_awards .aw_indicator_left{
+        padding-top: 110px;
+    }
+    .footer-contact.nbs_container .ns_section{
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+    }
+.nbs_container.ns_header .heaer-inner{
+padding: 1rem 0px;
+}
+.ns_banner.nbs_container h1{
+font-size: 3.625rem;
+    color: #0f1013;
+    line-height: 1.2;
+max-width: 740px;
+margin-bottom: 1rem;
+}
+.ns_banner.nbs_container{
+padding: 2rem 0;
+}
+.nsb_awards .point img:first-child {
+    width: 650px !important;
+}
+
+.home .nsb_awards img.point_star {
+    right: unset !important;
+    left: 14rem !important;
+    width: 8rem !important;
+    bottom: -6.5rem !important;
+}
+.nsb_awards .point_wrap {
+    transform: translateX(-10rem);
+}
+.nbs_container .pf-text-wrap p {
+    font-size: 1.125rem !important;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: normal;
+    color: #8f8f8f;
+}
+
+.nbs_container .ns_single_713 p span {
+    display: block !important;
+    margin-top: 1rem;
+}
+.nbs_container .pf-text-wrap p.small-text {
+    font-size: 0.938rem !important;
+}
+.nbs_container h3 {
+    font-size: 3.75rem;
+    line-height: 1;
+    color: #0F1013;
+    margin-bottom: 6.25rem;
+}
+.nbs_container .ns_creative>p, .nbs_container .ns_technical>p {
+    font-size: 1.125rem;
+    color: #808080;
+    border-bottom: 0.0625rem solid #D0D3D6;
+    margin-bottom: 2.8125rem;
+    padding-bottom: 1.875rem;
+}
+.nbs_container .ns_creative li, .nbs_container .ns_technical li {
+    font-size: 1.125rem;
+    color: #0F1013;
+}
+.nbs_container .ns_ind_left {
+    justify-content: flex-start;
+}
+.nbs_container h2.ta-partner-title {
+    margin-bottom: 3.4375rem;
+}
+.nbs_container+.ta-partner-slider-container {
+    transition: all .5s linear;
+}
+.nbs_container .ta-partner-item img {
+    height: 3rem !important;
+    width: auto !important;
+}
+
+.nbs_container .ta-partner-item {
+    width: 600px;
+}
+.ta-partner-item img {
+    height: 3rem !important;
+    width: auto !important;
+}
+
+.ta-partner-item {
+    width: 600px;
+}
+
+.nbs_service .pt .at h3 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 3.5rem;
+}
+
+.nbs_service .pt .at h3+p {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+
+.nbs_service .git span {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+
+.nbs_service .git a {
+    max-width: 221px;
+}
+.nbs_container .quote-slider-wrapper {
+    max-width: 35vw;
+}
+
+.nbs_container .quote-text-wrap h3 {
+    margin-bottom: 2.5rem;
+}
+
+.nbs_container .quote-text-wrap p {
+    font-size: 1.125rem;
+    line-height: 1.2;
+}
+.nbs_container .ph-head h5 {
+    font-size: 1.125rem;
+    min-width: 200px;
+}
+.nbs_container .our-philosophy .image-slider-wrapper {
+    transform: unset;
+    min-height: 70vh;
+}
+
+.nbs_container .our-philosophy .image-slider-wrapper .image-slider {
+    height: 86vh;
+}
+.nbs_container .make-it-easy-inner p {
+    font-size: 1.125rem;
+    line-height: 1.25;
+    letter-spacing: normal;
+    max-width: 100%;
+    margin-bottom: 1.5625rem;
+}
+
+.home .nbs_container .make-it-easy-inner .answer:last-child {
+    max-width: 100%;
+    /* line-height: normal; */
+    line-height: 1.25;
+    font-size: 1.125rem;
+    padding-top: 4rem;
+}
+
+.nbs_container .tc_section>p {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+
+.nsb .ta-black {
+    font-weight: 700;
+}
+
+.make-it-easy.nbs_container {
+    margin-bottom: 100px;
+}
+.nbs_container.industries_heading h2, .nbs_container.industries_heading p {
+    max-width: 55.62rem;
+}
+
+
+.nbs_container.industries_heading p {
+    font-size: 1.219rem;
+    color: #808080;
+    line-height: 1.2;
+}
+
+.nbs_container.industries_heading h2 {
+    margin-bottom: 3.625rem;
+}
+
+nbs_industries_home .question {
+    font-size: 3.125rem;
+    padding: 3.125rem 0px;
+}
+
+.nbs_industries_home .answer {
+    font-size: 1.215rem;
+    line-height: 1.2;
+    max-width: 100%;
+}
+
+.nbs_industries_home .industry_single::before {
+    top: 90px;
+}
+.nbs_industries_home .ta-many-more-text{
+font-size: 1.219rem;
+line-height: 1.2;
+}
+.nbs_philosophy h3 {
+    font-size: 6.25rem;
+    line-height: 1;
+}
+
+.nbs_philosophy p {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+.nbs_philosophy .image-slider{
+height: 90vh;}
+.nbs_projects h4 {
+    font-size: 3.75rem;
+    line-height: 1;
+    max-width: 1170px;
+}
+
+.nbs_projects p {
+    font-size: 1.125rem;
+    line-height: 1.23;
+}
+
+.nbs_container h2.touch-heading {
+    font-size: 3.75rem;
+}
+
+.nbs_container .touch-para p {
+    font-size: 1.125rem;
+    line-height: 1.25;
+}
+
+.nsb .footer-logo img {
+     /* shn css off */
+
+    /* max-width: 10.5rem; */
+}
+
+.nsb .footer-email a {
+    /* shn css off */
+
+    /* font-size: 3.75rem;
+    line-height: 1; */
+}
+
+.nsb .footer-social a {
+        /* shn css off */
+
+    /* font-size: 1.125rem; */
+}
+
+.nsb .ta-footer h6 {
+            /* shn css off */
+
+    /* font-size: 1.125rem;
+    margin-bottom: 2.8125rem; */
+}
+
+.our-philosophy.nbs_container .image-slider {
+    height: 85vh;
+}
+
+.our-philosophy.nbs_container .our-philosophy .image-slider-wrapper {
+    min-height: 85vh;
+}
+
+.nsb .ta-footer a {
+        /* shn css off */
+
+    /* font-size: 1.125rem;
+    line-height: 1.25; */
+}
+
+.nsb .ta-copyright p {
+            /* shn css off */
+
+    /* font-size: 0.875rem; */
+}
+section.our-philosophy.nbs_container.ns_section.mt-200.mb-100.ph .ph-control {
+    bottom: 15vh;
+}
+.nbs_philosophy .ipad-slider.ph-inner>div {min-height: 90vh;}
+}
+
+@media (max-width: 1199px) {
+    /* html {
+        font-size: 84%;
+    } */
+}
+
+
+
+
+/* common footer fix shn */
+
+header,
+footer,
+#the_footer{
+    letter-spacing: normal!important;
+    font-family: 'Maison Neue', sans-serif!important;
+    font-weight: 400!important;
+}
+
+.footer-logo{
+    font-size: 0px!important;
+}
+.footer-logo img{
+    display: block!important;
+}
+.footer-contact-inner{
+    padding-top: 50px!important;
+}
+.footer-wdget-title{
+    line-height: 24px!important;
+    font-family: 'Maison Neue', sans-serif!important;
+    margin-top: 0!important;
+}
+.footer-widget-link li{
+    font-size: 24px!important;
+}
+.footer-widget-link li a{
+    line-height: 18px!important;
+    font-family: 'Maison Neue', sans-serif!important;
+}
+.footer-social a{
+    font-size: 23px!important;
+    color: #000000!important;
+    font-family: 'Maison Neue', sans-serif!important;
+}
+.footer-social a:hover{
+    color: #808080!important;
+}
+.ta-social{
+    line-height: 1.75!important;
+}
+.footer-widget-link li:hover a {
+    text-decoration: underline!important;
+}
+.footer-widget.ta-copyright p{
+    margin: 0!important;
+    font-size: 14px!important;
+    line-height: 27px!important;
+    font-family: 'Maison Neue', sans-serif!important;
+}
