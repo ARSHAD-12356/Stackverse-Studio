@@ -1,0 +1,14 @@
+/* Placeholder for pages whose design is still to come. */
+.inner-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 12rem 0 6rem;
+}
+
+.inner-page h1 {
+  font-size: clamp(2.5rem, 6.6vw, 6.18rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-black);
+}

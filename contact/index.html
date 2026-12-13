@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add('tl-js','tl-is-intro');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Stackverse Studio</title>
+  <link rel="shortcut icon" href="/assets/images/stackverse-icon.png" type="image/png">
+  <link rel="preload" href="/assets/images/cockpit.webp" as="image" media="(min-aspect-ratio: 4/5)">
+  <link rel="preload" href="/assets/images/cockpit-portrait.webp" as="image" media="(max-aspect-ratio: 4/5)">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/short-viewport.css">
+  <link rel="stylesheet" href="/css/contact/page.css">
+  <link rel="stylesheet" href="/css/contact/new-contact.css">
+  <script>page_mode="menu_blur";</script>
+</head>
+<body class="contact dark-header-two">
+  <!--site-header-->
+<main class="tl-contact-outer-stage" id="contactWrapper">
+
+        <!-- Deep space: the Earth video, with code-drawn stars above it -->
+        <div class="tl-space" aria-hidden="true">
+        <div class="tl-earth">
+            <div class="tl-earth__media">
+            <video class="tl-earth__video" autoplay="" muted="" loop="" playsinline="" preload="auto" disablepictureinpicture="" tabindex="-1"></video>
+            <canvas class="tl-earth__still"></canvas>
+            <div class="tl-earth__bloom"></div>
+            </div>
+        </div>
+        <div class="tl-space__dim"></div>
+        <canvas class="tl-stars"></canvas>
+        </div>
+
+        <!-- Contact form: revealed as the Earth sinks away -->
+        <div class="tl-contact-inner">
+            <form class="tl-contact-form" action="#" method="POST" id="form71three">
+
+                <!-- Spam Honeypot -->
+                <input type="checkbox" name="botcheck" style="display: none;">
+
+                <h1 class="tl-contact-title">The right work starts here</h1>
+
+                <label class="tl-field">
+                    <span class="tl-visually-hidden">Name</span>
+                    <input class="tl-field__input" type="text" name="name" placeholder="Name*" autocomplete="name" required="">
+                </label>
+                <label class="tl-field">
+                    <span class="tl-visually-hidden">Email</span>
+                    <input class="tl-field__input" type="email" name="email" placeholder="Email*" autocomplete="email" inputmode="email" required="">
+                </label>
+                <label class="tl-field">
+                    <span class="tl-visually-hidden">Phone (required)</span>
+                    <input class="tl-field__input" type="tel" name="phone" placeholder="Phone*" autocomplete="tel" inputmode="tel" required="">
+                </label>
+                <label class="tl-field">
+                    <span class="tl-visually-hidden">Project details (scope, budget, timeline)</span>
+                    <textarea class="tl-field__input tl-field__input--area" name="details" rows="3" placeholder="Project details (scope, budget, timeline)*" required=""></textarea>
+                </label>
+
+                <div class="tl-section-btn">
+                    <button type="submit">
+                        <p>Send Inquiry</p>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 17L17 7M17 17V7H7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!-- Form: UI only for now (backend will be connected later) -->
+        <script>
+          (function () {
+            var form = document.getElementById("form71three");
+            if (!form) return;
+            form.addEventListener("submit", function (e) {
+              e.preventDefault();
+              if (!form.checkValidity()) { form.reportValidity(); return; }
+              var btn = form.querySelector('button[type="submit"]');
+              var txt = btn ? btn.querySelector("p") : null;
+              if (btn) { btn.disabled = true; btn.style.opacity = "0.6"; btn.style.cursor = "not-allowed"; }
+              if (txt) txt.textContent = "Sending...";
+              setTimeout(function () {
+                if (txt) txt.textContent = "Thank you!";
+                setTimeout(function () {
+                  form.reset();
+                  if (btn) { btn.disabled = false; btn.style.opacity = ""; btn.style.cursor = ""; }
+                  if (txt) txt.textContent = "Send Inquiry";
+                }, 2000);
+              }, 800);
+            });
+          })();
+        </script>
+
+
+        <div class="tl-stage__tail" aria-hidden="true"></div>
+
+        <!-- Foreground: the cupola (its windows are transparent), which zooms past the camera. -->
+        <div class="tl-fg">
+        <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="/assets/images/cockpit-portrait.webp" width="1536" height="1920">
+            <img class="tl-fg__cockpit" src="/assets/images/cockpit.webp" width="2880" height="1920" alt="" fetchpriority="high">
+        </picture>
+
+        <!-- NOT shown, and not the page's heading (that now sits with the form, above).
+            The fly-through was tuned while this headline flew past with the cupola, and
+            on wide screens its boxes — not the porthole — decide how far the zoom runs
+            and when the form may open. It is kept, invisible, purely as that ruler, so
+            the cupola's motion stays exactly as it was. See zoomGeometry() in script.js. -->
+        <div class="tl-hero-title" aria-hidden="true">
+            <span class="tl-hero-title__block tl-hero-title__block--a">
+            <span class="tl-hero-title__line">The</span>
+            <span class="tl-hero-title__line">right work</span>
+            </span>
+            <span class="tl-hero-title__block tl-hero-title__block--b">
+            <span class="tl-hero-title__line">starts</span>
+            <span class="tl-hero-title__line">here</span>
+            </span>
+        </div>
+        </div>
+
+        <!-- Shown only in the cockpit a visitor has scrolled BACK to — never on the first run. -->
+        <div class="tl-scroll-cue" aria-hidden="true">
+        <span class="tl-scroll-cue__label">Scroll to continue</span>
+        <svg class="tl-scroll-cue__chevron" width="18" height="12" viewBox="-2 -2 18 12" fill="none" focusable="false">
+            <path d="M1 1l6 6 6-6" stroke="rgba(0,0,0,0.35)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        </div>
+
+        <div class="tl-stage__veil" aria-hidden="true"></div>
+    </main>
+  <div id="page-footer" style="display: contents"></div>
+
+  <!-- Shared header + footer + Lenis -->
+  <script type="module" src="/js/page.js"></script>
+  <!-- jQuery, imagesLoaded, GSAP + SplitText + ScrollTrigger, Splitting as globals; Lenis held during the intro -->
+  <script type="module" src="/js/contact/main.js"></script>
+  <!-- Reference script: classic + deferred so it runs after the modules above, in order -->
+  <script src="/js/contact/new-contact.js" defer></script>
+</body>
+</html>

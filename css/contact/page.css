@@ -1,0 +1,16 @@
+/* Contact page: white header over the black space stage (body.dark-header-two),
+   same treatment as /about. */
+.dark-header-two .black-logo { display: none; }
+.dark-header-two .white-logo { display: block; }
+.dark-header-two .header-nav > ul > li > a,
+.dark-header-two .header-sub-menu a,
+.dark-header-two .header-nav ul li a:hover,
+.dark-header-two .mobile-hamburger { color: var(--color-white); }
+.dark-header-two .header-nav ul li a::after { background: var(--color-primary-light); }
+.dark-header-two .header-nav ul li a span { border-color: var(--color-white); }
+.dark-header-two .header-nav ul li a:hover span { color: var(--color-white); border-color: var(--color-white); }
+.dark-header-two header :focus-visible { outline-color: var(--color-primary-light); }
+
+/* The stage is a full-screen scene and the form leaves --tl-header-h of room for the header,
+   so the header sits over it (as .absolute-header does on the other pages). */
+body.contact header { position: absolute; top: 0; width: 100%; }

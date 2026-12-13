@@ -1,0 +1,11 @@
+/* Short viewports. Loaded last: in the original these rules sit at the end of new-home.css and win the cascade. */
+@media (max-height: 650px) {
+  .tl-banner-description { font-size: 1rem; }
+
+  .tl-section-headline-two,
+  .tl-banner-headline,
+  .tl-section-headline-one { font-size: 2.2rem !important; }
+
+  .tl-banner-bottom { margin-top: 30px; }
+  .tl-site-footer { height: 105vh; }
+}

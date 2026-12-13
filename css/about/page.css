@@ -1,0 +1,17 @@
+/* About page: white header over the dark hero sky (body.dark-header-two),
+   same treatment as .dark-hero on /design-development. */
+.dark-header-two .black-logo { display: none; }
+.dark-header-two .white-logo { display: block; }
+.dark-header-two .header-nav > ul > li > a,
+.dark-header-two .header-sub-menu a,
+.dark-header-two .header-nav ul li a:hover,
+.dark-header-two .mobile-hamburger { color: var(--color-white); }
+.dark-header-two .header-nav ul li a::after { background: var(--color-primary-light); }
+.dark-header-two .header-nav ul li a span { border-color: var(--color-white); }
+.dark-header-two .header-nav ul li a:hover span { color: var(--color-white); border-color: var(--color-white); }
+.dark-header-two header :focus-visible { outline-color: var(--color-primary-light); }
+
+/* "Close to the work" starts with a 20vw column gap (set by new-about.js), so the heading
+   is wider than the screen until it closes, which made the page scroll sideways.
+   clip (not hidden) keeps the pins and position:fixed marquee working. */
+body.about main { overflow-x: clip; }

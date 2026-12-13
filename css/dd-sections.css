@@ -1,0 +1,233 @@
+/* /design-development: sections below the hero (tile grid). Sizes are desktop at 1440px,
+   scaled with the viewport via clamp(). Breakpoints: 768 / 1024 / 1280. */
+:root {
+  --font-accent: 'Apparel It', Georgia, serif;
+  --dd-divider: rgb(167, 167, 167);
+}
+
+/* ===== 1. "Everything required to build the right website." ===== */
+.build-right-website {
+  position: relative;
+  background: #fff;
+  color: #000;
+  padding: clamp(72px, 6.67vw, 128px) 0 clamp(64px, 8vw, 128px);
+}
+
+.build-right-website .tl-section-headline-two {
+  max-width: 13.4em;                               /* breaks after "build", as on the live site */
+  font-size: clamp(2.25rem, 4.5vw, 7rem);          /* ~86px at 1920, matches the live site */
+  line-height: 1.2;
+  font-weight: 400;
+  color: #000;
+}
+
+/* Full-bleed list: rows and dividers run edge to edge; text lines up with the container. */
+.right-website-list-wrapper {
+  --row-pad-x: 2.5rem;                             /* same as .tl-base-container */
+  position: relative;
+  isolation: isolate;                              /* keep the band's blend inside the list */
+  background: #fff;                                /* the band blends against this */
+  width: 100%;
+  margin-top: clamp(56px, 6.5vw, 128px);
+}
+
+.single-website-build-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 32px;
+  padding: clamp(22px, 1.95vw, 44px) var(--row-pad-x);  /* row ~165px tall at 1907, as live */
+}
+
+.single-website-build-content.build-content-border { border-bottom: 0.8px solid var(--dd-divider); }
+
+.single-website-build-content h3,
+.single-website-build-content p {
+  font-size: clamp(1.125rem, 1.57vw, 2.125rem);    /* ~30px at 1920, matches the live site */
+  line-height: 1.5;
+  font-weight: 400;
+  color: #000;
+}
+
+/* Description column starts at ~53.3% of the row width (live site: 1017px of 1907).
+   flex-basis % is of the content box, so add the side padding back before taking 53.3%. */
+.single-website-build-content h3 { flex: 0 0 calc((100% + 2 * var(--row-pad-x)) * 0.533 - var(--row-pad-x) - 32px); }
+.single-website-build-content p { flex: 1 1 0; min-width: 0; }
+
+/* White band over the active row; `difference` inverts it to black with white text. */
+.moving-building-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #fff;
+  mix-blend-mode: difference;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .single-website-build-content h3 { flex-basis: calc((100% + 2 * var(--row-pad-x)) * 0.45 - var(--row-pad-x) - 32px); }
+}
+
+@media (max-width: 767px) {
+  .right-website-list-wrapper { --row-pad-x: 20px; margin-top: 40px; }
+  .single-website-build-content { flex-direction: column; gap: 8px; padding: 22px var(--row-pad-x); }
+  .single-website-build-content h3,
+  .single-website-build-content p { width: auto; max-width: none; flex: none; }
+  .single-website-build-content h3 { font-weight: 500; }
+  .single-website-build-content p { font-size: 1rem; line-height: 1.5; }
+}
+
+/* ===== 3. STICKY PROJECTS =====
+   Measured on the live page at 1440x820; vw values reproduce those sizes and scale with
+   the viewport like the rest of the page. The stage is one viewport tall and gets pinned. */
+.tl-sticky-projects {
+  position: relative;
+  background: #fff;
+  color: #000;
+  padding: 80px 0;
+  overflow-x: clip;                                /* media stack enters from -100vw */
+}
+
+.sticky-project-animation {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  padding: 32px 0;
+  box-sizing: border-box;
+}
+
+.sticky-project-inner {
+  display: flex;
+  gap: 4vw;                                        /* 57.6px */
+  height: 100%;
+}
+
+.sticky-left-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sticky-project-main-title { margin-bottom: 32px; }
+.sticky-project-main-title h3 {
+  max-width: 44.45vw;                              /* 640px */
+  margin-left: 2.5rem;                             /* lines up with .tl-base-container */
+  font-size: clamp(1.5rem, 2.78vw, 3.5rem);        /* 40px */
+  line-height: 1.2;                                /* 48px */
+  font-weight: 400;
+  color: #000;
+}
+
+.sticky-project-media-stack {
+  position: relative;
+  flex: 0 0 auto;
+  height: calc(100vh - 192px);                     /* 628px at 820 */
+  margin-bottom: 64px;
+}
+
+.project-media { position: absolute; inset: 0; }
+.project-media > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sticky-zaraled-project { opacity: 0; }            /* JS fades it in over the Falafel media */
+
+.dd-zara-right {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.zara-img,
+.zara-video {
+  width: 15.83vw;                                  /* 228px */
+  aspect-ratio: 228 / 435;
+}
+
+.zara-img img,
+.zara-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.sticky-right {
+  position: relative;
+  flex: 0 0 30vw;                                  /* 432px */
+  margin-right: 4.45vw;                            /* 64px */
+  overflow: hidden;
+}
+
+/* Both text blocks sit in the same box, aligned to its bottom. */
+.sticky-project-right-scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sticky-content-scroll h2 {
+  font-size: clamp(1.5rem, 2.78vw, 3.5rem);        /* 40px */
+  line-height: 1.3;                                /* 52px */
+  font-weight: 400;
+  color: #000;
+}
+
+.sticky-content-scroll p {
+  margin: 30px 0;
+  font-size: clamp(1rem, 1.25vw, 1.5rem);          /* 18px */
+  line-height: 1.3;                                /* 23.4px */
+  color: #000;
+}
+
+.sticky-content-scroll .tl-simple-btn { padding-bottom: 3px; }
+
+/* Reduced motion: no pin; show both projects' text, Falafel media only. */
+.tl-sticky-projects.dd-static .sticky-project-right-scroll { position: static; display: block; margin-top: 32px; }
+.tl-sticky-projects.dd-static .sticky-right { overflow: visible; }
+.tl-sticky-projects.dd-static .sticky-project-animation { height: auto; }
+
+@media (max-width: 768px) {
+  .tl-sticky-projects { padding: 48px 0; }
+
+  .sticky-project-inner { flex-direction: column; gap: 0; }
+
+  .sticky-left-wrapper {
+    flex: 0 0 58%;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .sticky-project-main-title { margin-bottom: 0; }
+  .sticky-project-main-title h3 {
+    max-width: none;
+    margin-left: 16px;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .sticky-project-media-stack { flex: 1 1 0; height: auto; min-height: 0; margin-bottom: 0; }
+  .dd-zara-right { margin: 0 35px; }
+  .zara-img,
+  .zara-video { width: auto; max-width: none; height: 76%; }
+
+  .sticky-right { flex: 1 1 auto; max-width: none; margin-right: 0; }
+  .sticky-content-scroll { padding: 0 20px; }
+  .sticky-content-scroll h2 { font-size: 24px; line-height: 1.3; }
+  .sticky-content-scroll p { margin: 16px 0; font-size: 16px; line-height: 1.3; }
+}

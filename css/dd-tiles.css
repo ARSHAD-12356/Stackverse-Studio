@@ -1,0 +1,76 @@
+/* /design-development, section after the hero: 48 tiles (6 x 8) that fly in on scroll,
+   merge into one face at the midpoint, then drift out the other way (js/dd-tiles.js). */
+.tl-3d-dd-hero-content {
+  --perspective: 1000px;
+  --grid-inner-scale: 0.5;
+  --grid-columns: 6;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  padding: 12vh 2.5rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  overflow: clip;
+  perspective: var(--perspective);
+  perspective-origin: 50% 50%;
+}
+
+/* The grid: one 9:8 image cut into 6 x 8 tiles of 3:2, no gaps so they join seamlessly. */
+.grid-wrap {
+  position: relative;
+  z-index: 1;
+  /* Layout height ~ one viewport (image is 9:8); the merge scale fits it exactly. */
+  width: min(100%, calc(100vh * 9 / 8));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: 0;
+  transform-style: preserve-3d;
+}
+
+.grid__item {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: -0.5px; /* 1px overlap hides anti-aliased seams between 3D tiles at the merge */
+  overflow: hidden;
+}
+
+/* Inner is 1 / scale the size of the tile; at scale .5 it fills the tile exactly. */
+.grid__item-inner {
+  position: absolute;
+  width: calc(100% / var(--grid-inner-scale));
+  height: calc(100% / var(--grid-inner-scale));
+  left: calc((100% - 100% / var(--grid-inner-scale)) / 2);
+  top: calc((100% - 100% / var(--grid-inner-scale)) / 2);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.grid__item-inner video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hidden until the scroll timeline takes over (avoids a flash of the flat grid). */
+.tl-3d-dd-hero-content.init-3d .grid { opacity: 0; }
+
+@media (max-width: 767px) {
+  .tl-3d-dd-hero-content {
+    padding: 5rem 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-3d-dd-hero-content .grid { opacity: 1; }
+  .grid__item-inner { transform: scale(var(--grid-inner-scale)); }
+}

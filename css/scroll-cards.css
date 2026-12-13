@@ -1,0 +1,81 @@
+/* "We're a good fit if…" stacked 3D cards: ported from new-home.css. */
+
+.good-fit-cards {
+  padding: 0 0 3rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--color-bg-alt);
+}
+
+.tl-scroll-card-animation {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.good-fit-cards .tl-section-headline-one {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  transform-origin: center center;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tl-scroll-card-inner {
+  position: relative;
+  width: 100%;
+  max-width: 33.87rem;
+  height: 520px;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+.tl-single-scroll-card {
+  background-color: var(--color-black);
+  border-radius: 3.125rem;
+  padding: 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0px 15px 35px color-mix(in srgb, var(--color-black) 6%, transparent);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.tl-single-scroll-card img,
+.tl-single-scroll-card video {
+  border-radius: 2.81rem;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scroll-card-content h3 {
+  font-size: 2.31rem;
+  line-height: 1.3;
+  text-align: center;
+  padding: 4rem 1.25rem;
+  margin: 0;
+  color: var(--color-white);
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .scroll-card-content h3 {
+    font-size: 1.3rem;
+    padding: 2rem;
+  }
+}

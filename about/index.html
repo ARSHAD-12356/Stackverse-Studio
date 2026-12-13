@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Stackverse Studio</title>
+  <link rel="shortcut icon" href="/assets/images/stackverse-icon.png" type="image/png">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/short-viewport.css">
+  <link rel="stylesheet" href="/css/about/page.css">
+  <link rel="stylesheet" href="/css/about/new-about.css">
+  <script>page_mode="menu_blur";</script>
+</head>
+<body class="absolute-header about dark-header-two no-scroll">
+  <!--site-header-->
+  <main>
+<section class="about-hero" data-hero="">
+      <!-- Stage: everything the viewer sees. In the final 10% of the pin it eases upward until it moves
+          at exactly the page-scroll rate, so the pin release is velocity-continuous (see js/hero.js). -->
+      <div class="about-hero__stage" data-stage="">
+      <div class="about-hero__world" data-world="" aria-hidden="true">
+        <!-- 1 sky -->
+        <div class="about-hero-layer about-hero-layer--sky" data-layer="sky"></div>
+        <!-- Atmospheric particles — tiny distant light points, generated in js/hero.js, scroll-tied, behind every cloud layer -->
+        <svg class="about-hero-layer about-hero-layer--particles" data-layer="particles" viewBox="0 0 1440 700" aria-hidden="true">
+          <defs>
+            <radialGradient id="particle-warm"><stop offset="0" stop-color="#F6F0E4"></stop><stop offset="0.45" stop-color="#F6F0E4" stop-opacity="0.6"></stop><stop offset="1" stop-color="#F6F0E4" stop-opacity="0"></stop></radialGradient>
+            <radialGradient id="particle-cool"><stop offset="0" stop-color="#E6EEFB"></stop><stop offset="0.45" stop-color="#E6EEFB" stop-opacity="0.6"></stop><stop offset="1" stop-color="#E6EEFB" stop-opacity="0"></stop></radialGradient>
+          </defs>
+          <g data-particles-far=""></g>
+          <g data-particles-mid=""></g>
+          <g data-particles-near=""></g>
+        </svg>
+        <!-- One shooting star — thin fading trail + bright point, scroll-driven (js/hero.js), behind the cloud layers -->
+        <div class="about-hero-layer about-hero-layer--star" data-layer="star" aria-hidden="true">
+          <div class="star__streak"></div>
+          <div class="star__head"></div>
+        </div>
+        <!-- 2 clouds back layer -->
+        <div class="about-hero-layer about-hero-layer--clouds-back" data-layer="clouds-back">
+          <img class="cloud flip-y" src="/assets/images/new-about/cloud-white-a.webp" alt="" style="left:36px;top:0;width:915px;height:915px" decoding="async">
+          <img class="cloud flip-y" src="/assets/images/new-about/cloud-white-a.webp" alt="" style="left:253px;top:40px;width:915px;height:915px" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-white-b.webp" alt="" style="left:647px;top:0;width:1156px;height:1156px" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-white-b.webp" alt="" style="left:0;top:129px;width:1156px;height:1156px" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-white-b.webp" alt="" style="left:647px;top:105px;width:1156px;height:1156px" decoding="async">
+        </div>
+        <!-- 3 skyline silhouette (55%) -->
+        <div class="about-hero-layer about-hero-layer--skyline" data-layer="skyline">
+          <img class="tile" src="/assets/images/new-about/skyline-silhouette.webp" alt="" style="left:0;top:0.71px;width:721px;height:302.29px" decoding="async">
+          <img class="tile" src="/assets/images/new-about/skyline-silhouette.webp" alt="" style="left:721px;top:0.71px;width:721px;height:302.29px" decoding="async">
+          <div class="ground"></div>
+        </div>
+        <!-- 4 clouds front layer -->
+        <div class="about-hero-layer about-hero-layer--clouds-front" data-layer="clouds-front">
+          <img class="cloud" src="/assets/images/new-about/cloud-dark.webp" alt="" style="left:1019px;top:125px;width:915px;height:915px;opacity:.4" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-dark.webp" alt="" style="left:329px;top:110px;width:915px;height:915px;opacity:.4" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-dark.webp" alt="" style="left:0;top:118px;width:915px;height:915px;opacity:.4" decoding="async">
+          <img class="cloud" src="/assets/images/new-about/cloud-dark.webp" alt="" style="left:372px;top:78px;width:1156px;height:1156px;opacity:.4" decoding="async">
+          <img class="cloud rot-180" src="/assets/images/new-about/cloud-dark.webp" alt="" style="left:1396px;top:0;width:915px;height:915px" decoding="async">
+        </div>
+        <!-- Connected city world: 5 bottom – street · EST. 2012 · 6 top – buildings · 7 cloud right · 8 cloud left · Bridge
+            One shared parent so the street/buildings/bridge overlap stays pixel-aligned; the late camera push scales this group.
+            EST. 2012 lives here only for depth order (between street and buildings) and carries its own slower motion. -->
+        <div class="about-hero-layer about-hero-layer--city" data-layer="city">
+          <!-- White ground below the street's bottom edge: follows the street exactly, only ever seen during the exit ramp -->
+          <div class="about-hero-layer about-hero-layer--ground" aria-hidden="true"></div>
+          <div class="about-hero-layer about-hero-layer--street" data-layer="street">
+            <img src="/assets/images/new-about/street-2x.webp" srcset="/assets/images/new-about/street-1x.webp 1523w, /assets/images/new-about/street-2x.webp 3046w" sizes="1523px" alt="" fetchpriority="high">
+            <div class="shade"></div>
+          </div>
+          <p class="about-hero-layer about-hero-layer--est about-hero-text" data-layer="est">Est. 2012</p>
+          <div class="about-hero-layer about-hero-layer--buildings" data-layer="buildings">
+            <img src="/assets/images/new-about/buildings-2x.webp" srcset="/assets/images/new-about/buildings-1x.webp 1523w, /assets/images/new-about/buildings-2x.webp 3046w" sizes="1523px" alt="" fetchpriority="high">
+          </div>
+          <div class="about-hero-layer about-hero-layer--cloud-right" data-layer="cloud-right">
+            <img src="/assets/images/new-about/cloud-white-b.webp" alt="" decoding="async">
+          </div>
+          <div class="about-hero-layer about-hero-layer--cloud-left" data-layer="cloud-left">
+            <img class="flip-y" src="/assets/images/new-about/cloud-white-b.webp" alt="" decoding="async">
+          </div>
+          <div class="about-hero-layer about-hero-layer--bridge" data-layer="bridge">
+            <img src="/assets/images/new-about/bridge-2x.webp" srcset="/assets/images/new-about/bridge-1x.webp 1519w, /assets/images/new-about/bridge-2x.webp 3038w" sizes="1519px" alt="" fetchpriority="high">
+            <!-- Bridge light streaks: autonomous, randomized traffic powered by new-about.js -->
+            <div class="about-hero__trails" data-trails="" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="about-hero__copy" data-copy="">
+        <h1 class="about-hero__title">
+          <span class="line"><span class="line__inner" data-line="">Named after Houston’s</span></span>
+          <span class="line"><span class="line__inner" data-line="">original area code, 713. </span></span>
+        </h1>
+        <p class="about-hero__sub">
+          <span class="line"><span class="line__inner" data-line="">A close team. High standards. No room for average.</span></span>
+        </p>
+      </div>
+      </div>
+    </section>
+<section class="tl-staggered-grid-section shadow" data-bg="#fff" style="position: relative; z-index: 1;">
+      <div class="tl-stagger-grid">
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/1.webp" srcset="/assets/images/3d-grid-img/mobile/1.webp 480w, /assets/images/3d-grid-img/600/1.webp 600w, /assets/images/3d-grid-img/1.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/2.webp" srcset="/assets/images/3d-grid-img/mobile/2.webp 480w, /assets/images/3d-grid-img/600/2.webp 600w, /assets/images/3d-grid-img/2.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/3.webp" srcset="/assets/images/3d-grid-img/mobile/3.webp 480w, /assets/images/3d-grid-img/600/3.webp 600w, /assets/images/3d-grid-img/3.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/4.webp" srcset="/assets/images/3d-grid-img/mobile/4.webp 480w, /assets/images/3d-grid-img/600/4.webp 600w, /assets/images/3d-grid-img/4.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/5.webp" srcset="/assets/images/3d-grid-img/mobile/5.webp 480w, /assets/images/3d-grid-img/600/5.webp 600w, /assets/images/3d-grid-img/5.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/6.webp" srcset="/assets/images/3d-grid-img/mobile/6.webp 480w, /assets/images/3d-grid-img/600/6.webp 600w, /assets/images/3d-grid-img/6.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/7.webp" srcset="/assets/images/3d-grid-img/mobile/7.webp 480w, /assets/images/3d-grid-img/600/7.webp 600w, /assets/images/3d-grid-img/7.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/8.webp" srcset="/assets/images/3d-grid-img/mobile/8.webp 480w, /assets/images/3d-grid-img/600/8.webp 600w, /assets/images/3d-grid-img/8.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/9.webp" srcset="/assets/images/3d-grid-img/mobile/9.webp 480w, /assets/images/3d-grid-img/600/9.webp 600w, /assets/images/3d-grid-img/9.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/10.webp" srcset="/assets/images/3d-grid-img/mobile/10.webp 480w, /assets/images/3d-grid-img/600/10.webp 600w, /assets/images/3d-grid-img/10.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/11.webp" srcset="/assets/images/3d-grid-img/mobile/11.webp 480w, /assets/images/3d-grid-img/600/11.webp 600w, /assets/images/3d-grid-img/11.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/12.webp" srcset="/assets/images/3d-grid-img/mobile/12.webp 480w, /assets/images/3d-grid-img/600/12.webp 600w, /assets/images/3d-grid-img/12.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/13.webp" srcset="/assets/images/3d-grid-img/mobile/13.webp 480w, /assets/images/3d-grid-img/600/13.webp 600w, /assets/images/3d-grid-img/13.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/14.webp" srcset="/assets/images/3d-grid-img/mobile/14.webp 480w, /assets/images/3d-grid-img/600/14.webp 600w, /assets/images/3d-grid-img/14.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/15.webp" srcset="/assets/images/3d-grid-img/mobile/15.webp 480w, /assets/images/3d-grid-img/600/15.webp 600w, /assets/images/3d-grid-img/15.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/16.webp" srcset="/assets/images/3d-grid-img/mobile/16.webp 480w, /assets/images/3d-grid-img/600/16.webp 600w, /assets/images/3d-grid-img/16.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/17.webp" srcset="/assets/images/3d-grid-img/mobile/17.webp 480w, /assets/images/3d-grid-img/600/17.webp 600w, /assets/images/3d-grid-img/17.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/18.webp" srcset="/assets/images/3d-grid-img/mobile/18.webp 480w, /assets/images/3d-grid-img/600/18.webp 600w, /assets/images/3d-grid-img/18.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/19.webp" srcset="/assets/images/3d-grid-img/mobile/19.webp 480w, /assets/images/3d-grid-img/600/19.webp 600w, /assets/images/3d-grid-img/19.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/20.webp" srcset="/assets/images/3d-grid-img/mobile/20.webp 480w, /assets/images/3d-grid-img/600/20.webp 600w, /assets/images/3d-grid-img/20.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/21.webp" srcset="/assets/images/3d-grid-img/mobile/21.webp 480w, /assets/images/3d-grid-img/600/21.webp 600w, /assets/images/3d-grid-img/21.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/22.webp" srcset="/assets/images/3d-grid-img/mobile/22.webp 480w, /assets/images/3d-grid-img/600/22.webp 600w, /assets/images/3d-grid-img/22.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/23.webp" srcset="/assets/images/3d-grid-img/mobile/23.webp 480w, /assets/images/3d-grid-img/600/23.webp 600w, /assets/images/3d-grid-img/23.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/24.webp" srcset="/assets/images/3d-grid-img/mobile/24.webp 480w, /assets/images/3d-grid-img/600/24.webp 600w, /assets/images/3d-grid-img/24.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/25.webp" srcset="/assets/images/3d-grid-img/mobile/25.webp 480w, /assets/images/3d-grid-img/600/25.webp 600w, /assets/images/3d-grid-img/25.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/26.webp" srcset="/assets/images/3d-grid-img/mobile/26.webp 480w, /assets/images/3d-grid-img/600/26.webp 600w, /assets/images/3d-grid-img/26.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/27.webp" srcset="/assets/images/3d-grid-img/mobile/27.webp 480w, /assets/images/3d-grid-img/600/27.webp 600w, /assets/images/3d-grid-img/27.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/28.webp" srcset="/assets/images/3d-grid-img/mobile/28.webp 480w, /assets/images/3d-grid-img/600/28.webp 600w, /assets/images/3d-grid-img/28.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/29.webp" srcset="/assets/images/3d-grid-img/mobile/29.webp 480w, /assets/images/3d-grid-img/600/29.webp 600w, /assets/images/3d-grid-img/29.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/30.webp" srcset="/assets/images/3d-grid-img/mobile/30.webp 480w, /assets/images/3d-grid-img/600/30.webp 600w, /assets/images/3d-grid-img/30.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/31.webp" srcset="/assets/images/3d-grid-img/mobile/31.webp 480w, /assets/images/3d-grid-img/600/31.webp 600w, /assets/images/3d-grid-img/31.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/32.webp" srcset="/assets/images/3d-grid-img/mobile/32.webp 480w, /assets/images/3d-grid-img/600/32.webp 600w, /assets/images/3d-grid-img/32.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/33.webp" srcset="/assets/images/3d-grid-img/mobile/33.webp 480w, /assets/images/3d-grid-img/600/33.webp 600w, /assets/images/3d-grid-img/33.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/34.webp" srcset="/assets/images/3d-grid-img/mobile/34.webp 480w, /assets/images/3d-grid-img/600/34.webp 600w, /assets/images/3d-grid-img/34.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/35.webp" srcset="/assets/images/3d-grid-img/mobile/35.webp 480w, /assets/images/3d-grid-img/600/35.webp 600w, /assets/images/3d-grid-img/35.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/36.webp" srcset="/assets/images/3d-grid-img/mobile/36.webp 480w, /assets/images/3d-grid-img/600/36.webp 600w, /assets/images/3d-grid-img/36.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/37.webp" srcset="/assets/images/3d-grid-img/mobile/37.webp 480w, /assets/images/3d-grid-img/600/37.webp 600w, /assets/images/3d-grid-img/37.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/38.webp" srcset="/assets/images/3d-grid-img/mobile/38.webp 480w, /assets/images/3d-grid-img/600/38.webp 600w, /assets/images/3d-grid-img/38.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/39.webp" srcset="/assets/images/3d-grid-img/mobile/39.webp 480w, /assets/images/3d-grid-img/600/39.webp 600w, /assets/images/3d-grid-img/39.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/40.webp" srcset="/assets/images/3d-grid-img/mobile/40.webp 480w, /assets/images/3d-grid-img/600/40.webp 600w, /assets/images/3d-grid-img/40.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/41.webp" srcset="/assets/images/3d-grid-img/mobile/41.webp 480w, /assets/images/3d-grid-img/600/41.webp 600w, /assets/images/3d-grid-img/41.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/42.webp" srcset="/assets/images/3d-grid-img/mobile/42.webp 480w, /assets/images/3d-grid-img/600/42.webp 600w, /assets/images/3d-grid-img/42.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/43.webp" srcset="/assets/images/3d-grid-img/mobile/43.webp 480w, /assets/images/3d-grid-img/600/43.webp 600w, /assets/images/3d-grid-img/43.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <figure class="tl-stagger-grid-item">
+          <div class="tl-stagger-grid-imgwrap">
+            <img class="tl-stagger-grid-img" src="/assets/images/3d-grid-img/44.webp" srcset="/assets/images/3d-grid-img/mobile/44.webp 480w, /assets/images/3d-grid-img/600/44.webp 600w, /assets/images/3d-grid-img/44.webp 1200w" sizes="(max-width: 767px) 46vw, 300px" alt="" loading="lazy" decoding="async">
+          </div>
+        </figure>
+      </div><!-- tl-stagger-grid -->
+      <div class="tl-stagger-mark">
+        <div class="tl-stagger-mark-inner font-alt">
+          <span>Made to be remembered. We do not create work that blends in. One clear idea, carried through every detail.</span>
+        </div>
+      </div>
+    </section>
+<section class="expansion-close-to-work">
+        <div class="close-to-work-animation">
+            <div class="close-to-work-content">
+                <h2 class="expansion-top-text">
+                    <span>Close</span>
+                    <span>to</span>
+                    <div class="mobile-break"></div>
+                    <span>the</span>
+                    <span>work</span>
+                </h2>
+            </div>
+            <div class="expansion-img-text">
+                <h3>The people leading the work stay</h3>
+                <div class="expansion-media"><div class="expanstion-inner"></div></div>
+                <h3>involved from the first conversation through launch.</h3>
+            </div>
+        </div>
+    </section>
+<section class="selective-design">
+        <div class="selective-scroll-animation">
+            <h3 class="selective-text">Selective by design.</h3>
+            <div class="selective-tabs">
+                <span class="pin-tab active">Uncompromising.</span>
+                <span class="pin-tab">Decisive.</span>
+                <span class="pin-tab">Focused.</span>
+            </div>
+            <div class="selective-image">
+                <div class="single-selective-img plx-img-1">
+                    <img src="/assets/images/new-about/uncompromising.webp" alt="Slide 1">
+                </div>
+                <div class="single-selective-img plx-img-2">
+                    <img src="/assets/images/new-about/decisive.webp" alt="Slide 2">
+                </div>
+                <div class="single-selective-img plx-img-3">
+                    <img src="/assets/images/new-about/focused.webp" alt="Slide 3">
+                </div>
+            </div>
+            <div class="selective-description">
+                <div class="selective-des-item active">
+                    <p class="tl-banner-description">We work with companies that value quality, move decisively, and refuse to settle. We take on fewer engagements so every one gets our full attention.</p>
+                </div>
+                <div class="selective-des-item">
+                    <p class="tl-banner-description">We design and build bespoke digital experiences for forward-thinking brands across the globe.</p>
+                </div>
+                <div class="selective-des-item">
+                    <p class="tl-banner-description">Our focused approach guarantees direct access to senior team members throughout the entire project lifespan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+  <div id="page-footer" style="display: contents"></div>
+
+  <!-- Three.js r128 (loaded per the reference; deferred, runs before the modules below) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <!-- Shared header + footer + Lenis -->
+  <script type="module" src="/js/page.js"></script>
+  <!-- jQuery, imagesLoaded, GSAP + SplitText + ScrollTrigger, Splitting as globals -->
+  <script type="module" src="/js/about/main.js"></script>
+  <!-- Reference script: classic + deferred so it runs after the globals above, in order -->
+  <script src="/js/about/new-about.js" defer></script>
+  <!-- Inline script 1: hero intro. Waits for the about-hero:ready event fired by new-about.js. -->
+  <script>
+(function () {
+        function startIntro() {
+          if (typeof gsap === 'undefined' || !window.__aboutHero) return;
+          window.__aboutHero.introBegin();
+          gsap.from('.about-hero-layer--clouds-back', { y: "+=25", opacity: 0, duration: .7, ease: "power2.out", delay: 0.2 });
+          gsap.from('.about-hero-layer--skyline',     { y: "+=40", opacity: 0, duration: .8, ease: "power2.out", delay: 0.3 });
+          gsap.from('.about-hero-layer--clouds-front',{ y: "+=55", opacity: 0, duration: .9, ease: "power2.out", delay: 0.4 });
+          gsap.from('.about-hero-layer--city',        { y: "+=75", opacity: 0, duration: 1, ease: "power2.out", delay: 0.5 });
+          gsap.from('.about-hero-layer--est',         { y: "+=20", duration: 1.1, ease: "power2.out", delay: 0.7 });
+          gsap.delayedCall(1.8, function () { window.__aboutHero.introEnd(); });
+        }
+        if (window.__aboutHero) startIntro();
+        else window.addEventListener('about-hero:ready', startIntro, { once: true });
+      })();
+  </script>
+</body>
+</html>

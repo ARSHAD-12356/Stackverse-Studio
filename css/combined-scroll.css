@@ -1,0 +1,336 @@
+/*
+ * Combined scroll section (services slide-up -> moving image columns -> text reveals).
+ * Ported from new-home.css. The original repeats several rules 2-3 times; they are
+ * merged here to the values the cascade actually resolves to.
+ */
+
+/* ---------- Services ---------- */
+.services-section-outer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  background-color: var(--color-white);
+  will-change: transform;
+  transition: none !important; /* GSAP scrubs this */
+}
+
+.services-section {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  padding-top: 8.75rem;
+  padding-bottom: 6.25rem;
+  color: var(--color-black);
+  background-color: var(--color-white);
+  transition: .8s ease-in-out;
+  overflow-x: hidden;
+}
+
+.services-section.off-white-bg {
+  background-color: var(--color-bg-alt);
+  transition: .8s ease-in-out;
+}
+
+.charismatic-effect { display: inline-block; }
+.charismatic-effect span:after { display: none; }
+.charismatic-effect .char-effect { display: inline-block; }
+
+.tl-services-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 6.25rem;
+}
+
+.tl-services-top .tl-section-headline-two { max-width: 60rem; }
+.tl-services-top .charismatic-effect { font-family: var(--font-accent) !important; color: var(--color-primary); }
+
+.tl-services-top h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 0 !important;
+}
+
+.tl-services-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12vw;
+}
+
+.tl-service-title {
+  font-size: 1.5rem !important;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0 !important;
+}
+
+.service-col-list { margin-top: 3.75rem; }
+
+.service-col-list ul { margin-left: 0; }
+
+.service-col-list ul li {
+  color: var(--color-text-secondary);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: .6rem;
+}
+
+@media (min-width: 1921px) and (max-width: 2500px) {
+  .services-section .tl-services-top .tl-section-headline-two { font-size: 69px; }
+
+  .tl-service-title,
+  .service-col-list ul li { font-size: 24px; }
+}
+
+@media (max-width: 767px) {
+  .service-col-list ul li { font-size: 16px; }
+  .tl-services-wrapper { gap: 60px; }
+  .service-col-list { margin-top: 25px; }
+  .tl-services-top { margin-bottom: 4rem; }
+}
+
+/* ---------- Moving image columns ---------- */
+.scroll-card-moving {
+  position: relative;
+  z-index: 10;
+  overflow-x: hidden;
+}
+
+.scroll-img-animation {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-images-wrapper {
+  display: flex;
+  justify-content: center;
+  max-width: 68rem;
+  margin: 0 auto;
+  gap: 3vw;
+  position: relative;
+}
+
+.moving-col {
+  display: flex;
+  flex-direction: column;
+  --col-gap: 20vh;
+  gap: var(--col-gap);
+  will-change: transform, gap;
+}
+
+.tl-scroll-img-left,
+.tl-scroll-img-right {
+  position: relative;
+  z-index: 10;
+  will-change: transform;
+}
+
+.tl-scroll-img-middle {
+  position: relative;
+  z-index: 30;
+  will-change: transform;
+}
+
+.moving-img {
+  width: 17.2vw;
+  height: 17.2vw;
+}
+
+.moving-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moving-img.tl-zoom-full-img {
+  position: relative;
+  z-index: 50;
+  will-change: transform, z-index;
+  transition: border-radius 0.3s ease;
+}
+
+.img-dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-black);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: opacity;
+}
+
+/* "Average is expensive" */
+.img-scroll-middle-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.img-scroll-middle-text .tl-section-headline-one {
+  font-family: var(--font-accent) !important;
+  opacity: 1;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  text-align: center;
+  width: 100%;
+}
+
+.img-scroll-middle-text .tl-banner-description {
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+.img-scroll-middle-text .tl-banner-description .char {
+  opacity: 0;
+  transform: scale(0.85);
+  will-change: opacity, transform;
+}
+
+/* ---------- Text reveal overlay ---------- */
+.tl-reveal-text-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 999999 !important;
+  pointer-events: auto;
+}
+
+.tl-reveal-text-animation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px;
+  z-index: 10002;
+  pointer-events: none;
+}
+
+.tl-reveal-text-animation * { color: var(--color-white) !important; }
+
+.reveal-wrapper-one,
+.reveal-wrapper-two,
+.reveal-wrapper-three {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  text-align: center;
+  z-index: 1000000;
+  box-sizing: border-box;
+  padding: 0 1.5rem;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal-wrapper-one h2,
+.reveal-wrapper-two h2,
+.reveal-wrapper-three h2 {
+  color: var(--color-white) !important;
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-wrapper-one .tl-section-headline-one {
+  text-align: center;
+  font-family: var(--font-body) !important;
+}
+
+.reveal-wrapper-two h2 {
+  font-size: 3.125rem;
+  line-height: 1.2;
+  max-width: 63rem;
+  margin: 0 auto;
+  text-align: left;
+  font-weight: 400;
+}
+
+.reveal-wrapper-three .tl-section-headline-one span.word:first-child span {
+  font-family: var(--font-accent) !important;
+  font-style: normal !important;
+}
+
+.reveal-wrapper-three h2:nth-child(2) { margin-left: 15rem; }
+.reveal-wrapper-three h2:nth-child(3) { margin-left: 2rem; }
+
+.tl-reveal-text-animation .char {
+  opacity: 0;
+  filter: blur(8px) brightness(30%);
+  transform: scale(0.85);
+  will-change: transform, opacity, filter;
+}
+
+/* ---------- Image trail (Codrops-style clip grid) ---------- */
+.trail-img-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10001;
+}
+
+.content__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.content__img-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1420px) {
+  .reveal-wrapper-three .tl-section-headline-one { font-size: 5.2rem; }
+}
+
+@media (max-width: 768px) {
+  .reveal-wrapper-two h2 { font-size: 1.5rem; }
+
+  .reveal-wrapper-three h2:nth-child(2),
+  .reveal-wrapper-three h2:nth-child(3) {
+    margin-left: 0;
+    margin-top: 22px;
+  }
+
+  .img-scroll-middle-text .tl-banner-description { padding: 0 20px; }
+}
+
+@media (max-width: 600px) {
+  .img-scroll-middle-text .tl-section-headline-one {
+    font-size: 10vw;
+    text-align: center;
+  }
+
+  .reveal-wrapper-one .tl-section-headline-one { text-align: center; }
+  .reveal-wrapper-three .tl-section-headline-one { text-align: left; }
+}

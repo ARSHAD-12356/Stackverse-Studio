@@ -1,0 +1,58 @@
+{
+  "_note": "Edit your real details here. Any value left empty shows as a dashed 'Add ...' marker on the site, so nothing invented goes live by accident.",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "city": "",
+    "instagram": ""
+  },
+  "about": {
+    "founded": "",
+    "teamSize": "",
+    "projectsDelivered": ""
+  },
+  "projects": [
+    { "slug": "project-one", "name": "Project one", "type": "Website design and development", "summary": "", "brief": "", "work": "", "result": "", "liveUrl": "", "visual": "shop" },
+    { "slug": "project-two", "name": "Project two", "type": "Brand website", "summary": "", "brief": "", "work": "", "result": "", "liveUrl": "", "visual": "editorial" },
+    { "slug": "project-three", "name": "Project three", "type": "Website and SEO", "summary": "", "brief": "", "work": "", "result": "", "liveUrl": "", "visual": "dashboard" },
+    { "slug": "project-four", "name": "Project four", "type": "Campaign landing page", "summary": "", "brief": "", "work": "", "result": "", "liveUrl": "", "visual": "landing" }
+  ],
+  "articles": [
+    {
+      "slug": "what-to-prepare-before-a-website-project",
+      "title": "What to prepare before a website project",
+      "topic": "Planning",
+      "intro": "Good preparation does more for a website than a long list of features. These four things are worth having before the first call.",
+      "sections": [
+        ["One main goal", "Decide what a visitor should do: send an enquiry, book a call, buy something, or visit your shop. A site can support several actions, but one of them has to win when space is tight."],
+        ["Who it is for", "Describe two or three real customers. What did they ask before they bought? Those questions usually become the sections of your home page."],
+        ["Proof you can show", "Collect photos of your work, names of clients who agree to be mentioned, and feedback you have in writing. Real material beats stock images every time."],
+        ["Who decides", "Choose one person to approve work. Projects slow down when feedback arrives from five people with five different opinions."]
+      ]
+    },
+    {
+      "slug": "why-your-website-feels-slow",
+      "title": "Why your website feels slow",
+      "topic": "Development",
+      "intro": "Most slow websites share the same few problems, and you can check for them yourself.",
+      "sections": [
+        ["Images are too large", "A photo straight from a phone can be many times larger than the space it fills. Resize images to the size they appear on screen and use a modern format such as WebP or AVIF."],
+        ["Too many third-party scripts", "Chat widgets, trackers and pop-ups each load their own code. List everything on your site and remove whatever nobody on the team uses."],
+        ["The page jumps while loading", "When images have no set size, text moves as they arrive. Reserving the space in advance makes the same page feel much calmer."],
+        ["How to measure it", "Run your page through PageSpeed Insights, which is free. Look at the mobile result first, because that is where the problems show most clearly."]
+      ]
+    },
+    {
+      "slug": "seo-or-ads-where-to-start",
+      "title": "SEO or ads: where to start",
+      "topic": "Marketing",
+      "intro": "Both bring people to your site. The right first step depends on how soon you need results and what you already know about your customers.",
+      "sections": [
+        ["Start with ads when you need answers", "Ads can bring visitors soon after launch. They also show you which words and offers people respond to, which is useful for everything you do later. The visits stop when you stop paying."],
+        ["Start with SEO when you can wait", "Search rankings take time to build. In return, a helpful page can keep bringing visitors without paying for each click."],
+        ["Fix the page first", "Neither one helps if the page is confusing. Before you spend on traffic, check that a stranger can tell what you offer and how to contact you."],
+        ["Use them together", "Run a small ad campaign, find the searches that turn into enquiries, then write pages that answer those searches properly."]
+      ]
+    }
+  ]
+}

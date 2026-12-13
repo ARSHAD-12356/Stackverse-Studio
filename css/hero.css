@@ -1,0 +1,104 @@
+/* Hero: ported from new-home.css + common-header.css (banner entrance). */
+
+.motion-trail-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.motion-trail-hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+
+.motion-trail-hero canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.motion-trail-hero-content {
+  position: absolute;
+  left: 0;
+  bottom: 7rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tl-banner-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 3.75rem;
+}
+
+.tl-banner-bottom-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.125rem;
+}
+
+.tl-banner-bottom-right p {
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* Brand accent on the leading figure ("150+") */
+.tl-stat-num {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* Staggered entrance (classes added from js/hero-text.js) */
+.motion-trail-hero .tl-banner-description,
+.motion-trail-hero .tl-banner-bottom-left,
+.motion-trail-hero .tl-banner-bottom-right {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s ease,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.motion-trail-hero .tl-banner-description.visible,
+.motion-trail-hero .tl-banner-bottom-left.visible,
+.motion-trail-hero .tl-banner-bottom-right.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .tl-banner-bottom,
+  .tl-banner-bottom-left { justify-content: center; }
+
+  .motion-trail-hero-content { bottom: 10%; }
+
+  .tl-banner-bottom {
+    margin-top: 50px;
+    gap: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-trail-hero canvas { display: none; }
+}

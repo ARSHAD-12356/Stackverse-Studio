@@ -1,0 +1,16 @@
+/* Digital Marketing page: white header over the black hero (body.dark-header),
+   same treatment as .dark-hero on /design-development. */
+.dark-header .black-logo { display: none; }
+.dark-header .white-logo { display: block; }
+.dark-header .header-nav > ul > li > a,
+.dark-header .header-sub-menu a,
+.dark-header .header-nav ul li a:hover,
+.dark-header .mobile-hamburger { color: var(--color-white); }
+.dark-header .header-nav ul li a::after { background: var(--color-primary-light); }
+.dark-header .header-nav ul li a span { border-color: var(--color-white); }
+.dark-header .header-nav ul li a:hover span { color: var(--color-white); border-color: var(--color-white); }
+.dark-header header :focus-visible { outline-color: var(--color-primary-light); }
+
+/* .stats-stage is 100vw wide (includes the scrollbar), which made the page scroll
+   sideways by the scrollbar width. clip (not hidden) keeps pins and sticky working. */
+body.marketing main { overflow-x: clip; }

@@ -1,0 +1,36 @@
+/* /design-development: HOW WE WORK (Three.js particle morph + reveal text).
+   Copied as given from the live new-design-development.css. */
+.tl-how-we-work{background:#000;color:#fff;position:relative;overflow:hidden;z-index:30}
+.tl-how-we-work .tl-base-container{padding:0}
+.how-we-work-animation{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tl-header-label{position:absolute;top:2.5rem;left:2.5rem;font-size:1rem;font-family:'Maison Neue';text-transform:uppercase;color:#fff;z-index:10}
+#canvas-container{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.text-content{position:absolute;top:50%;left:10%;transform:translateY(-50%);z-index:2;pointer-events:none}
+.particle-title{font-family:'Apparel It',sans-serif!important;font-size:4rem;line-height:1.2;position:absolute;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;white-space:nowrap;color:#fff!important}
+.particle-title.active{opacity:1}
+.particle-title .char{display:inline-block;opacity:0;filter:blur(5px) brightness(30%);transform:scale(.85);will-change:transform,opacity,filter;transition:opacity 1s ease,filter 1s ease,transform 1.2s ease}
+.particle-title.active .char{opacity:1;filter:blur(0) brightness(100%);transform:scale(1)}
+.particle-title.blur-out .char{opacity:0;filter:blur(5px) brightness(30%);transform:scale(.85)}
+#title-4.blur-out .char{filter:blur(0) brightness(100%);opacity:1;transform:scale(1)}
+.reveal-wrapper-two,.reveal-wrapper-three{position:absolute;top:50%;left:50%;width:100%;text-align:center;z-index:1000000;box-sizing:border-box;padding:0 1.25rem;backface-visibility:hidden;perspective:1000px;opacity:0;will-change:transform,opacity,filter;font-family:'Maison Neue'}
+.reveal-wrapper-two h2,.reveal-wrapper-three h2{color:#fff!important;opacity:1;transform:none}
+.tl-reveal-text-animation .char{opacity:0;filter:blur(8px) brightness(30%);transform:scale(.85);will-change:transform,opacity,filter}
+.reveal-wrapper-two h2{font-size:3.125rem;line-height:1.2;max-width:57rem;margin:0 auto;text-align:justify;font-weight:400}
+.reveal-wrapper-three h2{font-size:5.2rem;line-height:1.2;font-weight:400}
+.reveal-wrapper-three h2:nth-child(1){margin-left:0}
+.reveal-wrapper-three h2:nth-child(2){margin-left:18vw}
+.reveal-wrapper-three h2:nth-child(3){margin-left:11vw}
+/* "We handle everything else." line in the italic accent font */
+.tl-how-we-work .reveal-wrapper-three .tl-section-headline-one:nth-child(3) span,
+.tl-how-we-work .dd-wrap-three-mobile .tl-section-headline-one:last-child span{font-family:"Apparel It"!important}
+.dd-wrap-three-mobile{display:none}
+@media (max-width:1280px){.reveal-wrapper-two h2{font-size:2.75rem}}
+@media (max-width:767px){
+  .dd-wrap-three-desktop{display:none}.dd-wrap-three-mobile{display:block}
+  .reveal-wrapper-two h2{font-size:2.25rem}
+  .text-content{top:150px;left:20px;transform:none}
+  .particle-title{font-size:2.6rem}
+  .tl-header-label{left:20px}
+  .reveal-wrapper-three h2{margin-left:0!important}
+}
+@media (max-width:430px){.reveal-wrapper-two h2{font-size:2rem}.tl-how-we-work .reveal-wrapper-three .tl-section-headline-one{text-align:left}}

@@ -1,0 +1,455 @@
+{
+  "_source": "https://71three.com/ (reference/index.html, fetched 2026-12-01). Copy is verbatim, including typographic quotes and dashes.",
+  "meta": {
+    "canonical": "https://71three.com/",
+    "favicon": "/assets/images/stackverse-icon.png"
+  },
+  "header": {
+    "logo": {
+      "href": "/",
+      "alt": "71three",
+      "black": "images/site-logo.svg",
+      "white": "images/site-logo-white.svg"
+    },
+    "nav": [
+      {
+        "label": "Services",
+        "href": "#",
+        "children": [
+          {
+            "label": "Website Design & Development",
+            "href": "/design-development"
+          },
+          {
+            "label": "Digital Marketing",
+            "href": "/digital-marketing-services"
+          }
+        ]
+      },
+      {
+        "label": "Work",
+        "href": "/latest-work"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact",
+        "arrowIcon": true
+      }
+    ],
+    "mobileMenu": {
+      "links": [
+        {
+          "label": "Design & Development",
+          "href": "/design-development"
+        },
+        {
+          "label": "Digital Marketing",
+          "href": "/digital-marketing-services"
+        },
+        {
+          "label": "Work",
+          "href": "/latest-work"
+        },
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ],
+      "email": {
+        "label": "hello@71three.com",
+        "href": "mailto:hello@71three.com"
+      },
+      "instagram": {
+        "href": "https://www.instagram.com/71.three",
+        "ariaLabel": "Instagram"
+      }
+    }
+  },
+  "hero": {
+    "headline": "A weak website makes a strong company look",
+    "headlineAccent": "average.",
+    "description": "We close the gap between the company you are and the company people see online.",
+    "primaryLink": {
+      "label": "View Our Work",
+      "href": "/latest-work"
+    },
+    "cta": {
+      "label": "Book a Discovery Call",
+      "href": "/contact"
+    },
+    "stat": "150+ Websites Launched · Established 2012",
+    "video": {
+      "desktop": "/assets/video/hero.mp4",
+      "mobile": "/assets/video/hero.mp4",
+      "breakpoint": "(max-width: 768px)"
+    },
+    "videoLocal": {
+      "desktop": "video/hero.mp4",
+      "mobile": "video/hero.mp4",
+      "_note": "desktop should be 7d.mp4 once downloaded"
+    }
+  },
+  "carousel3d": [
+    {
+      "title": "Mr Reward",
+      "intro": "A customer-loyalty platform redesigned to feel simpler, more credible, and ready for growth.",
+      "count": 620,
+      "countSuffix": "",
+      "statLabel": "businesses <br> onboarded",
+      "quote": "“Our old website made us look smaller than we were. The new one reflects the quality of our work - and clients take us seriously before we ever speak.”",
+      "link": {
+        "label": "Visit Live Site",
+        "href": "https://mrreward.com/",
+        "target": "_blank"
+      },
+      "categories": [
+        "Product Strategy",
+        "UX/UI",
+        "Web Design",
+        "Development"
+      ],
+      "images": [
+        "3d-carousel/mrreward1.webp",
+        "3d-carousel/mrreward2.webp",
+        "3d-carousel/mrreward3.webp",
+        "3d-carousel/mrreward4.webp",
+        "3d-carousel/mrreward5.webp",
+        "3d-carousel/mrreward6.webp"
+      ]
+    },
+    {
+      "title": "Just Falafel Vegan Cafe",
+      "intro": "A bold vegan restaurant redesigned to feel as distinctive as its food, space, and mission.",
+      "count": 400,
+      "countSuffix": "%",
+      "statLabel": "increase in <br>online orders",
+      "quote": "“The new website captures our brand’s energy and helped drive a major increase in online orders. Customers always share how impressed they are.”",
+      "link": {
+        "label": "Visit Live Site",
+        "href": "https://jfvegancafe.com/",
+        "target": "_blank"
+      },
+      "categories": [
+        "SEO Strategy",
+        "UX/UI",
+        "Web Design",
+        "Development"
+      ],
+      "images": [
+        "3d-carousel/jfvegan1.webp",
+        "3d-carousel/jfvegan2.webp",
+        "3d-carousel/jfvegan3.webp",
+        "3d-carousel/jfvegan4.webp",
+        "3d-carousel/jfvegan5.webp",
+        "3d-carousel/jfvegan6.webp"
+      ]
+    },
+    {
+      "title": "Aquila Engineering",
+      "intro": "An offshore drilling technology company redesigned to make complex systems clear, credible, and modern.",
+      "count": 54,
+      "countSuffix": "%",
+      "statLabel": "lower bounce rate <br>after redesign",
+      "quote": "“They made a complex business easy to understand without making it feel simple. Clients can now see the depth of Aquila's capabilities immediately.”",
+      "link": {
+        "label": "Visit Live Site",
+        "href": "https://www.aquila-engineer.com/",
+        "target": "_blank"
+      },
+      "categories": [
+        "Motion Design",
+        "UX/UI",
+        "Web Design",
+        "Development"
+      ],
+      "images": [
+        "3d-carousel/aquila1.webp",
+        "3d-carousel/aquila2.webp",
+        "3d-carousel/aquila3.webp",
+        "3d-carousel/aquila4.webp",
+        "3d-carousel/aquila5.webp",
+        "3d-carousel/aquila6.webp"
+      ]
+    }
+  ],
+  "services": {
+    "headlineBefore": "Everything your business needs to ",
+    "headlineAccent": "stand out",
+    "headlineAfter": " and grow.",
+    "label": "Services",
+    "columns": [
+      {
+        "title": "Design & Development",
+        "items": [
+          "Website Strategy",
+          "UX/UI Design",
+          "Website Design",
+          "Copywriting",
+          "Web Development",
+          "E-Commerce",
+          "Web & Mobile Applications",
+          "Brand Identity"
+        ]
+      },
+      {
+        "title": "Digital Marketing",
+        "items": [
+          "Marketing Strategy",
+          "Search Engine Optimization",
+          "Paid Search",
+          "Paid Social",
+          "Landing Pages",
+          "Conversion Optimization",
+          "Remarketing",
+          "Analytics & Tracking"
+        ]
+      }
+    ]
+  },
+  "movingImages": {
+    "middleText": {
+      "headline": "Average is expensive",
+      "description": "When your website makes your business look smaller, buyers hesitate."
+    },
+    "columns": {
+      "left": [
+        {
+          "src": "moving-columns/img-1.webp"
+        },
+        {
+          "src": "moving-columns/img-2.webp"
+        },
+        {
+          "src": "moving-columns/img-3.webp",
+          "cls": "left-beforelast"
+        },
+        {
+          "src": "moving-columns/img-4.webp"
+        }
+      ],
+      "middle": [
+        {
+          "src": "moving-columns/img-8.webp",
+          "cls": "middle-img"
+        },
+        {
+          "src": "moving-columns/img-12.webp",
+          "cls": "middle-img"
+        },
+        {
+          "src": "moving-columns/img-9.webp",
+          "cls": "middle-img"
+        },
+        {
+          "src": "moving-columns/img-11.webp",
+          "cls": "middle-img tl-zoom-full-img",
+          "overlay": true,
+          "lazy": true
+        }
+      ],
+      "right": [
+        {
+          "src": "moving-columns/img-5.webp"
+        },
+        {
+          "src": "moving-columns/img-6.webp"
+        },
+        {
+          "src": "moving-columns/img-7.webp",
+          "cls": "right-beforelast"
+        },
+        {
+          "src": "moving-columns/img-10.webp"
+        }
+      ]
+    },
+    "reveal": {
+      "one": "We start with the business.",
+      "two": "Before we think about layouts, animations, or colors, we get clear on what makes your company valuable — and what buyers need to understand before they'll choose you.",
+      "three": [
+        {
+          "accent": "Clarity",
+          "rest": " before creativity."
+        },
+        {
+          "accent": "Strategy",
+          "rest": " before screens."
+        },
+        {
+          "accent": "Business",
+          "rest": " before design."
+        }
+      ]
+    },
+    "trailImages": [
+      "motion-trail/trail-1.webp",
+      "motion-trail/trail-2.webp",
+      "motion-trail/trail-3.webp",
+      "motion-trail/trail-4.webp",
+      "motion-trail/trail-5.webp",
+      "motion-trail/trail-6.webp",
+      "motion-trail/trail-1.webp",
+      "motion-trail/trail-2.webp"
+    ]
+  },
+  "goodFit": {
+    "headline": "We’re a good fit if…",
+    "cards": [
+      {
+        "image": "scroll-cards/card-1.webp",
+        "alt": "scroll cards",
+        "text": "You care how your company is perceived."
+      },
+      {
+        "image": "scroll-cards/card-2.webp",
+        "alt": "scroll cards",
+        "text": "You choose clarity and credibility over trends."
+      },
+      {
+        "image": "scroll-cards/card-3.webp",
+        "alt": "scroll cards",
+        "text": "You see your website as a business asset."
+      }
+    ]
+  },
+  "faq": {
+    "headline": "Before you ask.",
+    "items": [
+      {
+        "q": "What is a typical project investment?",
+        "a": "Engagements vary by scope, from pre-engineered websites to custom design, development, and marketing. Most range from $12,000–$25,000+."
+      },
+      {
+        "q": "How long does a project take?",
+        "a": "Most projects take 6–10 weeks, while larger or more complex builds may span several months."
+      },
+      {
+        "q": "Do you redesign existing websites or only build new ones?",
+        "a": "Both. We’ll preserve what works and rethink what doesn’t."
+      },
+      {
+        "q": "What’s included in the engagement?",
+        "a": "Strategy, UX, design, development, launch, and the thinking required to connect them."
+      },
+      {
+        "q": "What happens during the discovery call?",
+        "a": "We discuss the business, the opportunity, and whether we’re the right fit to solve it."
+      }
+    ]
+  },
+  "footer": {
+    "nav": [
+      {
+        "label": "Design & Development",
+        "href": "/design-development"
+      },
+      {
+        "label": "Digital Marketing",
+        "href": "/digital-marketing-services"
+      },
+      {
+        "label": "Work",
+        "href": "/latest-work"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Insights",
+        "href": "/blog"
+      }
+    ],
+    "phone": {
+      "label": "(713) 489-6979",
+      "href": "tel:7134896979"
+    },
+    "email": {
+      "label": "hello@71three.com",
+      "href": "mailto:hello@71three.com"
+    },
+    "instagram": {
+      "href": "https://www.instagram.com/71.three",
+      "target": "_blank",
+      "icon": "icons/insta-icon.png",
+      "alt": "insta icon"
+    },
+    "headline": "Bring us the ambition.",
+    "description": "We’ll make sure your website lives up to it.",
+    "cta": {
+      "label": "Book a Discovery Call",
+      "href": "/contact"
+    },
+    "copyright": "© 2026 71Three. All Rights Reserved.",
+    "logo": {
+      "href": "/",
+      "alt": "Stackverse Studio",
+      "src": "images/stackverse-header-logo-white.png"
+    }
+  },
+  "design": {
+    "colors": {
+      "black": "#000000",
+      "white": "#ffffff",
+      "offWhite": "#f7f7f7",
+      "buttonBg": "#F1F1F1",
+      "heroAccentGrey": "#C7C7C7",
+      "serviceListGrey": "#818181",
+      "faqQuestion": "#101828",
+      "faqIcon/answer": "#1D1D1B",
+      "footerLoadingGradient": "radial-gradient(circle at 50% 40%, #17131f 0%, #0a0a0d 70%)",
+      "carouselVignette": "radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.55) 100%)",
+      "footerTubes": [
+        "#f967fb",
+        "#53bc28",
+        "#6958d5"
+      ],
+      "footerTubeLights": [
+        "#83f36e",
+        "#fe8a2e",
+        "#ff008a",
+        "#60aed5"
+      ]
+    },
+    "fontSizes": {
+      "rootScale": "html 100%; 120% >=1921px; 130% >=2500px; 140% >=3500px",
+      "tl-banner-headline": "clamp(2.5rem, 6.6vw, 6.18rem); 4rem <=1280; 3rem <=767; 2.25rem <=400",
+      "tl-section-headline-one": "6.18rem; 4rem <=1280; 3rem <=767; 2.25rem <=400",
+      "tl-section-headline-two": "4.31rem; 3rem <=767; 2.25rem <=400",
+      "tl-banner-description": "1.5rem (1.3rem <=400)",
+      "carousle-intro h2 / count": "3.75rem (1.8rem <=768)",
+      "carousle-content-middle h3": "3rem Apparel It (1.25rem <=768)",
+      "reveal-wrapper-two h2": "3.125rem (1.5rem <=768)",
+      "reveal-wrapper-three h2": "5.2rem <=1420",
+      "service title / list": "1.5rem (list 16px <=767)",
+      "scroll-card h3": "2.31rem (1.3rem <=767)",
+      "faq question": "1.5rem (18px <=767)",
+      "faq answer": "1rem (15px <=767)",
+      "buttons / nav": "1rem weight 500",
+      "small": ".875rem"
+    },
+    "spacing": {
+      "tl-base-container padding-x": "2.5rem (20px <=768)",
+      "dd-container padding-x": "3.125rem (20px <=1024)",
+      "header padding-y": "40px (20px <=768)",
+      "services": "padding 8.75rem 0 6.25rem; top block margin-bottom 6.25rem; columns gap 12vw",
+      "faq": "padding 5rem 0 7rem; margin-top -60vh (-70vh <=767); max-width 48rem",
+      "footer": "padding 2.5rem; height 100vh"
+    },
+    "radii": {
+      "tl-section-btn": "8rem pill; icon circle 50% (3.125rem)",
+      "tl-single-scroll-card": "3.125rem (img 2.81rem)",
+      "faq-expand-icon": "50%",
+      "scrollbar thumb": "10px"
+    }
+  },
+  "_assetPaths": "Image/video paths are relative to ./assets/"
+}

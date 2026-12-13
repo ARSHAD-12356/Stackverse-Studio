@@ -1,0 +1,103 @@
+/* Loader: ported from the inline <style> in the live page head. */
+.ta-loader {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  background: var(--color-white);
+  z-index: 9999999;
+  inset: 0;
+  will-change: opacity;
+}
+
+.logoanimation {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  opacity: 0;
+}
+
+/* Stackverse Studio logo, cut into pieces from one image (clip-path) and
+   assembled: the S ribbon halves slide together, the divider grows, the
+   wordmark wipes in, STUDIO rises, the tagline opens from its centre. */
+.sv-logo {
+  position: relative;
+  width: min(80vw, 560px);
+  max-width: none;
+  aspect-ratio: 1375 / 385;
+}
+
+.sv-piece {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/stackverse-logo-cut.png') center / 100% 100% no-repeat;
+  opacity: 0;
+  will-change: transform, opacity, clip-path;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+.sv-icon-top {
+  clip-path: inset(0 75.6% 49.4% 0);
+  transform: translate(-30%, -60%) rotate(-8deg);
+  animation-name: svSettle; animation-duration: .8s; animation-delay: .25s;
+}
+.sv-icon-bottom {
+  clip-path: inset(49.4% 75.6% 0 0);
+  transform: translate(30%, 60%) rotate(-8deg);
+  animation-name: svSettle; animation-duration: .8s; animation-delay: .35s;
+}
+.sv-divider {
+  clip-path: inset(14.3% 72.4% 23.4% 26.5%);
+  transform: scaleY(0);
+  animation-name: svSettle; animation-duration: .5s; animation-delay: .95s;
+}
+.sv-word {
+  clip-path: inset(16.9% 69.5% 45.5% 30.5%);
+  transform: translateX(-3%);
+  animation-name: svWord; animation-duration: .8s; animation-delay: 1.1s;
+}
+.sv-studio {
+  clip-path: inset(58.4% 20% 24.7% 30.5%);
+  transform: translateY(18%);
+  letter-spacing: 0;
+  animation-name: svSettle; animation-duration: .6s; animation-delay: 1.55s;
+}
+.sv-tagline {
+  clip-path: inset(84.4% 38.9% 0 61.1%);
+  animation-name: svTagline; animation-duration: .7s; animation-delay: 1.85s;
+}
+
+@keyframes svSettle {
+  to { opacity: 1; transform: none; }
+}
+@keyframes svWord {
+  from { opacity: 1; }
+  to { opacity: 1; transform: none; clip-path: inset(16.9% 0 45.5% 30.5%); }
+}
+@keyframes svTagline {
+  from { opacity: 1; }
+  to { opacity: 1; clip-path: inset(84.4% 4.4% 0 26.5%); }
+}
+
+@media (max-width: 600px) {
+  .ta-loader {
+    max-width: 100%;
+    padding: 0 15px;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .ta-loader .sv-logo {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-loader .sv-piece { animation: none; opacity: 1; transform: none; }
+  .ta-loader .sv-word { clip-path: inset(16.9% 0 45.5% 30.5%); }
+  .ta-loader .sv-tagline { clip-path: inset(84.4% 4.4% 0 26.5%); }
+}
