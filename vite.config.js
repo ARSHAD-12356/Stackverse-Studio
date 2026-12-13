@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 // Each route is <route>/index.html.
@@ -31,8 +31,45 @@ const innerPages = () => {
   };
 };
 
+// Files the build cannot see. Vite only bundles what is imported or linked as a module, so
+// these would be missing from dist (and 404 once deployed) even though the dev server serves
+// them straight from the project folder:
+//  - anything loaded by path at runtime (videos, gifs and images set from JS, the downloaded
+//    /latest-work scripts and styles), all under assets/
+//  - plain <script src> files the pages load as classic scripts (left as-is in the built HTML)
+// Copy them into dist at the same paths after the build. Hashed build files are never
+// overwritten (assets/ has only sub-folders, Vite's hashed files sit at dist/assets/ root).
+const copyRuntimeFiles = () => {
+  let outDir = 'dist';
+  return {
+    name: 'copy-runtime-files',
+    apply: 'build',
+    configResolved(config) { outDir = config.build.outDir; },
+    closeBundle() {
+      const out = resolve(outDir);
+      cpSync(resolve('assets'), join(out, 'assets'), { recursive: true, force: false });
+
+      // Classic scripts / styles the built HTML still points at by their source path.
+      const html = readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html'));
+      const refs = new Set();
+      for (const file of html) {
+        const text = readFileSync(join(out, file), 'utf8');
+        for (const [, path] of text.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css))"/g)) refs.add(path);
+      }
+      for (const path of refs) {
+        const target = join(out, path);
+        const source = resolve(`.${path}`);
+        if (!existsSync(target) && existsSync(source)) {
+          mkdirSync(dirname(target), { recursive: true });
+          cpSync(source, target);
+        }
+      }
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [innerPages()],
+  plugins: [innerPages(), copyRuntimeFiles()],
   server: { port: 3000, strictPort: true, host: '127.0.0.1' },
   preview: { port: 4173, strictPort: true, host: '127.0.0.1' },
   build: {
