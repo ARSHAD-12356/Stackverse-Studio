@@ -357,7 +357,7 @@
     if (!section || !grid) return;
 
     const boxes = Array.from(
-      section.querySelectorAll('.single-glass-card, .stats-jf-logo, .stats-zara-logo, .stats-zara-img')
+      section.querySelectorAll('.single-glass-card, .stats-badge')
     );
     if (!boxes.length) return;
 
@@ -369,31 +369,38 @@
     const LATE_UNIT = 2.2;
     const END_GAP = 80;
 
+    /* One entry per box, in DOM order. Badges of a cluster share one speed so they stay together. */
     const FORMATION = [
       { x: 40, y: 38, s: 1.00, v: 1.10 },
       { x: 61, y: 95, s: 1.00, v: 0.92 },
       { x: 86, y: 105, s: 1.00, v: .85 },
-      { x: 72, y: 55, s: 1.00, v: 0.95 },
-      /* zara — one beat later */
+      /* Google Ads, Meta Ads, GA4 */
+      { x: 68, y: 45, s: 1.00, v: 0.95 },
+      { x: 77, y: 55, s: 1.00, v: 0.95 },
+      { x: 67, y: 65, s: 1.00, v: 0.95 },
+      /* cards 4-6, one beat later */
       { x: 50, y: 70, s: 1.00, v: 0.94, t: 0.40 },
       { x: 75, y: 125, s: 1.00, v: 1.08, t: 0.40 },
       { x: 110, y: 150, s: 1.00, v: 0.92, t: 0.40 },
-      { x: 50, y: 120, s: 1.00, v: 1.10, t: 0.40 },
+      /* Shopify, SEO & CRO, Your Brand Here? */
+      { x: 48, y: 115, s: 1.00, v: 1.10, t: 0.40 },
+      { x: 53, y: 126, s: 1.00, v: 1.10, t: 0.40 },
       { x: 100, y: 75, s: 1.00, v: 0.70, t: 0.40 }
     ];
     /* (MOBILE, below 768px)   */
     const FORMATION_MOBILE = [
-      /* falafel — in place when the section arrives */
       { x: 38, y: 17, s: 1.25, v: 1.10 },
       { x: 62, y: 62, s: 1.25, v: 0.92 },
       { x: 108, y: 92, s: 1.25, v: .85 },
-      { x: 96, y: 32, s: 1.25, v: 0.85 },
-      /* zara — one beat later */
+      { x: 92, y: 25, s: 1.25, v: 0.85 },
+      { x: 104, y: 32, s: 1.25, v: 0.85 },
+      { x: 90, y: 39, s: 1.25, v: 0.85 },
       { x: 45, y: 35, s: 1.25, v: 0.94, t: 0.50 },
       { x: 96, y: 78, s: 1.25, v: 1.06, t: 0.50 },
       { x: 155, y: 94, s: 1.25, v: 0.92, t: 0.50 },
-      { x: 40, y: 78, s: 1.25, v: 1.10, t: 0.50 },
-      { x: 120, y: 46, s: 1.6, v: 0.70, t: 0.50 }
+      { x: 36, y: 75, s: 1.25, v: 1.10, t: 0.50 },
+      { x: 44, y: 82, s: 1.25, v: 1.10, t: 0.50 },
+      { x: 120, y: 46, s: 1.25, v: 0.70, t: 0.50 }
     ];
 
     const stage = document.createElement('div');

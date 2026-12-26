@@ -18,3 +18,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Full-length screen recordings (huge, and they show private screens); the site uses project-*.mp4
+/assets/videos/RickyTasha.mp4
+/assets/videos/NextFurn.mp4
+/assets/videos/FOS.mp4
+/assets/videos/Bigrahpurm Developers.mp4

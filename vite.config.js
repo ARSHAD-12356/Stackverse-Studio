@@ -39,6 +39,10 @@ const innerPages = () => {
 //  - plain <script src> files the pages load as classic scripts (left as-is in the built HTML)
 // Copy them into dist at the same paths after the build. Hashed build files are never
 // overwritten (assets/ has only sub-folders, Vite's hashed files sit at dist/assets/ root).
+// Full-length screen recordings: hundreds of MB each, with private screens in them. The site uses
+// the short project-*.mp4 clips cut from them, so these must never reach dist.
+const RAW_RECORDINGS = /[\\/]videos[\\/](RickyTasha|NextFurn|Bigrahpurm Developers|FOS)\.mp4$/;
+
 const copyRuntimeFiles = () => {
   let outDir = 'dist';
   return {
@@ -47,7 +51,7 @@ const copyRuntimeFiles = () => {
     configResolved(config) { outDir = config.build.outDir; },
     closeBundle() {
       const out = resolve(outDir);
-      cpSync(resolve('assets'), join(out, 'assets'), { recursive: true, force: false });
+      cpSync(resolve('assets'), join(out, 'assets'), { recursive: true, force: false, filter: (src) => !RAW_RECORDINGS.test(src) });
 
       // Classic scripts / styles the built HTML still points at by their source path.
       const html = readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html'));

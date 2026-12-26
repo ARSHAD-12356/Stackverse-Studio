@@ -1,8 +1,10 @@
-// Loader: the Stackverse Studio logo pieces assemble via CSS keyframes (css/loader.css); JS fades the logo in, holds 3s, then fades the loader out.
+// Loader: the "S" mark (two halves sliding together) and the brand name are pure CSS
+// (css/loader.css), so they play before this file loads. JS only holds the screen for 3.4s,
+// then zooms the logo and fades out.
 import { gsap, prefersReducedMotion } from './gsap-setup.js';
 import { brand } from './theme.js';
 
-const HOLD_MS = 3000;
+const HOLD_MS = 3400;
 
 // Paints the hero trail canvas solid white before the loader lifts, so the video
 // never flashes through.
@@ -23,19 +25,19 @@ export function runLoader() {
   if (!loader) return Promise.resolve();
 
   return new Promise((resolve) => {
-    gsap.to('.logoanimation', {
-      duration: 0.1,
-      autoAlpha: 1,
-      ease: 'expo.inOut',
-      onComplete() {
-        setTimeout(() => {
-          primeTrailVeil();
-          gsap.to(loader, { duration: 0.5, autoAlpha: 0, ease: 'expo.inOut' });
-          document.body.classList.add('peloader-done', 'loaded');
-          loader.style.willChange = 'auto';
-          resolve();
-        }, prefersReducedMotion ? 300 : HOLD_MS);
-      },
-    });
+    setTimeout(() => {
+      primeTrailVeil();
+      if (!prefersReducedMotion) {
+        gsap.to('.ld-lockup', { duration: 0.6, scale: 1.2, ease: 'power2.in' });
+      }
+      gsap.to(loader, {
+        duration: 0.6,
+        autoAlpha: 0,
+        ease: 'power2.inOut',
+        onComplete: () => loader.remove(), // stops its looping animations
+      });
+      document.body.classList.add('peloader-done', 'loaded');
+      resolve();
+    }, prefersReducedMotion ? 300 : HOLD_MS);
   });
 }

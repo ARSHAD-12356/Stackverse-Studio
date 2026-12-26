@@ -578,22 +578,32 @@ body.marketing.dark-header header{
     backface-visibility: hidden;
 }
 
-.stats-jf-logo img,
-.stats-zara-logo img {
-    width: 150px;
-    display: block;
+.stats-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 26px;
+    border: 1px solid #000000;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    white-space: nowrap;
 }
 
-.stats-zara-img {
-    width: 220px;
-    overflow: hidden;
-    box-shadow: 0 18px 60px rgba(0,0,0,.15);
+.stats-badge svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
 }
 
-.stats-zara-img img {
-    width: 100%;
-    display: block;
-
+/* The open slot: "Your Brand Here?" */
+.stats-badge-open {
+    border: 1.5px dashed #8a8a8a;
+    background: transparent;
+    color: #5c5c5c;
 }
 
 @media (max-width: 768px) {
@@ -603,9 +613,6 @@ body.marketing.dark-header header{
     }
 
     .tl-stats-cards:not(.stats-stream-on) .stats-group { gap: 24px; }
-    .tl-stats-cards:not(.stats-stream-on) .stats-jf-logo img,
-    .tl-stats-cards:not(.stats-stream-on) .stats-zara-logo img { width: 110px; }
-    .tl-stats-cards:not(.stats-stream-on) .stats-zara-img { width: 160px; }
 }
 
 .single-glass-card {
@@ -651,30 +658,6 @@ body.marketing.dark-header header{
     margin-top: 36px;
     border-radius: 999px;
     background: #ffffff;
-}
-
-.stats-zara-img{
-  width: 25vw;
-  height: auto;
-  aspect-ratio: 4 / 5;
-}
-
-.stats-zara-img img{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 1100px) {
-  .stats-zara-img{
-    width: 40vw;
-  }
-}
-
-@media (max-width: 768px) {
-  .stats-zara-img{
-    width: 320px;
-  }
 }
 
 @media (max-width: 520px) {

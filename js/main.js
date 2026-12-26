@@ -13,6 +13,7 @@ import { initHeroTrail } from './hero-trail.js';
 import { initCarousel3d } from './carousel3d.js';
 import { initCombinedScroll, initServicesBackground } from './combined-scroll.js';
 import { initCharismaticFlicker } from './reveal-text.js';
+import { initServices } from './services.js';
 import { initScrollCards } from './scroll-cards.js';
 import { initFaq } from './faq.js';
 import { initFooter } from './footer.js';
@@ -25,6 +26,7 @@ initHeader();
 initVideoObserver();
 initCharismaticFlicker();
 initServicesBackground();
+initServices();
 initFaq();
 initFooter();
 

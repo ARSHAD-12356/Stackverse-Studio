@@ -1,13 +1,11 @@
 {
-  "_source": "https://71three.com/ (reference/index.html, fetched 2026-12-01). Copy is verbatim, including typographic quotes and dashes.",
   "meta": {
-    "canonical": "https://71three.com/",
     "favicon": "/assets/images/stackverse-icon.png"
   },
   "header": {
     "logo": {
       "href": "/",
-      "alt": "71three",
+      "alt": "Stackverse Studio",
       "black": "images/site-logo.svg",
       "white": "images/site-logo-white.svg"
     },
@@ -64,8 +62,8 @@
         }
       ],
       "email": {
-        "label": "hello@71three.com",
-        "href": "mailto:hello@71three.com"
+        "label": "hello@stackversestudio.com",
+        "href": "mailto:hello@stackversestudio.com"
       },
       "instagram": {
         "href": "https://www.instagram.com/71.three",
@@ -74,9 +72,9 @@
     }
   },
   "hero": {
-    "headline": "A weak website makes a strong company look",
-    "headlineAccent": "average.",
-    "description": "We close the gap between the company you are and the company people see online.",
+    "headline": "A dull design makes a great brand look",
+    "headlineAccent": "small.",
+    "description": "We bridge the distance between how good you are and how you look online.",
     "primaryLink": {
       "label": "View Our Work",
       "href": "/latest-work"
@@ -85,7 +83,7 @@
       "label": "Book a Discovery Call",
       "href": "/contact"
     },
-    "stat": "150+ Websites Launched · Established 2012",
+    "stat": "50+ Websites Launched · Established 2026",
     "video": {
       "desktop": "/assets/video/hero.mp4",
       "mobile": "/assets/video/hero.mp4",
@@ -99,95 +97,89 @@
   },
   "carousel3d": [
     {
-      "title": "Mr Reward",
-      "intro": "A customer-loyalty platform redesigned to feel simpler, more credible, and ready for growth.",
-      "count": 620,
-      "countSuffix": "",
-      "statLabel": "businesses <br> onboarded",
-      "quote": "“Our old website made us look smaller than we were. The new one reflects the quality of our work - and clients take us seriously before we ever speak.”",
+      "title": "Ricky Tasha",
+      "intro": "A heritage ethnic-wear label from 1983, rebuilt as an online store that feels as rich as its sarees.",
+      "quote": "Four decades of craftsmanship, now shown online with the same care: festive edits, bestsellers and the founder’s story, all built to turn browsers into buyers.",
       "link": {
         "label": "Visit Live Site",
-        "href": "https://mrreward.com/",
+        "href": "https://www.rickytasha.in/",
         "target": "_blank"
       },
       "categories": [
-        "Product Strategy",
+        "E-commerce",
         "UX/UI",
         "Web Design",
         "Development"
       ],
       "images": [
-        "3d-carousel/mrreward1.webp",
-        "3d-carousel/mrreward2.webp",
-        "3d-carousel/mrreward3.webp",
-        "3d-carousel/mrreward4.webp",
-        "3d-carousel/mrreward5.webp",
-        "3d-carousel/mrreward6.webp"
+        "3d-carousel/rickytasha5.webp",
+        "3d-carousel/rickytasha6.webp",
+        "3d-carousel/rickytasha1.webp",
+        "3d-carousel/rickytasha2.webp",
+        "3d-carousel/rickytasha3.webp",
+        "3d-carousel/rickytasha4.webp"
       ]
     },
     {
-      "title": "Just Falafel Vegan Cafe",
-      "intro": "A bold vegan restaurant redesigned to feel as distinctive as its food, space, and mission.",
-      "count": 400,
-      "countSuffix": "%",
-      "statLabel": "increase in <br>online orders",
-      "quote": "“The new website captures our brand’s energy and helped drive a major increase in online orders. Customers always share how impressed they are.”",
+      "title": "NextFurn Overseas",
+      "intro": "A furniture maker for offices, schools and hospitals, rebuilt as a catalogue and store that sells to businesses and homes alike.",
+      "quote": "From office tables to sofas and mattresses, hundreds of products now sit in one clear catalogue, with categories, bestsellers and enquiries a click away.",
       "link": {
         "label": "Visit Live Site",
-        "href": "https://jfvegancafe.com/",
+        "href": "https://nextfurnoverseas.com/",
         "target": "_blank"
       },
       "categories": [
-        "SEO Strategy",
+        "E-commerce",
         "UX/UI",
         "Web Design",
         "Development"
       ],
       "images": [
-        "3d-carousel/jfvegan1.webp",
-        "3d-carousel/jfvegan2.webp",
-        "3d-carousel/jfvegan3.webp",
-        "3d-carousel/jfvegan4.webp",
-        "3d-carousel/jfvegan5.webp",
-        "3d-carousel/jfvegan6.webp"
+        "3d-carousel/nextfurn5.webp",
+        "3d-carousel/nextfurn6.webp",
+        "3d-carousel/nextfurn1.webp",
+        "3d-carousel/nextfurn2.webp",
+        "3d-carousel/nextfurn3.webp",
+        "3d-carousel/nextfurn4.webp"
       ]
     },
     {
-      "title": "Aquila Engineering",
-      "intro": "An offshore drilling technology company redesigned to make complex systems clear, credible, and modern.",
-      "count": 54,
-      "countSuffix": "%",
-      "statLabel": "lower bounce rate <br>after redesign",
-      "quote": "“They made a complex business easy to understand without making it feel simple. Clients can now see the depth of Aquila's capabilities immediately.”",
+      "title": "Fashino",
+      "intro": "A modern fashion store for men, women and kids, designed to make browsing feel easy and premium.",
+      "quote": "From new arrivals to trending styles, every collection has its own space, so shoppers find what they like and get to the cart faster.",
       "link": {
         "label": "Visit Live Site",
-        "href": "https://www.aquila-engineer.com/",
+        "href": "https://fashino.vercel.app/",
         "target": "_blank"
       },
       "categories": [
-        "Motion Design",
+        "E-commerce",
         "UX/UI",
         "Web Design",
         "Development"
       ],
       "images": [
-        "3d-carousel/aquila1.webp",
-        "3d-carousel/aquila2.webp",
-        "3d-carousel/aquila3.webp",
-        "3d-carousel/aquila4.webp",
-        "3d-carousel/aquila5.webp",
-        "3d-carousel/aquila6.webp"
+        "3d-carousel/fashino5.webp",
+        "3d-carousel/fashino6.webp",
+        "3d-carousel/fashino1.webp",
+        "3d-carousel/fashino2.webp",
+        "3d-carousel/fashino3.webp",
+        "3d-carousel/fashino4.webp"
       ]
     }
   ],
   "services": {
-    "headlineBefore": "Everything your business needs to ",
+    "headlineBefore": "Everything your business <br>needs to ",
     "headlineAccent": "stand out",
     "headlineAfter": " and grow.",
     "label": "Services",
     "columns": [
       {
-        "title": "Design & Development",
+        "title": "Design & <br>Development",
+        "icon": "code",
+        "art": "laptop",
+        "link": { "label": "Explore Services", "href": "/design-development" },
         "items": [
           "Website Strategy",
           "UX/UI Design",
@@ -200,7 +192,10 @@
         ]
       },
       {
-        "title": "Digital Marketing",
+        "title": "Digital <br>Marketing",
+        "icon": "megaphone",
+        "art": "marketing",
+        "link": { "label": "Explore Services", "href": "/digital-marketing-services" },
         "items": [
           "Marketing Strategy",
           "Search Engine Optimization",
@@ -325,11 +320,11 @@
     "items": [
       {
         "q": "What is a typical project investment?",
-        "a": "Engagements vary by scope, from pre-engineered websites to custom design, development, and marketing. Most range from $12,000–$25,000+."
+        "a": "Engagements vary by scope, from pre-engineered websites to custom design, development, and marketing. Most range from ₹12,000–₹25,000+."
       },
       {
         "q": "How long does a project take?",
-        "a": "Most projects take 6–10 weeks, while larger or more complex builds may span several months."
+        "a": "Most projects take 1–2 weeks, while larger or more complex builds may span several months."
       },
       {
         "q": "Do you redesign existing websites or only build new ones?",
@@ -369,12 +364,12 @@
       }
     ],
     "phone": {
-      "label": "(713) 489-6979",
-      "href": "tel:7134896979"
+      "label": "+91 91423 12801",
+      "href": "tel:+919142312801"
     },
     "email": {
-      "label": "hello@71three.com",
-      "href": "mailto:hello@71three.com"
+      "label": "hello@stackversestudio.com",
+      "href": "mailto:hello@stackversestudio.com"
     },
     "instagram": {
       "href": "https://www.instagram.com/71.three",
@@ -388,7 +383,7 @@
       "label": "Book a Discovery Call",
       "href": "/contact"
     },
-    "copyright": "© 2026 71Three. All Rights Reserved.",
+    "copyright": "© 2026 Stackverse Studio. All Rights Reserved.",
     "logo": {
       "href": "/",
       "alt": "Stackverse Studio",

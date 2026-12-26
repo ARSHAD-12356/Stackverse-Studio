@@ -36,7 +36,7 @@
 
         <!-- Contact form: revealed as the Earth sinks away -->
         <div class="tl-contact-inner">
-            <form class="tl-contact-form" action="#" method="POST" id="form71three">
+            <form class="tl-contact-form" action="#" method="POST" id="contactForm">
 
                 <!-- Spam Honeypot -->
                 <input type="checkbox" name="botcheck" style="display: none;">
@@ -75,7 +75,7 @@
         <!-- Form: UI only for now (backend will be connected later) -->
         <script>
           (function () {
-            var form = document.getElementById("form71three");
+            var form = document.getElementById("contactForm");
             if (!form) return;
             form.addEventListener("submit", function (e) {
               e.preventDefault();

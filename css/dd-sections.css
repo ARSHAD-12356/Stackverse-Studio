@@ -130,41 +130,16 @@
   margin-bottom: 64px;
 }
 
-.project-media { position: absolute; inset: 0; }
+.project-media { position: absolute; inset: 0; background: var(--frame, #EFECE6); }   /* --frame: colour around the video, set in the HTML */
 .project-media > video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;                             /* the whole recording, never cropped */
 }
 
-.sticky-zaraled-project { opacity: 0; }            /* JS fades it in over the Falafel media */
-
-.dd-zara-right {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-}
-
-.zara-img,
-.zara-video {
-  width: 15.83vw;                                  /* 228px */
-  aspect-ratio: 228 / 435;
-}
-
-.zara-img img,
-.zara-video video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 20px;
-}
+.project-media + .project-media { opacity: 0; }     /* JS fades each one in over the last */
 
 .sticky-right {
   position: relative;
@@ -197,7 +172,7 @@
 
 .sticky-content-scroll .tl-simple-btn { padding-bottom: 3px; }
 
-/* Reduced motion: no pin; show both projects' text, Falafel media only. */
+/* Reduced motion: no pin; show every project's text, first media only. */
 .tl-sticky-projects.dd-static .sticky-project-right-scroll { position: static; display: block; margin-top: 32px; }
 .tl-sticky-projects.dd-static .sticky-right { overflow: visible; }
 .tl-sticky-projects.dd-static .sticky-project-animation { height: auto; }
@@ -222,9 +197,6 @@
   }
 
   .sticky-project-media-stack { flex: 1 1 0; height: auto; min-height: 0; margin-bottom: 0; }
-  .dd-zara-right { margin: 0 35px; }
-  .zara-img,
-  .zara-video { width: auto; max-width: none; height: 76%; }
 
   .sticky-right { flex: 1 1 auto; max-width: none; margin-right: 0; }
   .sticky-content-scroll { padding: 0 20px; }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   71Three — Contact: intro sequence + stars (tl- prefixed)
+   Contact: intro sequence + stars (tl- prefixed)
    --------------------------------------------------------------------------
    Ported from 7 - Contact/script.js with all selectors prefixed with tl-
    to avoid conflicts with other pages' styles and scripts.

@@ -1,6 +1,7 @@
 // Builds the page sections (hero -> footer) from content.json. The markup mirrors the
 // live 71three.com DOM 1:1 so the original class names and CSS map directly.
 import content from '../content.json';
+import { arrowIcon, checkIcon, glyphs, illustrations, ribbonArt } from './services-art.js';
 import { asset } from './assets.js';
 
 const ARROW_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 17V7H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -47,16 +48,16 @@ function hero() {
 function carousel() {
   const projects = content.carousel3d;
   const text = projects.map((p, i) => `
-          <div class="inner-content-3d project-content-${i + 1}" data-count="${p.count}">
+          <div class="inner-content-3d project-content-${i + 1}"${p.count != null ? ` data-count="${p.count}"` : ''}>
             <div class="carousle-content-top">
               <div class="carousle-intro">
                 <h2>${esc(p.title)}</h2>
                 <p>${esc(p.intro)}</p>
-              </div>
+              </div>${p.count != null ? `
               <div class="carousle-static-info">
                 <span class="count-num">0</span>${p.countSuffix ? `<span>${esc(p.countSuffix)}</span>` : ''}
                 <p>${withBreaks(p.statLabel)}</p>
-              </div>
+              </div>` : ''}
             </div>
             <div class="carousle-content-middle">
               <h3>${esc(p.quote)}</h3>
@@ -92,6 +93,25 @@ function carousel() {
   </section>`;
 }
 
+// One Services card; "icon" and "art" are keys into services-art.js.
+const serviceCard = (c) => `
+              <article class="svc-card svc-card--${c.art}">
+                <div class="svc-card__tilt">
+                  <div class="svc-glass"></div>
+                  <div class="svc-icon">${glyphs[c.icon]}</div>
+                  <div class="svc-body">
+                    <h3 class="svc-title">${withBreaks(c.title)}</h3>
+                    <ul class="svc-list">
+                      ${c.items.map((li) => `<li>${checkIcon}<span>${esc(li)}</span></li>`).join('\n                      ')}
+                    </ul>
+                    <a class="svc-cta" href="${esc(c.link.href)}" aria-label="${esc(c.link.label)}: ${esc(c.title.replace('<br>', ''))}">
+                      <span>${esc(c.link.label)}</span><span class="svc-cta__btn">${arrowIcon}</span>
+                    </a>
+                  </div>
+                  ${illustrations[c.art]()}
+                </div>
+              </article>`;
+
 function combined() {
   const s = content.services;
   const m = content.movingImages;
@@ -104,21 +124,15 @@ function combined() {
   <section class="combind-scroll-animation relative">
     <div class="services-section-outer">
       <div class="services-section">
-        <div class="tl-base-container">
-          <div class="tl-services-top">
-            <h2 class="tl-section-headline-two">${esc(s.headlineBefore)}<span class="charismatic-effect">${esc(s.headlineAccent)}</span>${esc(s.headlineAfter)}</h2>
-            <h3>${esc(s.label)}</h3>
-          </div>
-          <div class="tl-services-wrapper">
-            ${s.columns.map((c) => `
-            <div class="tl-service-col">
-              <h3 class="tl-service-title">${esc(c.title)}</h3>
-              <div class="service-col-list">
-                <ul>
-                  ${c.items.map((li) => `<li>${esc(li)}</li>`).join('\n                  ')}
-                </ul>
-              </div>
-            </div>`).join('')}
+        <div class="svc">
+          ${ribbonArt()}
+          <div class="svc-inner">
+            <div class="svc-head">
+              <p class="svc-label">${esc(s.label)}</p>
+              <h2 class="svc-headline">${withBreaks(s.headlineBefore)}<span class="charismatic-effect">${esc(s.headlineAccent)}</span>${esc(s.headlineAfter)}</h2>
+            </div>
+            <div class="svc-cards">${s.columns.map(serviceCard).join('')}
+            </div>
           </div>
         </div>
       </div>

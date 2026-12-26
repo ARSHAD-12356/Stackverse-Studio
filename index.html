@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Houston Web Design Experts | 71Three</title>
-  <meta name="description" content="71Three is a creative agency that specializes in Website Design, Marketing and Mobile apps. Top rated Web Design Company.">
+  <title>Stackverse Studio | Website Design, Development &amp; Digital Marketing</title>
+  <meta name="description" content="Stackverse Studio is a creative agency for website design, development and digital marketing.">
   <link rel="shortcut icon" href="/assets/images/stackverse-icon.png" type="image/png">
-  <link rel="canonical" href="https://71three.com/">
-  <meta property="og:url" content="https://71three.com/">
-  <meta property="og:title" content="Houston Web Design Experts | 71Three">
-  <meta property="og:description" content="71Three is a creative agency that specializes in Website Design, Marketing and Mobile apps. Top rated Web Design Company.">
+  <!-- Once the live domain is known, add rel="canonical" and og:url here. -->
+  <meta property="og:title" content="Stackverse Studio | Website Design, Development &amp; Digital Marketing">
+  <meta property="og:description" content="Stackverse Studio is a creative agency for website design, development and digital marketing.">
   <!-- Preload the two most-used faces. Apparel preloads the .woff because the
        original @font-face lists it first, so that is the file browsers fetch. -->
   <link rel="preload" href="/assets/fonts/MaisonNeue-Book.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/apparel-regularit-webfont.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/images/stackverse-logo-cut.png" as="image">
+  <link rel="preload" href="/assets/images/stackverse-header-logo-white.png" as="image">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/loader.css">
@@ -22,21 +21,98 @@
   <link rel="stylesheet" href="/css/hero.css">
   <link rel="stylesheet" href="/css/carousel3d.css">
   <link rel="stylesheet" href="/css/combined-scroll.css">
+  <link rel="stylesheet" href="/css/services.css">
   <link rel="stylesheet" href="/css/scroll-cards.css">
   <link rel="stylesheet" href="/css/faq.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/short-viewport.css">
 </head>
 <body class="home absolute-header home-no-scroll">
-    <!-- loader animation-->
-    <div class="ta-loader">
-        <div class="logoanimation sv-logo" role="img" aria-label="Stackverse Studio">
-            <span class="sv-piece sv-icon-top"></span>
-            <span class="sv-piece sv-icon-bottom"></span>
-            <span class="sv-piece sv-divider"></span>
-            <span class="sv-piece sv-word"></span>
-            <span class="sv-piece sv-studio"></span>
-            <span class="sv-piece sv-tagline"></span>
+    <!-- loader animation (css/loader.css, js/loader.js) -->
+    <div class="ta-loader" role="img" aria-label="Stackverse Studio">
+        <div class="ld-lockup">
+            <div class="ld-mark" aria-hidden="true">
+                <span class="ld-glow"></span>
+                <svg viewBox="0 0 302 361">
+                    <defs>
+                        <linearGradient id="ld-top" x1="1" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#BC44FF"/>
+                            <stop offset=".55" stop-color="#A035FB"/>
+                            <stop offset="1" stop-color="#7426F0"/>
+                        </linearGradient>
+                        <linearGradient id="ld-bottom" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#C03CFF"/>
+                            <stop offset=".5" stop-color="#7A14F8"/>
+                            <stop offset="1" stop-color="#3A0CC8"/>
+                        </linearGradient>
+                        <linearGradient id="ld-white" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FFFFFF"/>
+                            <stop offset="1" stop-color="#E9E2FA"/>
+                        </linearGradient>
+                        <linearGradient id="ld-shine" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                            <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+                            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                        </linearGradient>
+                        <path id="ld-r1" d="M210 0L199 66Q197 75 187 80L72 134Q66 137 63 141L33 126Q15 115 15 100Q15 91 25 86Z"/>
+                        <path id="ld-r2" d="M14 92Q0 101 0 118V170Q2 190 25 202L90 236Q100 241 110 236L176 204L62 145L32 130Q11 117 14 92Z"/>
+                        <path id="ld-r3" d="M127 135L191 105Q201 99 212 104L277 138Q302 152 302 175V225Q301 243 285 251Q290 242 289 232Q286 219 270 211L240 196Z"/>
+                        <path id="ld-r4" d="M238 199L270 215Q287 224 287 238Q287 247 277 253L54 360L59 295Q60 285 71 279L225 209Q234 205 238 199Z"/>
+                        <clipPath id="ld-all"><use href="#ld-r1"/><use href="#ld-r2"/><use href="#ld-r3"/><use href="#ld-r4"/></clipPath>
+                    </defs>
+                    <!-- "<" : purple top + white left ribbon; ">" : white right + purple bottom ribbon -->
+                    <g class="ld-half ld-half--a"><use href="#ld-r1" fill="url(#ld-top)"/><use href="#ld-r2" fill="url(#ld-white)"/></g>
+                    <g class="ld-half ld-half--b"><use href="#ld-r3" fill="url(#ld-white)"/><use href="#ld-r4" fill="url(#ld-bottom)"/></g>
+                    <g clip-path="url(#ld-all)"><g class="ld-sheen"><rect x="0" y="-60" width="90" height="480" fill="url(#ld-shine)" transform="skewX(-20)"/></g></g>
+                </svg>
+            </div>
+
+            <!-- Brand name: the logo wordmark, one clip per letter so each can animate -->
+            <svg class="ld-name" viewBox="400 52 942 222" aria-hidden="true">
+                <defs>
+                    <image id="ld-word" href="/assets/images/stackverse-header-logo-white.png" width="1339" height="361"/>
+                    <clipPath id="ld-c0"><path d="M400 50L400 194L512.5 194L512.5 50Z"/></clipPath>
+                    <clipPath id="ld-c1"><path d="M512.5 50L512.5 194L571 194L582 163L600 114L600 50Z"/></clipPath>
+                    <clipPath id="ld-c2"><path d="M600 50L600 114L582 163L571 194L610 194L639 136L668 194L707 194L702 175L695 163L686 140L680 50Z"/></clipPath>
+                    <clipPath id="ld-c3"><path d="M680 50L686 140L695 163L702 175L707 194L790 194L790 50Z"/></clipPath>
+                    <clipPath id="ld-c4"><path d="M790 50L790 194L908 194L887 100L887 50Z"/></clipPath>
+                    <clipPath id="ld-c5"><path d="M887 50L887 100L908 194L979 194L979 140L990 110L998 94L1000 50Z"/></clipPath>
+                    <clipPath id="ld-c6"><path d="M1000 50L998 94L990 110L979 140L979 194L1090 194L1090 50Z"/></clipPath>
+                    <clipPath id="ld-c7"><path d="M1090 50L1090 194L1151.5 194L1151.5 50Z"/></clipPath>
+                    <clipPath id="ld-c8"><path d="M1151.5 50L1151.5 194L1238 194L1238 50Z"/></clipPath>
+                    <clipPath id="ld-c9"><path d="M1238 50L1238 194L1342 194L1342 50Z"/></clipPath>
+                    <clipPath id="ld-c10"><path d="M639 136L668 194L610 194Z"/></clipPath>
+                    <clipPath id="ld-c11"><path d="M400 210L490 210L490 278L400 278Z"/></clipPath>
+                    <clipPath id="ld-c12"><path d="M490 210L614 210L614 278L490 278Z"/></clipPath>
+                    <clipPath id="ld-c13"><path d="M614 210L742 210L742 278L614 278Z"/></clipPath>
+                    <clipPath id="ld-c14"><path d="M742 210L874 210L874 278L742 278Z"/></clipPath>
+                    <clipPath id="ld-c15"><path d="M874 210L968 210L968 278L874 278Z"/></clipPath>
+                    <clipPath id="ld-c16"><path d="M968 210L1080 210L1080 278L968 278Z"/></clipPath>
+                    <clipPath id="ld-line"><path d="M380 40H1360V194H380Z"/></clipPath>
+                </defs>
+                <g clip-path="url(#ld-line)">
+                    <g class="ld-ch" style="--i:0"><use href="#ld-word" clip-path="url(#ld-c0)"/></g>
+                    <g class="ld-ch" style="--i:1"><use href="#ld-word" clip-path="url(#ld-c1)"/></g>
+                    <g class="ld-ch" style="--i:2"><use href="#ld-word" clip-path="url(#ld-c2)"/></g>
+                    <g class="ld-ch" style="--i:3"><use href="#ld-word" clip-path="url(#ld-c3)"/></g>
+                    <g class="ld-ch" style="--i:4"><use href="#ld-word" clip-path="url(#ld-c4)"/></g>
+                    <g class="ld-ch" style="--i:5"><use href="#ld-word" clip-path="url(#ld-c5)"/></g>
+                    <g class="ld-ch" style="--i:6"><use href="#ld-word" clip-path="url(#ld-c6)"/></g>
+                    <g class="ld-ch" style="--i:7"><use href="#ld-word" clip-path="url(#ld-c7)"/></g>
+                    <g class="ld-ch" style="--i:8"><use href="#ld-word" clip-path="url(#ld-c8)"/></g>
+                    <g class="ld-ch" style="--i:9"><use href="#ld-word" clip-path="url(#ld-c9)"/></g>
+                </g>
+                <g class="ld-tri"><use href="#ld-word" clip-path="url(#ld-c10)"/></g>
+                <!-- STUDIO, centred under the word (left-aligned in the logo file) -->
+                <g transform="translate(135.5 0)">
+                    <g class="ld-sub" style="--i:0"><use href="#ld-word" clip-path="url(#ld-c11)"/></g>
+                    <g class="ld-sub" style="--i:1"><use href="#ld-word" clip-path="url(#ld-c12)"/></g>
+                    <g class="ld-sub" style="--i:2"><use href="#ld-word" clip-path="url(#ld-c13)"/></g>
+                    <g class="ld-sub" style="--i:3"><use href="#ld-word" clip-path="url(#ld-c14)"/></g>
+                    <g class="ld-sub" style="--i:4"><use href="#ld-word" clip-path="url(#ld-c15)"/></g>
+                    <g class="ld-sub" style="--i:5"><use href="#ld-word" clip-path="url(#ld-c16)"/></g>
+                </g>
+            </svg>
         </div>
     </div>
 
@@ -107,7 +183,7 @@
                     </li>
                 </ul>
                     <div class="m-site-menu__foot">
-                        <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s" href="mailto:hello@71three.com">hello@71three.com</a>
+                        <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s" href="mailto:hello@stackversestudio.com">hello@stackversestudio.com</a>
                         <a class="m-site-menu__social m-site-menu__fade" style="--d:.58s" href="https://www.instagram.com/71.three" aria-label="Instagram">
                             <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M24 0C28.4183 0 32 3.58172 32 8V24C32 28.4183 28.4183 32 24 32H8C3.58172 32 0 28.4183 0 24V8C0 3.58172 3.58172 0 8 0H24ZM16.5 9.5C12.9101 9.5 10 12.4101 10 16C10 19.5899 12.9101 22.5 16.5 22.5C20.0899 22.5 23 19.5899 23 16C23 12.4101 20.0899 9.5 16.5 9.5ZM25.5 5.5C24.6716 5.5 24 6.17157 24 7C24 7.82843 24.6716 8.5 25.5 8.5C26.3284 8.5 27 7.82843 27 7C27 6.17157 26.3284 5.5 25.5 5.5Z" fill="currentColor"/></svg>
                         </a>

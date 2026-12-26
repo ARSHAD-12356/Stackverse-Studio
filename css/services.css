@@ -1,0 +1,351 @@
+/*
+ * Services: two glass cards with layered illustrations over a floating ribbon.
+ * Sizes are in --u, one pixel of the 1731px-wide reference design, so the whole
+ * composition scales together. The outer .services-section rules (slide-up panel)
+ * live in combined-scroll.css.
+ */
+.services-section { padding: 0; container-type: inline-size; }
+
+.services-section,
+.services-section.off-white-bg { background: #fbf8fa; }
+
+.svc {
+  --u: calc(min(100cqw, 2100px) / 1731);
+  --svc-ink: #15102a;
+  --svc-accent: #5a14b4;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: calc(var(--u) * 92) 0 calc(var(--u) * 90);
+  overflow: hidden;
+}
+
+/* Ambient light, drifting slowly */
+.svc::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 42% at 66% 12%, rgba(246, 226, 250, .75), transparent 70%),
+    radial-gradient(40% 46% at 88% 78%, rgba(214, 192, 248, .45), transparent 72%),
+    radial-gradient(36% 40% at 8% 82%, rgba(233, 222, 248, .6), transparent 72%);
+}
+
+.svc-ribbon {
+  position: absolute;
+  top: calc(var(--u) * 52);
+  left: 50%;
+  z-index: -1;
+  width: max(100%, calc(var(--u) * 1731));
+  height: calc(var(--u) * 909);
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.svc-inner {
+  width: calc(var(--u) * 1731);
+  margin: 0 auto;
+  padding: 0 calc(var(--u) * 55) 0 calc(var(--u) * 63);
+}
+
+/* ---------- Header ---------- */
+.svc-head { padding-left: calc(var(--u) * 30); margin-bottom: calc(var(--u) * 32); }
+
+.svc-label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 18);
+  margin: 0;
+  color: var(--svc-accent);
+  font-size: calc(var(--u) * 19);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.svc-label::after {
+  content: '';
+  width: calc(var(--u) * 152);
+  height: 1px;
+  background: linear-gradient(90deg, #b9a5d8, rgba(185, 165, 216, .35));
+}
+
+.svc-headline {
+  margin: calc(var(--u) * 20) 0 0;
+  color: #29223d;
+  font-size: calc(var(--u) * 67.5);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+
+.svc-headline .charismatic-effect {
+  color: var(--svc-accent);
+  font-family: var(--font-accent);
+  font-size: 1.12em;
+  font-weight: 400;
+  line-height: 0;
+  -webkit-text-stroke: .012em currentColor;
+  letter-spacing: 0;
+}
+
+.svc-headline::after {
+  content: '';
+  display: block;
+  width: calc(var(--u) * 76);
+  height: calc(var(--u) * 6);
+  margin-top: calc(var(--u) * 22);
+  border-radius: 99px;
+  background: linear-gradient(90deg, #5a14b4, #7a2fe0);
+}
+
+/* ---------- Cards ---------- */
+.svc-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 45);
+}
+
+.svc-card {
+  position: relative;
+  min-height: calc(var(--u) * 592);
+  color: var(--svc-ink);
+}
+
+/* services.js tilts this; the hit area (.svc-card) stays still, so the hover never flickers */
+.svc-card__tilt { position: relative; height: 100%; will-change: transform; }
+
+/* Glass slab in perspective: its left edge sits further back, as in the design */
+.svc-glass {
+  position: absolute;
+  inset: calc(var(--u) * 21) 0;
+  transform: perspective(calc(var(--u) * 1400)) translateX(calc(var(--u) * -25)) rotateY(-14.5deg) scaleX(1.03);
+  border: 1px solid rgba(172, 144, 220, .32);
+  border-radius: calc(var(--u) * 78);
+  background: linear-gradient(115deg, rgba(247, 241, 250, .96) 0%, rgba(236, 225, 248, .96) 55%, rgba(205, 184, 243, .96) 100%);
+  box-shadow:
+    inset 0 calc(var(--u) * -3) calc(var(--u) * 5) rgba(255, 255, 255, .9),
+    inset calc(var(--u) * -2) 0 calc(var(--u) * 4) rgba(255, 255, 255, .8),
+    0 calc(var(--u) * 14) calc(var(--u) * 22) rgba(74, 45, 120, .1),
+    0 calc(var(--u) * 38) calc(var(--u) * 60) rgba(74, 45, 120, .17);
+  transition: box-shadow .6s ease;
+}
+
+.svc-glass::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 6) calc(var(--u) * 11) calc(var(--u) * 17) calc(var(--u) * 10);
+  border: calc(var(--u) * 3) solid #fff;
+  border-radius: calc(var(--u) * 68);
+  background:
+    radial-gradient(62% 62% at 98% 84%, rgba(186, 148, 245, .72), rgba(206, 180, 248, .32) 48%, transparent 76%),
+    linear-gradient(125deg, #fbf7fa 0%, #f8f2f8 48%, #f0e6fa 100%);
+  box-shadow: inset 0 0 calc(var(--u) * 26) rgba(255, 255, 255, .95), 0 0 calc(var(--u) * 8) rgba(255, 255, 255, .8);
+}
+
+/* Extra glow, faded in on hover */
+.svc-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 calc(var(--u) * 50) calc(var(--u) * 90) rgba(112, 0, 248, .26);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.svc-icon {
+  position: absolute;
+  top: calc(var(--u) * 22);
+  left: calc(var(--u) * 44);
+  z-index: 2;
+  width: calc(var(--u) * 106);
+  height: calc(var(--u) * 103);
+  border-radius: calc(var(--u) * 27);
+  background: linear-gradient(145deg, #a873f0 0%, #7f44da 42%, #5b27b6 100%);
+  box-shadow:
+    inset calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 3) rgba(225, 200, 255, .75),
+    inset calc(var(--u) * -5) calc(var(--u) * -5) calc(var(--u) * 2) rgba(150, 100, 232, .85),
+    0 calc(var(--u) * 14) calc(var(--u) * 26) rgba(112, 48, 214, .34);
+  transition: transform .6s cubic-bezier(.2, .9, .25, 1.25), box-shadow .5s ease;
+}
+
+.svc-icon svg { display: block; width: 100%; height: 100%; }
+
+.svc-body {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--u) * 64) 0 calc(var(--u) * 60) calc(var(--u) * 69);
+}
+
+.svc-title {
+  width: min-content;
+  margin: 0 0 calc(var(--u) * 28) calc(var(--u) * 120);
+  color: #100b22;
+  font-size: calc(var(--u) * 38);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.svc-list { width: max-content; margin: 0; padding: 0; list-style: none; }
+
+.svc-list li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 27);
+  height: calc(var(--u) * 35.2);
+  font-size: calc(var(--u) * 22);
+  line-height: 1.2;
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), color .3s ease;
+}
+
+/* Maison Neue sits high in its line box; this centres it on the icons */
+.svc-list span,
+.svc-cta > span:first-child { padding-top: .2em; }
+
+.svc-check {
+  flex: none;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  fill: #8f56d8;
+  border-radius: 50%;
+  transition: fill .3s ease, box-shadow .3s ease, transform .4s ease;
+}
+
+.svc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+  margin: calc(var(--u) * 24) 0 0 calc(var(--u) * 4);
+  color: var(--svc-accent);
+  font-size: calc(var(--u) * 21.5);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 99px;
+}
+
+.svc-cta__btn {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 52);
+  height: calc(var(--u) * 52);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #f7f0fc);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(90, 40, 160, .18), inset 0 0 0 1px rgba(255, 255, 255, .9);
+  transition: background .4s ease, color .4s ease, box-shadow .4s ease;
+}
+
+.svc-cta__btn svg { width: 46%; height: 46%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- Illustrations ---------- */
+.svc-art {
+  position: absolute;
+  top: calc(var(--u) * 132);
+  z-index: 1;
+  height: calc(var(--u) * 470);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.svc-card--laptop .svc-art { left: calc(var(--u) * 347); width: calc(var(--u) * 440); }
+.svc-card--marketing .svc-art { left: calc(var(--u) * 394); width: calc(var(--u) * 420); }
+
+/* ---------- Hover (mouse only; the tilt and parallax are in services.js) ---------- */
+@media (hover: hover) {
+  .svc-card:hover .svc-glass::after { opacity: 1; }
+
+  .svc-card:hover .svc-icon {
+    transform: rotate(-6deg) scale(1.08);
+    box-shadow:
+      inset calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 3) rgba(225, 200, 255, .75),
+      inset calc(var(--u) * -5) calc(var(--u) * -5) calc(var(--u) * 2) rgba(150, 100, 232, .85),
+      0 calc(var(--u) * 16) calc(var(--u) * 40) rgba(112, 0, 248, .5);
+  }
+
+  .svc-list li:hover { transform: translateX(calc(var(--u) * 8)); color: var(--svc-accent); }
+  .svc-list li:hover .svc-check { fill: var(--color-primary); transform: scale(1.12); box-shadow: 0 0 0 calc(var(--u) * 5) rgba(112, 0, 248, .14); }
+
+  .svc-cta:hover .svc-cta__btn { background: var(--color-primary); color: #fff; box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 22) rgba(112, 0, 248, .38); }
+  .svc-cta:hover .svc-cta__btn svg { transform: translateX(calc(var(--u) * 4)); }
+}
+
+/* ---------- Idle motion; runs only while the section is on screen (.is-live) ---------- */
+@keyframes svc-float { from { transform: translateY(var(--from, 6px)); } to { transform: translateY(var(--to, -10px)); } }
+@keyframes svc-ribbon { from { transform: translate(0, 0); } to { transform: translate(-14px, 16px); } }
+@keyframes svc-light { from { transform: translate(-2%, -1%); } to { transform: translate(2%, 2%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc::before { animation: svc-light 16s ease-in-out infinite alternate paused; }
+  .svc-ribbon__move { animation: svc-ribbon 11s ease-in-out infinite alternate paused; }
+  .svc-float--browser { animation: svc-float 5.2s ease-in-out infinite alternate paused; --to: -18px; }
+  .svc-float--tile { animation: svc-float 3.8s ease-in-out -1.5s infinite alternate paused; --to: -16px; }
+  .svc-float--panel { animation: svc-float 5.6s ease-in-out -2s infinite alternate paused; --to: -16px; }
+  .svc-float--arrow { animation: svc-float 4.2s ease-in-out infinite alternate paused; --to: -14px; }
+  .svc.is-live::before,
+  .svc.is-live .svc-ribbon__move,
+  .svc.is-live .svc-float { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc *, .svc *::before, .svc *::after { transition: none !important; }
+}
+
+/* ---------- Tablet: cards stack, each keeps the full composition ---------- */
+@media (max-width: 1023px) {
+  .svc { --u: calc(100cqw / 860); padding-block: 96px 80px; }
+  .svc-inner { width: 100%; padding: 0 calc(var(--u) * 41); }
+  .svc-head { padding-left: 0; margin-bottom: calc(var(--u) * 40); }
+  .svc-headline { font-size: calc(var(--u) * 57); }
+  .svc-cards { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 56); }
+  .svc-ribbon { width: calc(var(--u) * 1731); height: calc(var(--u) * 909); left: auto; right: 0; transform: none; opacity: .6; }
+}
+
+/* ---------- Phone: list first, illustration underneath ---------- */
+@media (max-width: 639px) {
+  .svc { --u: calc(100cqw / 430); padding-block: 84px 64px; }
+  .svc-inner { padding: 0 calc(var(--u) * 18); }
+  .svc-ribbon { opacity: .4; }
+  .svc-label { font-size: calc(var(--u) * 13); gap: calc(var(--u) * 12); }
+  .svc-label::after { width: calc(var(--u) * 80); }
+  .svc-headline { margin-top: calc(var(--u) * 16); font-size: calc(var(--u) * 41); line-height: 1.06; }
+  .svc-headline br { display: none; }
+  .svc-headline::after { width: calc(var(--u) * 56); height: calc(var(--u) * 5); margin-top: calc(var(--u) * 18); }
+  .svc-cards { gap: calc(var(--u) * 40); }
+  .svc-card { min-height: 0; }
+
+  .svc-glass {
+    inset: 0;
+    transform: perspective(calc(var(--u) * 1400)) rotateY(-4deg);
+    border-radius: calc(var(--u) * 44);
+  }
+  .svc-glass::before {
+    inset: calc(var(--u) * 4) calc(var(--u) * 6) calc(var(--u) * 10) calc(var(--u) * 5);
+    border-width: calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 38);
+  }
+
+  .svc-icon { top: calc(var(--u) * 26); left: calc(var(--u) * 26); width: calc(var(--u) * 78); height: calc(var(--u) * 76); border-radius: calc(var(--u) * 21); }
+  .svc-body { padding: calc(var(--u) * 32) calc(var(--u) * 28) 0; }
+  .svc-title { margin: 0 0 calc(var(--u) * 34) calc(var(--u) * 94); font-size: calc(var(--u) * 31); min-height: calc(var(--u) * 64); }
+  .svc-list { width: auto; }
+  .svc-list li { height: calc(var(--u) * 36); gap: calc(var(--u) * 16); font-size: calc(var(--u) * 17.5); }
+  .svc-check { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+  .svc-cta { margin: calc(var(--u) * 18) 0 0; font-size: calc(var(--u) * 18); }
+  .svc-cta__btn { width: calc(var(--u) * 48); height: calc(var(--u) * 48); }
+
+  .svc-card--laptop .svc-art,
+  .svc-card--marketing .svc-art {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: block;
+    width: calc(var(--u) * 320);
+    height: calc(var(--u) * 342);
+    margin: calc(var(--u) * 4) auto 0;
+  }
+}
