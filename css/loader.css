@@ -68,27 +68,75 @@
   animation: ldSheen 2.2s cubic-bezier(.5, 0, .3, 1) 1.9s infinite;
 }
 
-/* ---------- Brand name ---------- */
+/* ---------- Brand name (two GPU-composited image crops) ---------- */
 .ld-name {
   position: relative;
   display: block;
   width: clamp(260px, min(82vw, 62vh), 680px);
   aspect-ratio: 942 / 222;
-  overflow: visible;
 }
 
-/* Letters rise from behind the baseline, left to right */
-.ld-ch { animation: ldRise .7s cubic-bezier(.16, 1, .3, 1) calc(1.45s + var(--i) * .05s) both; }
-/* The purple triangle in the "A" pops in once the word is up */
-.ld-tri {
-  transform-origin: 639px 186px;
-  animation: ldPop .5s cubic-bezier(.3, 1.8, .5, 1) 2.15s both;
+.ld-word-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 63.964%; /* 142 / 222 */
+  overflow: hidden;
 }
-.ld-sub { animation: ldTrack .6s cubic-bezier(.16, 1, .3, 1) calc(2s + var(--i) * .05s) both; }
 
-@keyframes ldRise { from { transform: translateY(150px); } to { transform: none; } }
-@keyframes ldPop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
-@keyframes ldTrack { from { opacity: 0; transform: translateX(45px); } to { opacity: 1; transform: none; } }
+.ld-sub-mask {
+  position: absolute;
+  left: 14.384%; /* 135.5 / 942 — clips out the icon mark left of x=400 */
+  right: 0;      /* width = 806.5 (gives slide clearance on the right) */
+  top: 71.171%;  /* (210 - 52) / 222 */
+  height: 30.631%; /* 68 / 222 */
+  overflow: hidden;
+}
+
+.ld-word-line,
+.ld-sub {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.ld-word-line img,
+.ld-sub img {
+  position: absolute;
+  max-width: none;
+  width: 142.144%; /* 1339 / 942 */
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ld-word-line img {
+  left: -42.463%; /* -400 / 942 */
+  top: -36.62%;   /* -52 / 142 */
+}
+
+.ld-sub img {
+  width: 166.026%; /* 1339 / 806.5 */
+  left: -49.597%;  /* -400 / 806.5 */
+  top: -308.824%;  /* -210 / 68 */
+}
+
+/* Smooth GPU-only rise & track */
+.ld-word-line { animation: ldWordRise .62s cubic-bezier(.16, 1, .3, 1) 1.4s both; }
+.ld-sub { animation: ldSubTrack .52s cubic-bezier(.16, 1, .3, 1) 1.78s both; }
+
+@keyframes ldWordRise {
+  from { opacity: 0; transform: translate3d(0, 110%, 0); }
+  25%  { opacity: 1; }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes ldSubTrack {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 
 @keyframes ldFromLeft {
   from { opacity: 0; transform: translateX(-560px) rotate(-35deg) scale(.7); }

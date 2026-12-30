@@ -12,7 +12,7 @@ async function runLoader() {
     await lastLetter.finished.catch(() => {});
     if (!loader.isConnected) return;
   }
-  const exitAt = performance.now() + (prefersReducedMotion ? 300 : 550);
+  const exitAt = performance.now() + (prefersReducedMotion ? 150 : 120);
   return new Promise((resolve) => {
     const timeline = gsap.timeline({ paused: true });
     if (!prefersReducedMotion) {

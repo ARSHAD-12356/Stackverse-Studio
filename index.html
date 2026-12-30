@@ -109,122 +109,19 @@
         </svg>
       </div>
 
-      <!-- Brand name: the logo wordmark, one clip per letter so each can animate -->
-      <svg class="ld-name" viewBox="400 52 942 222" aria-hidden="true">
-        <defs>
-          <image id="ld-word" href="/assets/images/stackverse-header-logo-white.png" width="1339" height="361" />
-          <clipPath id="ld-c0">
-            <path d="M400 50L400 194L512.5 194L512.5 50Z" />
-          </clipPath>
-          <clipPath id="ld-c1">
-            <path d="M512.5 50L512.5 194L571 194L582 163L600 114L600 50Z" />
-          </clipPath>
-          <clipPath id="ld-c2">
-            <path d="M600 50L600 114L582 163L571 194L610 194L639 136L668 194L707 194L702 175L695 163L686 140L680 50Z" />
-          </clipPath>
-          <clipPath id="ld-c3">
-            <path d="M680 50L686 140L695 163L702 175L707 194L790 194L790 50Z" />
-          </clipPath>
-          <clipPath id="ld-c4">
-            <path d="M790 50L790 194L908 194L887 100L887 50Z" />
-          </clipPath>
-          <clipPath id="ld-c5">
-            <path d="M887 50L887 100L908 194L979 194L979 140L990 110L998 94L1000 50Z" />
-          </clipPath>
-          <clipPath id="ld-c6">
-            <path d="M1000 50L998 94L990 110L979 140L979 194L1090 194L1090 50Z" />
-          </clipPath>
-          <clipPath id="ld-c7">
-            <path d="M1090 50L1090 194L1151.5 194L1151.5 50Z" />
-          </clipPath>
-          <clipPath id="ld-c8">
-            <path d="M1151.5 50L1151.5 194L1238 194L1238 50Z" />
-          </clipPath>
-          <clipPath id="ld-c9">
-            <path d="M1238 50L1238 194L1342 194L1342 50Z" />
-          </clipPath>
-          <clipPath id="ld-c10">
-            <path d="M639 136L668 194L610 194Z" />
-          </clipPath>
-          <clipPath id="ld-c11">
-            <path d="M400 210L490 210L490 278L400 278Z" />
-          </clipPath>
-          <clipPath id="ld-c12">
-            <path d="M490 210L614 210L614 278L490 278Z" />
-          </clipPath>
-          <clipPath id="ld-c13">
-            <path d="M614 210L742 210L742 278L614 278Z" />
-          </clipPath>
-          <clipPath id="ld-c14">
-            <path d="M742 210L874 210L874 278L742 278Z" />
-          </clipPath>
-          <clipPath id="ld-c15">
-            <path d="M874 210L968 210L968 278L874 278Z" />
-          </clipPath>
-          <clipPath id="ld-c16">
-            <path d="M968 210L1080 210L1080 278L968 278Z" />
-          </clipPath>
-          <clipPath id="ld-line">
-            <path d="M380 40H1360V194H380Z" />
-          </clipPath>
-        </defs>
-        <g clip-path="url(#ld-line)">
-          <g class="ld-ch" style="--i:0">
-            <use href="#ld-word" clip-path="url(#ld-c0)" />
-          </g>
-          <g class="ld-ch" style="--i:1">
-            <use href="#ld-word" clip-path="url(#ld-c1)" />
-          </g>
-          <g class="ld-ch" style="--i:2">
-            <use href="#ld-word" clip-path="url(#ld-c2)" />
-          </g>
-          <g class="ld-ch" style="--i:3">
-            <use href="#ld-word" clip-path="url(#ld-c3)" />
-          </g>
-          <g class="ld-ch" style="--i:4">
-            <use href="#ld-word" clip-path="url(#ld-c4)" />
-          </g>
-          <g class="ld-ch" style="--i:5">
-            <use href="#ld-word" clip-path="url(#ld-c5)" />
-          </g>
-          <g class="ld-ch" style="--i:6">
-            <use href="#ld-word" clip-path="url(#ld-c6)" />
-          </g>
-          <g class="ld-ch" style="--i:7">
-            <use href="#ld-word" clip-path="url(#ld-c7)" />
-          </g>
-          <g class="ld-ch" style="--i:8">
-            <use href="#ld-word" clip-path="url(#ld-c8)" />
-          </g>
-          <g class="ld-ch" style="--i:9">
-            <use href="#ld-word" clip-path="url(#ld-c9)" />
-          </g>
-        </g>
-        <g class="ld-tri">
-          <use href="#ld-word" clip-path="url(#ld-c10)" />
-        </g>
-        <!-- STUDIO, centred under the word (left-aligned in the logo file) -->
-        <g transform="translate(135.5 0)">
-          <g class="ld-sub" style="--i:0">
-            <use href="#ld-word" clip-path="url(#ld-c11)" />
-          </g>
-          <g class="ld-sub" style="--i:1">
-            <use href="#ld-word" clip-path="url(#ld-c12)" />
-          </g>
-          <g class="ld-sub" style="--i:2">
-            <use href="#ld-word" clip-path="url(#ld-c13)" />
-          </g>
-          <g class="ld-sub" style="--i:3">
-            <use href="#ld-word" clip-path="url(#ld-c14)" />
-          </g>
-          <g class="ld-sub" style="--i:4">
-            <use href="#ld-word" clip-path="url(#ld-c15)" />
-          </g>
-          <g class="ld-sub" style="--i:5">
-            <use href="#ld-word" clip-path="url(#ld-c16)" />
-          </g>
-        </g>
-      </svg>
+      <!-- Brand name: two GPU-composited HTML image crops (no 17 SVG clipPath clones) -->
+      <div class="ld-name" aria-hidden="true">
+        <div class="ld-word-mask">
+          <div class="ld-word-line">
+            <img src="/assets/images/stackverse-header-logo-white.png" alt="" decoding="sync" draggable="false" />
+          </div>
+        </div>
+        <div class="ld-sub-mask">
+          <div class="ld-sub">
+            <img src="/assets/images/stackverse-header-logo-white.png" alt="" decoding="sync" draggable="false" />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
