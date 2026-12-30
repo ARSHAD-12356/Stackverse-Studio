@@ -20,7 +20,8 @@
           },
           {
             "label": "Digital Marketing",
-            "href": "/digital-marketing-services"
+            "href": "/digital-marketing-services",
+            "feature": "digitalMarketing"
           }
         ]
       },
@@ -46,7 +47,8 @@
         },
         {
           "label": "Digital Marketing",
-          "href": "/digital-marketing-services"
+          "href": "/digital-marketing-services",
+            "feature": "digitalMarketing"
         },
         {
           "label": "Work",
@@ -66,13 +68,13 @@
         "href": "mailto:hello@stackversestudio.com"
       },
       "instagram": {
-        "href": "https://www.instagram.com/71.three",
+        "href": "https://www.instagram.com/stackverse_studio/",
         "ariaLabel": "Instagram"
       }
     }
   },
   "hero": {
-    "headline": "A dull design makes a great brand look",
+    "headline": ["A dull design", "makes a great", "brand look"],
     "headlineAccent": "small.",
     "description": "We bridge the distance between how good you are and how you look online.",
     "primaryLink": {
@@ -83,17 +85,7 @@
       "label": "Book a Discovery Call",
       "href": "/contact"
     },
-    "stat": "50+ Websites Launched · Established 2026",
-    "video": {
-      "desktop": "/assets/video/hero.mp4",
-      "mobile": "/assets/video/hero.mp4",
-      "breakpoint": "(max-width: 768px)"
-    },
-    "videoLocal": {
-      "desktop": "video/hero.mp4",
-      "mobile": "video/hero.mp4",
-      "_note": "desktop should be 7d.mp4 once downloaded"
-    }
+    "stat": { "count": 50, "label": "Websites Launched", "since": "Established 2026" }
   },
   "carousel3d": [
     {
@@ -195,13 +187,15 @@
         "title": "Digital <br>Marketing",
         "icon": "megaphone",
         "art": "marketing",
+        "feature": "digitalMarketing",
+        "labelWhenOff": "Coming Soon",
         "link": { "label": "Explore Services", "href": "/digital-marketing-services" },
         "items": [
-          "Marketing Strategy",
-          "Search Engine Optimization",
-          "Paid Search",
-          "Paid Social",
-          "Landing Pages",
+          "Google Ads",
+          "Meta Ads (Facebook + Instagram)",
+          "SEO",
+          "AEO",
+          "GEO",
           "Conversion Optimization",
           "Remarketing",
           "Analytics & Tracking"
@@ -320,7 +314,10 @@
     "items": [
       {
         "q": "What is a typical project investment?",
-        "a": "Engagements vary by scope, from pre-engineered websites to custom design, development, and marketing. Most range from ₹12,000–₹25,000+."
+        "a": "Engagements vary by scope, from pre-engineered websites to custom design, development, and marketing. Most range from ₹12,000–₹25,000+.",
+        "aWhenOff": {
+          "digitalMarketing": "Engagements vary by scope, from pre-engineered websites to custom design and development. Most range from ₹12,000–₹25,000+."
+        }
       },
       {
         "q": "How long does a project take?",
@@ -348,7 +345,8 @@
       },
       {
         "label": "Digital Marketing",
-        "href": "/digital-marketing-services"
+        "href": "/digital-marketing-services",
+            "feature": "digitalMarketing"
       },
       {
         "label": "Work",
@@ -372,7 +370,7 @@
       "href": "mailto:hello@stackversestudio.com"
     },
     "instagram": {
-      "href": "https://www.instagram.com/71.three",
+      "href": "https://www.instagram.com/stackverse_studio/",
       "target": "_blank",
       "icon": "icons/insta-icon.png",
       "alt": "insta icon"

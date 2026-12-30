@@ -1,43 +1,41 @@
-// Loader: the "S" mark (two halves sliding together) and the brand name are pure CSS
-// (css/loader.css), so they play before this file loads. JS only holds the screen for 3.4s,
-// then zooms the logo and fades out.
 import { gsap, prefersReducedMotion } from './gsap-setup.js';
-import { brand } from './theme.js';
 
-const HOLD_MS = 3400;
-
-// Paints the hero trail canvas solid white before the loader lifts, so the video
-// never flashes through.
-export function primeTrailVeil() {
-  const canvas = document.getElementById('motion-trail-overlay');
-  if (!canvas) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-  canvas.width = Math.max(1, Math.round((window.innerWidth || 1) * dpr));
-  canvas.height = Math.max(1, Math.round((window.innerHeight || 1) * dpr));
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = brand.bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-}
-
-/** Resolves when the loader starts fading out (the live site starts the banner then). */
-export function runLoader() {
+async function runLoader() {
+  const root = document.documentElement;
   const loader = document.querySelector('.ta-loader');
-  if (!loader) return Promise.resolve();
+  if (!loader || !root.hasAttribute('data-loading')) return;
 
+  // The last STUDIO letter finishes at 2.85s. Follow its actual CSS clock,
+  // since first paint can be much later than the HTML being parsed.
+  const lastLetter = loader.querySelector('.ld-sub:last-child')?.getAnimations()[0];
+  if (lastLetter && !prefersReducedMotion) {
+    await lastLetter.finished.catch(() => {});
+    if (!loader.isConnected) return;
+  }
+  const exitAt = performance.now() + (prefersReducedMotion ? 300 : 550);
   return new Promise((resolve) => {
-    setTimeout(() => {
-      primeTrailVeil();
-      if (!prefersReducedMotion) {
-        gsap.to('.ld-lockup', { duration: 0.6, scale: 1.2, ease: 'power2.in' });
-      }
-      gsap.to(loader, {
-        duration: 0.6,
-        autoAlpha: 0,
-        ease: 'power2.inOut',
-        onComplete: () => loader.remove(), // stops its looping animations
-      });
-      document.body.classList.add('peloader-done', 'loaded');
+    const timeline = gsap.timeline({ paused: true });
+    if (!prefersReducedMotion) {
+      timeline.to(loader.querySelector('.ld-lockup'), { duration: .6, scale: 1.2, ease: 'power2.in' }, 0);
+    }
+    timeline.to(loader, { duration: prefersReducedMotion ? .15 : .6, opacity: 0, ease: 'power2.inOut' }, 0);
+
+    // Lenis disables GSAP's lag smoothing. A long WebGL startup frame should
+    // never consume the zoom and fade before the browser can paint them.
+    function advance(_, deltaMs) {
+      if (document.hidden || performance.now() < exitAt) return;
+      timeline.time(timeline.time() + Math.min(deltaMs, 50) / 1000);
+      if (timeline.progress() < 1) return;
+      gsap.ticker.remove(advance);
+      loader.remove();
+      root.removeAttribute('data-loading');
+      document.body.classList.add('loaded');
       resolve();
-    }, prefersReducedMotion ? 300 : HOLD_MS);
+    }
+    gsap.ticker.add(advance);
+    root.dataset.loading = 'active';
   });
 }
+
+// Both home entry points share a single hand-off. Inner pages skip this module.
+export const loaderDone = runLoader();

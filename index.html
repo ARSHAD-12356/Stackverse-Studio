@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Stackverse Studio | Website Design, Development &amp; Digital Marketing</title>
-  <meta name="description" content="Stackverse Studio is a creative agency for website design, development and digital marketing.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackverse Studio | <!--if:digitalMarketing-->Website Design, Development &amp; Digital
+    Marketing<!--else-->Website Design &amp; Development<!--endif--></title>
+  <meta name="description"
+    content="Stackverse Studio is a creative agency for <!--if:digitalMarketing-->website design, development and digital marketing<!--else-->website design and development<!--endif-->.">
   <link rel="shortcut icon" href="/assets/images/stackverse-icon.png" type="image/png">
   <!-- Once the live domain is known, add rel="canonical" and og:url here. -->
-  <meta property="og:title" content="Stackverse Studio | Website Design, Development &amp; Digital Marketing">
-  <meta property="og:description" content="Stackverse Studio is a creative agency for website design, development and digital marketing.">
+  <meta property="og:title"
+    content="Stackverse Studio | <!--if:digitalMarketing-->Website Design, Development &amp; Digital Marketing<!--else-->Website Design &amp; Development<!--endif-->">
+  <meta property="og:description"
+    content="Stackverse Studio is a creative agency for <!--if:digitalMarketing-->website design, development and digital marketing<!--else-->website design and development<!--endif-->.">
   <!-- Preload the two most-used faces. Apparel preloads the .woff because the
        original @font-face lists it first, so that is the file browsers fetch. -->
   <link rel="preload" href="/assets/fonts/MaisonNeue-Book.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,176 +32,379 @@
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/short-viewport.css">
 </head>
-<body class="home absolute-header home-no-scroll">
-    <!-- loader animation (css/loader.css, js/loader.js) -->
-    <div class="ta-loader" role="img" aria-label="Stackverse Studio">
-        <div class="ld-lockup">
-            <div class="ld-mark" aria-hidden="true">
-                <span class="ld-glow"></span>
-                <svg viewBox="0 0 302 361">
-                    <defs>
-                        <linearGradient id="ld-top" x1="1" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#BC44FF"/>
-                            <stop offset=".55" stop-color="#A035FB"/>
-                            <stop offset="1" stop-color="#7426F0"/>
-                        </linearGradient>
-                        <linearGradient id="ld-bottom" x1="0" y1="1" x2="1" y2="0">
-                            <stop offset="0" stop-color="#C03CFF"/>
-                            <stop offset=".5" stop-color="#7A14F8"/>
-                            <stop offset="1" stop-color="#3A0CC8"/>
-                        </linearGradient>
-                        <linearGradient id="ld-white" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#FFFFFF"/>
-                            <stop offset="1" stop-color="#E9E2FA"/>
-                        </linearGradient>
-                        <linearGradient id="ld-shine" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                            <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
-                            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                        </linearGradient>
-                        <path id="ld-r1" d="M210 0L199 66Q197 75 187 80L72 134Q66 137 63 141L33 126Q15 115 15 100Q15 91 25 86Z"/>
-                        <path id="ld-r2" d="M14 92Q0 101 0 118V170Q2 190 25 202L90 236Q100 241 110 236L176 204L62 145L32 130Q11 117 14 92Z"/>
-                        <path id="ld-r3" d="M127 135L191 105Q201 99 212 104L277 138Q302 152 302 175V225Q301 243 285 251Q290 242 289 232Q286 219 270 211L240 196Z"/>
-                        <path id="ld-r4" d="M238 199L270 215Q287 224 287 238Q287 247 277 253L54 360L59 295Q60 285 71 279L225 209Q234 205 238 199Z"/>
-                        <clipPath id="ld-all"><use href="#ld-r1"/><use href="#ld-r2"/><use href="#ld-r3"/><use href="#ld-r4"/></clipPath>
-                    </defs>
-                    <!-- "<" : purple top + white left ribbon; ">" : white right + purple bottom ribbon -->
-                    <g class="ld-half ld-half--a"><use href="#ld-r1" fill="url(#ld-top)"/><use href="#ld-r2" fill="url(#ld-white)"/></g>
-                    <g class="ld-half ld-half--b"><use href="#ld-r3" fill="url(#ld-white)"/><use href="#ld-r4" fill="url(#ld-bottom)"/></g>
-                    <g clip-path="url(#ld-all)"><g class="ld-sheen"><rect x="0" y="-60" width="90" height="480" fill="url(#ld-shine)" transform="skewX(-20)"/></g></g>
-                </svg>
-            </div>
 
-            <!-- Brand name: the logo wordmark, one clip per letter so each can animate -->
-            <svg class="ld-name" viewBox="400 52 942 222" aria-hidden="true">
-                <defs>
-                    <image id="ld-word" href="/assets/images/stackverse-header-logo-white.png" width="1339" height="361"/>
-                    <clipPath id="ld-c0"><path d="M400 50L400 194L512.5 194L512.5 50Z"/></clipPath>
-                    <clipPath id="ld-c1"><path d="M512.5 50L512.5 194L571 194L582 163L600 114L600 50Z"/></clipPath>
-                    <clipPath id="ld-c2"><path d="M600 50L600 114L582 163L571 194L610 194L639 136L668 194L707 194L702 175L695 163L686 140L680 50Z"/></clipPath>
-                    <clipPath id="ld-c3"><path d="M680 50L686 140L695 163L702 175L707 194L790 194L790 50Z"/></clipPath>
-                    <clipPath id="ld-c4"><path d="M790 50L790 194L908 194L887 100L887 50Z"/></clipPath>
-                    <clipPath id="ld-c5"><path d="M887 50L887 100L908 194L979 194L979 140L990 110L998 94L1000 50Z"/></clipPath>
-                    <clipPath id="ld-c6"><path d="M1000 50L998 94L990 110L979 140L979 194L1090 194L1090 50Z"/></clipPath>
-                    <clipPath id="ld-c7"><path d="M1090 50L1090 194L1151.5 194L1151.5 50Z"/></clipPath>
-                    <clipPath id="ld-c8"><path d="M1151.5 50L1151.5 194L1238 194L1238 50Z"/></clipPath>
-                    <clipPath id="ld-c9"><path d="M1238 50L1238 194L1342 194L1342 50Z"/></clipPath>
-                    <clipPath id="ld-c10"><path d="M639 136L668 194L610 194Z"/></clipPath>
-                    <clipPath id="ld-c11"><path d="M400 210L490 210L490 278L400 278Z"/></clipPath>
-                    <clipPath id="ld-c12"><path d="M490 210L614 210L614 278L490 278Z"/></clipPath>
-                    <clipPath id="ld-c13"><path d="M614 210L742 210L742 278L614 278Z"/></clipPath>
-                    <clipPath id="ld-c14"><path d="M742 210L874 210L874 278L742 278Z"/></clipPath>
-                    <clipPath id="ld-c15"><path d="M874 210L968 210L968 278L874 278Z"/></clipPath>
-                    <clipPath id="ld-c16"><path d="M968 210L1080 210L1080 278L968 278Z"/></clipPath>
-                    <clipPath id="ld-line"><path d="M380 40H1360V194H380Z"/></clipPath>
-                </defs>
-                <g clip-path="url(#ld-line)">
-                    <g class="ld-ch" style="--i:0"><use href="#ld-word" clip-path="url(#ld-c0)"/></g>
-                    <g class="ld-ch" style="--i:1"><use href="#ld-word" clip-path="url(#ld-c1)"/></g>
-                    <g class="ld-ch" style="--i:2"><use href="#ld-word" clip-path="url(#ld-c2)"/></g>
-                    <g class="ld-ch" style="--i:3"><use href="#ld-word" clip-path="url(#ld-c3)"/></g>
-                    <g class="ld-ch" style="--i:4"><use href="#ld-word" clip-path="url(#ld-c4)"/></g>
-                    <g class="ld-ch" style="--i:5"><use href="#ld-word" clip-path="url(#ld-c5)"/></g>
-                    <g class="ld-ch" style="--i:6"><use href="#ld-word" clip-path="url(#ld-c6)"/></g>
-                    <g class="ld-ch" style="--i:7"><use href="#ld-word" clip-path="url(#ld-c7)"/></g>
-                    <g class="ld-ch" style="--i:8"><use href="#ld-word" clip-path="url(#ld-c8)"/></g>
-                    <g class="ld-ch" style="--i:9"><use href="#ld-word" clip-path="url(#ld-c9)"/></g>
-                </g>
-                <g class="ld-tri"><use href="#ld-word" clip-path="url(#ld-c10)"/></g>
-                <!-- STUDIO, centred under the word (left-aligned in the logo file) -->
-                <g transform="translate(135.5 0)">
-                    <g class="ld-sub" style="--i:0"><use href="#ld-word" clip-path="url(#ld-c11)"/></g>
-                    <g class="ld-sub" style="--i:1"><use href="#ld-word" clip-path="url(#ld-c12)"/></g>
-                    <g class="ld-sub" style="--i:2"><use href="#ld-word" clip-path="url(#ld-c13)"/></g>
-                    <g class="ld-sub" style="--i:3"><use href="#ld-word" clip-path="url(#ld-c14)"/></g>
-                    <g class="ld-sub" style="--i:4"><use href="#ld-word" clip-path="url(#ld-c15)"/></g>
-                    <g class="ld-sub" style="--i:5"><use href="#ld-word" clip-path="url(#ld-c16)"/></g>
-                </g>
-            </svg>
-        </div>
+<body class="home absolute-header">
+  <script>
+    const root = document.documentElement;
+    root.dataset.loading = 'pending';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.setAttribute('data-hero-pending', '');
+    }
+    // Keep the static page accessible even if the entry module fails to load.
+    setTimeout(() => {
+      if (root.dataset.loading !== 'pending') return;
+      root.removeAttribute('data-loading');
+      root.removeAttribute('data-hero-pending');
+      document.querySelector('.ta-loader')?.remove();
+    }, 10000);
+    try {
+      const theme = localStorage.getItem('studio-theme');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.studioTheme = theme;
+    } catch { }
+  </script>
+  <!-- loader animation (css/loader.css, js/loader.js) -->
+  <div class="ta-loader" role="img" aria-label="Stackverse Studio">
+    <div class="ld-lockup">
+      <div class="ld-mark" aria-hidden="true">
+        <span class="ld-glow"></span>
+        <svg viewBox="0 0 302 361">
+          <defs>
+            <linearGradient id="ld-top" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#BC44FF" />
+              <stop offset=".55" stop-color="#A035FB" />
+              <stop offset="1" stop-color="#7426F0" />
+            </linearGradient>
+            <linearGradient id="ld-bottom" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#C03CFF" />
+              <stop offset=".5" stop-color="#7A14F8" />
+              <stop offset="1" stop-color="#3A0CC8" />
+            </linearGradient>
+            <linearGradient id="ld-white" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" />
+              <stop offset="1" stop-color="#E9E2FA" />
+            </linearGradient>
+            <linearGradient id="ld-shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#fff" stop-opacity=".55" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <path id="ld-r1" d="M210 0L199 66Q197 75 187 80L72 134Q66 137 63 141L33 126Q15 115 15 100Q15 91 25 86Z" />
+            <path id="ld-r2"
+              d="M14 92Q0 101 0 118V170Q2 190 25 202L90 236Q100 241 110 236L176 204L62 145L32 130Q11 117 14 92Z" />
+            <path id="ld-r3"
+              d="M127 135L191 105Q201 99 212 104L277 138Q302 152 302 175V225Q301 243 285 251Q290 242 289 232Q286 219 270 211L240 196Z" />
+            <path id="ld-r4"
+              d="M238 199L270 215Q287 224 287 238Q287 247 277 253L54 360L59 295Q60 285 71 279L225 209Q234 205 238 199Z" />
+            <clipPath id="ld-all">
+              <use href="#ld-r1" />
+              <use href="#ld-r2" />
+              <use href="#ld-r3" />
+              <use href="#ld-r4" />
+            </clipPath>
+          </defs>
+          <!-- "<" : purple top + white left ribbon; ">" : white right + purple bottom ribbon -->
+          <g class="ld-half ld-half--a">
+            <use href="#ld-r1" fill="url(#ld-top)" />
+            <use href="#ld-r2" fill="url(#ld-white)" />
+          </g>
+          <g class="ld-half ld-half--b">
+            <use href="#ld-r3" fill="url(#ld-white)" />
+            <use href="#ld-r4" fill="url(#ld-bottom)" />
+          </g>
+          <g clip-path="url(#ld-all)">
+            <g class="ld-sheen">
+              <rect x="0" y="-60" width="90" height="480" fill="url(#ld-shine)" transform="skewX(-20)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Brand name: the logo wordmark, one clip per letter so each can animate -->
+      <svg class="ld-name" viewBox="400 52 942 222" aria-hidden="true">
+        <defs>
+          <image id="ld-word" href="/assets/images/stackverse-header-logo-white.png" width="1339" height="361" />
+          <clipPath id="ld-c0">
+            <path d="M400 50L400 194L512.5 194L512.5 50Z" />
+          </clipPath>
+          <clipPath id="ld-c1">
+            <path d="M512.5 50L512.5 194L571 194L582 163L600 114L600 50Z" />
+          </clipPath>
+          <clipPath id="ld-c2">
+            <path d="M600 50L600 114L582 163L571 194L610 194L639 136L668 194L707 194L702 175L695 163L686 140L680 50Z" />
+          </clipPath>
+          <clipPath id="ld-c3">
+            <path d="M680 50L686 140L695 163L702 175L707 194L790 194L790 50Z" />
+          </clipPath>
+          <clipPath id="ld-c4">
+            <path d="M790 50L790 194L908 194L887 100L887 50Z" />
+          </clipPath>
+          <clipPath id="ld-c5">
+            <path d="M887 50L887 100L908 194L979 194L979 140L990 110L998 94L1000 50Z" />
+          </clipPath>
+          <clipPath id="ld-c6">
+            <path d="M1000 50L998 94L990 110L979 140L979 194L1090 194L1090 50Z" />
+          </clipPath>
+          <clipPath id="ld-c7">
+            <path d="M1090 50L1090 194L1151.5 194L1151.5 50Z" />
+          </clipPath>
+          <clipPath id="ld-c8">
+            <path d="M1151.5 50L1151.5 194L1238 194L1238 50Z" />
+          </clipPath>
+          <clipPath id="ld-c9">
+            <path d="M1238 50L1238 194L1342 194L1342 50Z" />
+          </clipPath>
+          <clipPath id="ld-c10">
+            <path d="M639 136L668 194L610 194Z" />
+          </clipPath>
+          <clipPath id="ld-c11">
+            <path d="M400 210L490 210L490 278L400 278Z" />
+          </clipPath>
+          <clipPath id="ld-c12">
+            <path d="M490 210L614 210L614 278L490 278Z" />
+          </clipPath>
+          <clipPath id="ld-c13">
+            <path d="M614 210L742 210L742 278L614 278Z" />
+          </clipPath>
+          <clipPath id="ld-c14">
+            <path d="M742 210L874 210L874 278L742 278Z" />
+          </clipPath>
+          <clipPath id="ld-c15">
+            <path d="M874 210L968 210L968 278L874 278Z" />
+          </clipPath>
+          <clipPath id="ld-c16">
+            <path d="M968 210L1080 210L1080 278L968 278Z" />
+          </clipPath>
+          <clipPath id="ld-line">
+            <path d="M380 40H1360V194H380Z" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#ld-line)">
+          <g class="ld-ch" style="--i:0">
+            <use href="#ld-word" clip-path="url(#ld-c0)" />
+          </g>
+          <g class="ld-ch" style="--i:1">
+            <use href="#ld-word" clip-path="url(#ld-c1)" />
+          </g>
+          <g class="ld-ch" style="--i:2">
+            <use href="#ld-word" clip-path="url(#ld-c2)" />
+          </g>
+          <g class="ld-ch" style="--i:3">
+            <use href="#ld-word" clip-path="url(#ld-c3)" />
+          </g>
+          <g class="ld-ch" style="--i:4">
+            <use href="#ld-word" clip-path="url(#ld-c4)" />
+          </g>
+          <g class="ld-ch" style="--i:5">
+            <use href="#ld-word" clip-path="url(#ld-c5)" />
+          </g>
+          <g class="ld-ch" style="--i:6">
+            <use href="#ld-word" clip-path="url(#ld-c6)" />
+          </g>
+          <g class="ld-ch" style="--i:7">
+            <use href="#ld-word" clip-path="url(#ld-c7)" />
+          </g>
+          <g class="ld-ch" style="--i:8">
+            <use href="#ld-word" clip-path="url(#ld-c8)" />
+          </g>
+          <g class="ld-ch" style="--i:9">
+            <use href="#ld-word" clip-path="url(#ld-c9)" />
+          </g>
+        </g>
+        <g class="ld-tri">
+          <use href="#ld-word" clip-path="url(#ld-c10)" />
+        </g>
+        <!-- STUDIO, centred under the word (left-aligned in the logo file) -->
+        <g transform="translate(135.5 0)">
+          <g class="ld-sub" style="--i:0">
+            <use href="#ld-word" clip-path="url(#ld-c11)" />
+          </g>
+          <g class="ld-sub" style="--i:1">
+            <use href="#ld-word" clip-path="url(#ld-c12)" />
+          </g>
+          <g class="ld-sub" style="--i:2">
+            <use href="#ld-word" clip-path="url(#ld-c13)" />
+          </g>
+          <g class="ld-sub" style="--i:3">
+            <use href="#ld-word" clip-path="url(#ld-c14)" />
+          </g>
+          <g class="ld-sub" style="--i:4">
+            <use href="#ld-word" clip-path="url(#ld-c15)" />
+          </g>
+          <g class="ld-sub" style="--i:5">
+            <use href="#ld-word" clip-path="url(#ld-c16)" />
+          </g>
+        </g>
+      </svg>
     </div>
+  </div>
 
-
-    <!--  ===Start Header Area===-->
-    <header style="padding: 0px;" class="head">
-    <div class="dd-container dd-container2">
-        <div class="header-wrapper">
-            <a class="site-logo" href="/">
-                    <img class="black-logo w-full h-full" src="/assets/images/stackverse-header-logo.png" alt="Stackverse Studio">
-                    <img class="white-logo w-full h-full hidden" src="/assets/images/stackverse-header-logo-white.png" alt="Stackverse Studio">
-            </a>
-            <nav class="header-nav">
-                <ul>
-                    <li class="header-drop-down"><a href="#">Services</a>
-                        <ul class="header-sub-menu">
-                            <li><a href="/design-development">Website Design & Development</a></li>
-                            <li><a href="/digital-marketing-services">Digital Marketing</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="/latest-work">Work</a></li>
-                    <li><a href="/about">About</a></li>
-                    <li><a href="/contact">Contact 
-                        <span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M7 17L17 7M17 17V7H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span></a>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- mobile menu -->
-            <div class="mobile-hamburger hidden" data-menu-toggle aria-controls="mobile-site-menu" aria-expanded="false" aria-label="Open menu">
-                <span class="menu-icon" aria-hidden="true">
-                    <span class="menu-icon__bar menu-icon__bar--top">
-                    <svg viewBox="0 0 34 24.109" aria-hidden="true" focusable="false"><path d="M18.9999 2.15515C13.8929 2.08582 8.21195 1.8722 1.14607 1.47545C0.37971 1.59402 -0.714829 1.96925 1.03791 2.52155C8.10379 2.9183 13.7847 3.13192 18.9497 3.20403C22.4317 3.25395 25.6847 3.2345 28.9405 3.15678L28.9495 3.15669C30.9831 3.13725 34.0528 3.10791 33.8165 1.98855C33.1714 0.906381 29.0459 2.16895 26.6647 2.17174C24.165 2.22725 21.668 2.2245 18.9999 2.15515Z" fill="currentColor"/></svg>
-                    </span>
-                    <span class="menu-icon__bar menu-icon__bar--mid">
-                    <svg viewBox="0 0 34 24.109" aria-hidden="true" focusable="false"><path d="M3.07674 12.9902C7.73147 13.239 12.0712 13.3634 16.516 13.4256C21.8356 13.55 27.1553 13.4878 33 13.239C33.735 13.3012 34.4349 12.3683 33.665 12.1817L33.035 12.1195H33C27.1553 12.3683 21.8356 12.4305 16.551 12.3061C12.1412 12.1817 7.76647 11.8707 3.07674 11.5598C2.0968 11.4976 1.08186 11.1244 0.0669163 11C-0.388057 13.4256 1.57183 12.8659 3.07674 12.9902Z" fill="currentColor"/></svg>
-                    </span>
-                    <span class="menu-icon__bar menu-icon__bar--bot">
-                    <svg viewBox="0 0 34 24.109" aria-hidden="true" focusable="false"><path d="M18.9999 22.1551C13.8929 22.0858 8.21195 21.8722 1.14607 21.4755C0.37971 21.594 -0.714829 21.9692 1.03791 22.5216C8.10379 22.9183 13.7847 23.1319 18.9497 23.204C22.4317 23.2539 25.6847 23.2345 28.9405 23.1568L28.9495 23.1567C30.9831 23.1373 34.0528 23.1079 33.8165 21.9886C33.1714 20.9064 29.0459 22.1689 26.6647 22.1717C24.165 22.2273 21.668 22.2245 18.9999 22.1551Z" fill="currentColor"/></svg>
-                    </span>
+  <header class="studio-header">
+    <div class="studio-bar">
+      <a class="site-logo" href="/" aria-label="Stackverse Studio home">
+        <img class="black-logo" src="/assets/images/stackverse-header-logo.png" alt="Stackverse Studio" width="1339"
+          height="361">
+        <img class="white-logo" src="/assets/images/stackverse-header-logo-white.png" alt="Stackverse Studio"
+          width="1339" height="361">
+      </a>
+      <nav class="studio-nav" aria-label="Main">
+        <span class="studio-nav-pill" aria-hidden="true"></span>
+        <div class="studio-services">
+          <button class="studio-link" type="button" aria-expanded="false" aria-controls="services-links">Services<svg
+              class="studio-chevron" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6.25 8 10.25l4-4" />
+            </svg></button>
+          <div id="services-links" class="studio-dropdown">
+            <div class="studio-drop-grid">
+              <a class="studio-drop-item" href="/design-development">
+                <span class="studio-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="13" rx="2.5" />
+                    <path d="M8.5 20h7M12 17v3M7 8.5h10" />
+                  </svg>
                 </span>
-                <span class="menu-close-line menu-close-line--1"></span>
-                <span class="menu-close-line menu-close-line--2"></span>
+                <span class="studio-drop-copy">
+                  <span class="studio-drop-head">
+                    <span class="studio-drop-title">Website Design &amp; Development</span>
+                    <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                  <span class="studio-drop-desc">Custom UI/UX, motion &amp; fast builds</span>
+                </span>
+              </a>
+              <a class="studio-drop-item" href="/contact">
+                <span class="studio-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+                    <path d="M11 18h2" />
+                  </svg>
+                </span>
+                <span class="studio-drop-copy">
+                  <span class="studio-drop-head">
+                    <span class="studio-drop-title">App Development</span>
+                    <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                  <span class="studio-drop-desc">Android or iOS</span>
+                </span>
+              </a>
+              <a class="studio-drop-item" href="<!--if:digitalMarketing-->/digital-marketing-services<!--else-->/contact<!--endif-->">
+                <span class="studio-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3.5 11.5v2a1 1 0 0 0 1 1h2l3.5 4.5a.8.8 0 0 0 1.4-.5v-4l6.8 2.2a.8.8 0 0 0 1-.8V7.1a.8.8 0 0 0-1-.8l-6.8 2.2V7.2a.8.8 0 0 0-.8-.8H4.5a1 1 0 0 0-1 1v4.1Z" />
+                  </svg>
+                </span>
+                <span class="studio-drop-copy">
+                  <span class="studio-drop-head">
+                    <span class="studio-drop-title">Digital Marketing</span>
+                    <!--if:digitalMarketing--><!--else-->
+                    <span class="studio-drop-badge">Coming Soon</span>
+                    <!--endif-->
+                    <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                  <span class="studio-drop-desc">Google Ads and Meta Ads</span>
+                </span>
+              </a>
+              <a class="studio-drop-item" href="/contact">
+                <span class="studio-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="9.5" cy="14" r="2.2" />
+                    <path d="M9.5 9.2v1.2M9.5 17.6v1.2M4.7 14h1.2M13.1 14h1.2M6.1 10.6l.9.9M12 16.5l.9.9M6.1 17.4l.9-.9M12 11.5l.9-.9M17 5l.5 1.5L19 7l-1.5.5L17 9l-.5-1.5L15 7l1.5-.5L17 5ZM19.5 11.5l.35 1 1 .35-1 .35-.35 1-.35-1-1-.35 1-.35.35-1Z" />
+                  </svg>
+                </span>
+                <span class="studio-drop-copy">
+                  <span class="studio-drop-head">
+                    <span class="studio-drop-title">Automation Services</span>
+                    <span class="studio-drop-badge">Coming Soon</span>
+                    <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                  <span class="studio-drop-desc">Workflows &amp; smart integrations</span>
+                </span>
+              </a>
             </div>
-
-            <nav class="mobile-site-menu" id="mobile-site-menu" data-menu aria-label="Main menu" aria-hidden="true">
-                <div class="m-site-menu__bg"></div>
-                <div class="m-site-menu__content">
-                <ul class="m-site-menu__list">
-                    <li class="m-site-menu__item" style="--i:0">
-                        <a class="m-site-menu__link" href="/design-development">Design & Development</a>
-                    </li>
-                    <li class="m-site-menu__item" style="--i:1">
-                        <a class="m-site-menu__link" href="/digital-marketing-services">Digital Marketing</a>
-                    </li>
-                    <li class="m-site-menu__item" style="--i:2">
-                        <a class="m-site-menu__link" href="/latest-work">Work</a>
-                    </li>
-                    <li class="m-site-menu__item" style="--i:3">
-                        <a class="m-site-menu__link" href="/about">About</a>
-                    </li>
-                    <li class="m-site-menu__item" style="--i:4">
-                        <a class="m-site-menu__link" href="/contact">Contact</a>
-                    </li>
-                </ul>
-                    <div class="m-site-menu__foot">
-                        <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s" href="mailto:hello@stackversestudio.com">hello@stackversestudio.com</a>
-                        <a class="m-site-menu__social m-site-menu__fade" style="--d:.58s" href="https://www.instagram.com/71.three" aria-label="Instagram">
-                            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M24 0C28.4183 0 32 3.58172 32 8V24C32 28.4183 28.4183 32 24 32H8C3.58172 32 0 28.4183 0 24V8C0 3.58172 3.58172 0 8 0H24ZM16.5 9.5C12.9101 9.5 10 12.4101 10 16C10 19.5899 12.9101 22.5 16.5 22.5C20.0899 22.5 23 19.5899 23 16C23 12.4101 20.0899 9.5 16.5 9.5ZM25.5 5.5C24.6716 5.5 24 6.17157 24 7C24 7.82843 24.6716 8.5 25.5 8.5C26.3284 8.5 27 7.82843 27 7C27 6.17157 26.3284 5.5 25.5 5.5Z" fill="currentColor"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </nav>
+            <div class="studio-drop-foot">
+              <a class="studio-drop-foot-link" href="/design-development">
+                <span>Explore all capabilities</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </a>
+              <div class="studio-drop-foot-right">
+                <span class="studio-drop-count">4 Services</span>
+                <a class="studio-drop-foot-link" href="/contact">
+                  <span>Book a call</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-5-5 5 5-5 5" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
+        <a class="studio-link" href="/latest-work">Work</a>
+        <a class="studio-link" href="/about">About</a>
+      </nav>
+      <div class="studio-actions">
+        <button class="studio-theme" type="button" aria-label="Night mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="studio-moon">
+            <path d="M20.7 13.2A9 9 0 0 1 10.8 3.3a9 9 0 1 0 9.9 9.9Z" />
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="studio-sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+          </svg>
+        </button>
+        <a class="studio-contact studio-pill" href="/contact" data-magnetic>
+          <span>Contact</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+      <!-- mobile menu -->
+      <button type="button" class="mobile-hamburger" data-menu-toggle aria-controls="mobile-site-menu"
+        aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="mobile-site-menu" id="mobile-site-menu" data-menu aria-label="Main menu" aria-hidden="true">
+        <div class="m-site-menu__bg"></div>
+        <div class="m-site-menu__content">
+          <ul class="m-site-menu__list">
+            <li class="m-site-menu__item" style="--i:0">
+              <a class="m-site-menu__link" href="/design-development">Design & Development</a>
+            </li>
+            <!--if:digitalMarketing-->
+            <li class="m-site-menu__item" style="--i:1">
+              <a class="m-site-menu__link" href="/digital-marketing-services">Digital Marketing</a>
+            </li>
+            <!--endif-->
+            <li class="m-site-menu__item" style="--i:2">
+              <a class="m-site-menu__link" href="/latest-work">Work</a>
+            </li>
+            <li class="m-site-menu__item" style="--i:3">
+              <a class="m-site-menu__link" href="/about">About</a>
+            </li>
+            <li class="m-site-menu__item" style="--i:4">
+              <a class="m-site-menu__link" href="/contact">Contact</a>
+            </li>
+          </ul>
+          <div class="m-site-menu__foot">
+            <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s"
+              href="mailto:hello@stackversestudio.com">hello@stackversestudio.com</a>
+            <a class="m-site-menu__social m-site-menu__fade" style="--d:.58s"
+              href="https://www.instagram.com/stackverse_studio/" aria-label="Instagram">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path
+                  d="M24 0C28.4183 0 32 3.58172 32 8V24C32 28.4183 28.4183 32 24 32H8C3.58172 32 0 28.4183 0 24V8C0 3.58172 3.58172 0 8 0H24ZM16.5 9.5C12.9101 9.5 10 12.4101 10 16C10 19.5899 12.9101 22.5 16.5 22.5C20.0899 22.5 23 19.5899 23 16C23 12.4101 20.0899 9.5 16.5 9.5ZM25.5 5.5C24.6716 5.5 24 6.17157 24 7C24 7.82843 24.6716 8.5 25.5 8.5C26.3284 8.5 27 7.82843 27 7C27 6.17157 26.3284 5.5 25.5 5.5Z"
+                  fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </nav>
+      <div class="studio-rule" aria-hidden="true"></div>
     </div>
-</header>
+  </header>
+  <!--studio-hero-->
+  <script type="module" src="/js/hero/index.js"></script>
+  <div id="page-sections" style="display: contents"></div>
 
-    <!-- Sections (hero -> footer) are rendered from content.json by js/render.js -->
-    <div id="page-sections" style="display: contents"></div>
-
-    <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
+
 </html>

@@ -33,18 +33,18 @@ async function check(start, width, area, selector, open) {
   await page.close();
 }
 
-const submenu = async (page, link) => { if (!(await link.isVisible())) await page.hover('.header-drop-down'); await page.waitForTimeout(350); };
+const submenu = async (page, link) => { if (!(await link.isVisible())) await page.hover('.studio-services'); await page.waitForTimeout(350); };
 const menu = async (page) => { await page.click('[data-menu-toggle]'); await page.waitForTimeout(1300); };
-await check('/', 1440, 'header', 'header .site-logo, header .header-nav a', submenu);
-await check('/', 1440, 'hero', '.motion-trail-hero a');
+await check('/', 1440, 'header', 'header .site-logo, header .studio-nav a, header .studio-contact', submenu);
+await check('/', 1440, 'hero', '.studio-hero a');
 await check('/', 1440, 'footer', '.tl-site-footer a');
 await check('/', 375, 'mobile menu', '.mobile-site-menu a', menu);
 for (const p of ['/design-development', '/digital-marketing-services', '/latest-work', '/about', '/contact']) {
-  await check(p, 1440, 'header', 'header .site-logo, header .header-nav a', submenu);
+  await check(p, 1440, 'header', 'header .site-logo, header .studio-nav a, header .studio-contact', submenu);
   await check(p, 1440, 'footer', '.tl-site-footer a');
 }
 await browser.close();
-console.table(rows.filter((r) => r.from === '/').map(({ from, ...r }) => r));
+console.table(rows.filter((r) => r.from === '/').map(({ from: _from, ...r }) => r));
 console.log(`${rows.length} clicks, ${rows.filter((r) => !r.ok).length} left localhost or opened the wrong URL`);
 console.log(rows.filter((r) => !r.ok));
 console.log('script errors:', [...errors]);

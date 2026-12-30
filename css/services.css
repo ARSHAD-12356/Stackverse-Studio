@@ -109,6 +109,12 @@
   gap: calc(var(--u) * 45);
 }
 
+/* Only one service switched on (site-features.js): keep the card's own size, centred */
+.svc-cards:has(> .svc-card:only-child) {
+  grid-template-columns: minmax(0, calc(var(--u) * 790));
+  justify-content: center;
+}
+
 .svc-card {
   position: relative;
   min-height: calc(var(--u) * 592);
@@ -175,6 +181,24 @@
 }
 
 .svc-icon svg { display: block; width: 100%; height: 100%; }
+
+/* "Coming Soon" on a service that is switched off */
+.svc-soon {
+  position: absolute;
+  top: calc(var(--u) * 58);
+  right: calc(var(--u) * 58);
+  z-index: 3;
+  margin: 0;
+  padding: calc(var(--u) * 13) calc(var(--u) * 22) calc(var(--u) * 10);
+  border-radius: 99px;
+  background: linear-gradient(145deg, #8f56e6, #5b27b6);
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 20) rgba(112, 48, 214, .3);
+  color: #fff;
+  font-size: calc(var(--u) * 18);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 .svc-body {
   position: relative;
@@ -332,6 +356,7 @@
   .svc-icon { top: calc(var(--u) * 26); left: calc(var(--u) * 26); width: calc(var(--u) * 78); height: calc(var(--u) * 76); border-radius: calc(var(--u) * 21); }
   .svc-body { padding: calc(var(--u) * 32) calc(var(--u) * 28) 0; }
   .svc-title { margin: 0 0 calc(var(--u) * 34) calc(var(--u) * 94); font-size: calc(var(--u) * 31); min-height: calc(var(--u) * 64); }
+  .svc-soon { top: calc(var(--u) * -14); right: calc(var(--u) * 28); padding: calc(var(--u) * 10) calc(var(--u) * 16) calc(var(--u) * 8); font-size: calc(var(--u) * 15); }
   .svc-list { width: auto; }
   .svc-list li { height: calc(var(--u) * 36); gap: calc(var(--u) * 16); font-size: calc(var(--u) * 17.5); }
   .svc-check { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }

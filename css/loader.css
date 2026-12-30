@@ -110,3 +110,14 @@
   .ld-glow { opacity: .8; }
   .ld-sheen { display: none; }
 }
+
+/* The overlay is only active while the home page is starting up. */
+:root:not([data-loading]) .ta-loader { display: none; }
+:root[data-loading] { overflow: hidden; }
+[data-loading] .studio-header,
+[data-loading] .hero-copy,
+[data-loading] .hero-info,
+[data-loading] #page-sections > * {
+  visibility: hidden;
+  pointer-events: none;
+}

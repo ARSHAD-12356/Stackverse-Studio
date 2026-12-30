@@ -1,0 +1,111 @@
+/* About page: founder scene (js/about/founder.js animates it).
+   The styles below are the finished state, so the section also reads correctly without
+   JavaScript or with reduced motion. All four cards share one box; the script moves them. */
+.founder {
+  --frame-h: min(66vh, 38vw);
+  --frame-w: calc(var(--frame-h) * .8);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-white) 0%, #f3effa 55%, #e6dcf6 100%);
+  color: var(--color-white);
+}
+.founder-dark { position: absolute; inset: 0; background: radial-gradient(circle at 26% 55%, #2a0a66 0%, var(--color-black) 58%); }
+
+.founder-stage { position: relative; height: 100vh; perspective: 1600px; }
+
+.founder-title h2, .founder-reveal { margin: 0; font-weight: 400; line-height: 1.05; }
+.founder-title em, .founder-reveal em, .founder-name em { font-family: var(--font-accent); font-weight: 400; line-height: 0; } /* 0: the taller serif must not push its line down */
+.founder-title {
+  position: absolute;
+  inset: 9vh 0 auto;
+  text-align: center;
+  color: var(--color-black);
+  font-size: clamp(2.9rem, 6.2vw, 7.4rem);
+  letter-spacing: -.03em;
+  visibility: hidden;
+}
+.founder-title h2 { font-size: inherit; }
+.founder-title em { color: var(--color-primary); padding-right: .16em; margin-right: -.12em; }
+/* Each line slides up out of its own mask; the padding keeps the letters' tails visible. */
+.founder-line { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .1em .16em .04em; margin-right: -.06em; }
+.founder-line > span { display: inline-block; }
+.founder-reveal { position: absolute; inset: 0; font-size: clamp(3rem, 8.6vw, 10rem); visibility: hidden; }
+.founder-reveal span { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; }
+.founder-reveal span:first-child { right: calc(50% + var(--frame-w) * .5); }
+.founder-reveal span:last-child { left: calc(50% + var(--frame-w) * .5); }
+
+/* ---------- Cards ---------- */
+.founder-card {
+  position: absolute;
+  left: 11vw;
+  top: calc(55vh - var(--frame-h) / 2);
+  width: var(--frame-w);
+  height: var(--frame-h);
+  margin: 0;
+  will-change: transform;
+}
+.founder-card:not(.founder-card--lead) { visibility: hidden; }
+.founder-card__bg { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; }
+.founder-card__bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.founder-card--lead .founder-card__bg { background: var(--gradient-brand); }
+/* Three black and white prints; only the portrait that stays is in colour. */
+.founder-card:not(.founder-card--lead) .founder-card__bg { background: radial-gradient(circle at 50% 38%, #56535f 0%, #17151c 72%); }
+.founder-card.founder-card--shirt .founder-card__bg { background: var(--gradient-brand); }
+.founder-card__bg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.founder-card::before { content: ""; position: absolute; inset: 0; border-radius: 28px; box-shadow: 0 50px 90px -24px rgba(32, 8, 84, .5), 0 12px 28px rgba(20, 8, 48, .16); }
+
+/* The portrait may rise out of the top of its frame, but not out of the sides or bottom. */
+.founder-cut { position: absolute; inset: 0; clip-path: inset(-40% 0 0 0 round 28px); }
+.founder-cut img { position: absolute; left: 50%; bottom: 0; width: 100%; height: auto; transform: translateX(-50%) scale(1.02); transform-origin: 50% 100%; }
+
+.founder-snap {
+  position: absolute;
+  left: calc(11vw + var(--frame-w) * .84);
+  top: calc(55vh + var(--frame-h) * .14);
+  width: calc(var(--frame-w) * .4);
+  margin: 0;
+  padding: 8px 8px 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+  transform: rotate(6deg);
+}
+.founder-snap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; display: block; }
+.founder-snap figcaption { padding: 9px 2px 9px; font-size: clamp(11px, .85vw, 15px); line-height: 1.2; }
+
+/* ---------- Who I am ---------- */
+.founder-info { position: absolute; left: 55vw; right: 6vw; top: 55vh; translate: 0 -50%; }
+.founder-name { margin: 0; font-size: clamp(2.6rem, 4.9vw, 5.6rem); font-weight: 400; line-height: 1; color: var(--color-white); }
+.founder-role { margin: 14px 0 0; font-size: clamp(1rem, 1.25vw, 1.4rem); color: #cda4ff; }
+.founder-text { margin: 3vh 0 0; max-width: 34em; font-size: clamp(1rem, 1.15vw, 1.3rem); line-height: 1.55; color: #dcd8e6; }
+.founder-credits { margin: 3vh 0 0; }
+.founder-credits div { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 1.35vh 0; font-size: clamp(.95rem, 1.1vw, 1.25rem); }
+.founder-credits div::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: rgba(255, 255, 255, .2); transform: scaleX(var(--line, 1)); transform-origin: 0 50%; }
+.founder-credits dt { font-weight: 400; color: #b5afc4; }
+.founder-credits dd { margin: 0; color: var(--color-white); text-align: right; }
+.founder-links { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 3.4vh; }
+.founder-links a { color: var(--color-white); font-size: clamp(1rem, 1.1vw, 1.2rem); line-height: 1; text-decoration: none; }
+.founder-links a:first-child { padding: 1em 1.6em .9em; border-radius: 99px; background: var(--color-white); color: var(--color-black); transition: background-color var(--transition-color), color var(--transition-color); }
+.founder-links a:first-child:hover { background: var(--color-primary); color: var(--color-white); }
+.founder-links a:last-child { padding: 1em 0 .4em; border-bottom: 1px solid currentColor; }
+.founder :focus-visible { outline-color: var(--color-primary-light); }
+
+/* ---------- Tablet, phone and very short windows: the cards play first, the text follows ---------- */
+@media (max-width: 900px), (max-height: 559px) {
+  .founder { --frame-h: min(52vh, 96vw); --frame-h: min(52svh, 96vw); }
+  .founder-dark { background: radial-gradient(circle 55vh at 50% 40%, #2a0a66 0%, var(--color-black) 100%); }
+  .founder-stage { height: 100vh; height: 100svh; }
+  .founder-title { inset: 9svh 16px auto; font-size: clamp(2.8rem, 13.5vw, 5rem); }
+  .founder-reveal { inset: 11svh 0 auto; text-align: center; visibility: visible; font-size: clamp(3rem, 15vw, 6rem); }
+  .founder-reveal span { position: static; translate: none; }
+  .founder-card { left: calc(50% - var(--frame-w) / 2); top: auto; bottom: 9svh; }
+  .founder-snap { left: calc(50% + var(--frame-w) * .2); top: auto; bottom: 5svh; width: calc(var(--frame-w) * .42); }
+  .founder-info { position: relative; left: auto; right: auto; top: auto; translate: none; max-width: 640px; margin: 0 auto; padding: 24px 24px 90px; }
+  /* The text has its own dark ground, so a fast scroll never shows it on the light one. */
+  .founder-info::before { content: ""; position: absolute; z-index: -1; inset: -1px -50vw 0; background: var(--color-black); }
+  .founder-text { margin-top: 22px; }
+  .founder-credits { margin-top: 26px; }
+  .founder-credits div { padding: 13px 0 11px; }
+  .founder-links { margin-top: 32px; }
+}

@@ -29,7 +29,7 @@ export function initLenis() {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  lenis.stop(); // started once the loader + headline are done (see main.js)
+  lenis.stop(); // Each page starts scrolling after its own setup.
   return lenis;
 }
 

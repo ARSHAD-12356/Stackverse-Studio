@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "tsc -p tsconfig.hero.json",
     "preview": "vite preview",
     "serve": "node scripts/serve.mjs"
   },
@@ -13,15 +14,25 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
     "playwright": "^1.65.1",
+    "typescript": "^5.9.3",
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@react-three/fiber": "^9.8.2",
     "@studio-freight/lenis": "^1.0.42",
     "gsap": "^3.15.0",
     "imagesloaded": "^4.1.4",
     "jquery": "^3.7.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "splitting": "^1.1.0",
+    "three": "^0.180.0",
     "threejs-components": "^0.0.19"
   },
   "private": true

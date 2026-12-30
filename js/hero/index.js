@@ -1,0 +1,49 @@
+import { gsap } from 'gsap';
+import { loaderDone } from '../loader.js';
+import { reveal } from './reveal.js';
+import dayScene from '../../assets/images/studio-scene.webp';
+import nightScene from '../../assets/images/studio-scene-dark.webp';
+
+// Load the artwork behind the logo, but save the entrances for the homepage.
+function initHero(hero) {
+  const art = hero.querySelector('.hero-art');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.removeAttribute('data-hero-pending');
+    art.classList.add('is-static');
+    return;
+  }
+  let disposed = false;
+  let stopReveal;
+  loaderDone.then(() => {
+    if (!disposed) stopReveal = reveal(hero);
+  });
+  let fade;
+  const fallback = () => {
+    if (disposed) return;
+    art.replaceChildren();
+    const still = new Image();
+    still.onload = still.onerror = async () => {
+      await loaderDone;
+      if (disposed) return;
+      art.classList.add('is-static');
+      fade = gsap.from(art, { opacity: 0, y: 35, scale: .93, duration: 1.3, ease: 'power2.out', clearProps: 'opacity,transform' });
+    };
+    still.src = document.documentElement.dataset.studioTheme === 'dark' ? nightScene : dayScene;
+  };
+  let unmount;
+  import('./canvas.tsx').then(({ mountScene }) => {
+    if (!disposed) unmount = mountScene(art, fallback);
+  }).catch(fallback);
+  function dispose() {
+    disposed = true;
+    stopReveal?.();
+    fade?.kill();
+    unmount?.();
+  }
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted) dispose();
+  }, { once: true });
+  if (import.meta.hot) import.meta.hot.dispose(dispose);
+}
+
+initHero(document.querySelector('.studio-hero'));

@@ -72,27 +72,47 @@
                 </div>
             </form>
         </div>
-        <!-- Form: UI only for now (backend will be connected later) -->
+        <!-- Form: opens WhatsApp with the inquiry already typed out; the visitor presses send there. -->
         <script>
           (function () {
+            var WHATSAPP_NUMBER = "918873867316"; // country code + number, digits only
+
             var form = document.getElementById("contactForm");
             if (!form) return;
+            var btn = form.querySelector('button[type="submit"]');
+            var txt = btn.querySelector("p");
+            var label = txt.textContent;
+
             form.addEventListener("submit", function (e) {
               e.preventDefault();
-              if (!form.checkValidity()) { form.reportValidity(); return; }
-              var btn = form.querySelector('button[type="submit"]');
-              var txt = btn ? btn.querySelector("p") : null;
-              if (btn) { btn.disabled = true; btn.style.opacity = "0.6"; btn.style.cursor = "not-allowed"; }
-              if (txt) txt.textContent = "Sending...";
-              setTimeout(function () {
-                if (txt) txt.textContent = "Thank you!";
-                setTimeout(function () {
-                  form.reset();
-                  if (btn) { btn.disabled = false; btn.style.opacity = ""; btn.style.cursor = ""; }
-                  if (txt) txt.textContent = "Send Inquiry";
-                }, 2000);
-              }, 800);
+              if (form.elements.botcheck.checked) return;
+
+              var value = function (name) { return form.elements[name].value.trim(); };
+              var message = [
+                "*New inquiry from the Stackverse Studio website*",
+                "",
+                "*Name:* " + value("name"),
+                "*Email:* " + value("email"),
+                "*Phone:* " + value("phone"),
+                "",
+                "*Project details:*",
+                value("details")
+              ].join("\n");
+              var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+              // Phones hand the link to the WhatsApp app; computers get a new tab (or this one if pop-ups are blocked).
+              var tab = window.matchMedia("(pointer: coarse)").matches ? null : window.open(url, "_blank");
+              if (tab) tab.opener = null;
+              else window.location.href = url;
+
+              // The typed details stay in the form, in case WhatsApp did not open.
+              btn.disabled = true;
+              txt.textContent = "Opening WhatsApp";
+              setTimeout(function () { btn.disabled = false; txt.textContent = label; }, 2500);
             });
+
+            // Coming back from WhatsApp with the browser's back button
+            window.addEventListener("pageshow", function () { btn.disabled = false; txt.textContent = label; });
           })();
         </script>
 

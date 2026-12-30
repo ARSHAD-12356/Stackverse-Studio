@@ -1,10 +1,15 @@
-// Builds the page sections (hero -> footer) from content.json. The markup mirrors the
-// live 71three.com DOM 1:1 so the original class names and CSS map directly.
+// Sections below the static hero and the shared footer.
 import content from '../content.json';
+import { features } from '../site-features.js';
 import { arrowIcon, checkIcon, glyphs, illustrations, ribbonArt } from './services-art.js';
 import { asset } from './assets.js';
 
 const ARROW_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 17V7H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Entries whose "feature" is switched off in site-features.js are left out.
+const enabled = (items) => items.filter((it) => !it.feature || features[it.feature]);
+// FAQ answers may carry another wording for when a feature is off.
+const answer = (it) => Object.entries(it.aWhenOff ?? {}).find(([f]) => !features[f])?.[1] ?? it.a;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // For copy that intentionally carries a <br> (carousel stat labels).
@@ -17,33 +22,6 @@ const sectionBtn = ({ label, href }) => `
       <span>${ARROW_SVG}</span>
     </a>
   </div>`;
-
-function hero() {
-  const h = content.hero;
-  return `
-  <section class="motion-trail-hero" id="motion-trail-hero">
-    <video class="tl-home-hero-video" id="home-hero-video" autoplay muted loop playsinline disableRemotePlayback
-      data-src-desktop="${asset(h.videoLocal.desktop)}" data-src-mobile="${asset(h.videoLocal.mobile)}"></video>
-    <canvas id="motion-trail-overlay"></canvas>
-    <div class="tl-base-container w-full h-full">
-      <div class="relative w-full h-full">
-        <div class="motion-trail-hero-content">
-          <h1 class="tl-banner-headline anime-text-transition" data-splitting>${esc(h.headline)} <article>${esc(h.headlineAccent)}</article></h1>
-          <p class="tl-banner-description">${esc(h.description)}</p>
-          <div class="tl-banner-bottom">
-            <div class="tl-banner-bottom-left">
-              <a class="tl-simple-btn" href="${esc(h.primaryLink.href)}">${esc(h.primaryLink.label)}</a>
-              ${sectionBtn(h.cta)}
-            </div>
-            <div class="tl-banner-bottom-right">
-              <p>${esc(h.stat).replace(/^(\d[\d,.]*\+?)/, '<span class="tl-stat-num">$1</span>')}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>`;
-}
 
 function carousel() {
   const projects = content.carousel3d;
@@ -79,7 +57,7 @@ function carousel() {
           </div>`).join('');
 
   return `
-  <section class="carousle-3d-outer">
+  <section class="carousle-3d-outer" id="projects">
     <div class="carousle-3d">
       <div class="tl-base-container">
         <div class="carousle-3d-wrapper relative">
@@ -93,20 +71,23 @@ function carousel() {
   </section>`;
 }
 
-// One Services card; "icon" and "art" are keys into services-art.js.
+// One Services card; "icon" and "art" are keys into services-art.js. A card with "labelWhenOff"
+// stays visible while its feature is off: it shows that label and drops the link to the hidden page.
+const isOff = (c) => Boolean(c.feature) && !features[c.feature];
 const serviceCard = (c) => `
               <article class="svc-card svc-card--${c.art}">
                 <div class="svc-card__tilt">
                   <div class="svc-glass"></div>
-                  <div class="svc-icon">${glyphs[c.icon]}</div>
+                  <div class="svc-icon">${glyphs[c.icon]}</div>${isOff(c) ? `
+                  <p class="svc-soon">${esc(c.labelWhenOff)}</p>` : ''}
                   <div class="svc-body">
                     <h3 class="svc-title">${withBreaks(c.title)}</h3>
                     <ul class="svc-list">
                       ${c.items.map((li) => `<li>${checkIcon}<span>${esc(li)}</span></li>`).join('\n                      ')}
                     </ul>
-                    <a class="svc-cta" href="${esc(c.link.href)}" aria-label="${esc(c.link.label)}: ${esc(c.title.replace('<br>', ''))}">
+                    ${isOff(c) ? '' : `<a class="svc-cta" href="${esc(c.link.href)}" aria-label="${esc(c.link.label)}: ${esc(c.title.replace('<br>', ''))}">
                       <span>${esc(c.link.label)}</span><span class="svc-cta__btn">${arrowIcon}</span>
-                    </a>
+                    </a>`}
                   </div>
                   ${illustrations[c.art]()}
                 </div>
@@ -131,7 +112,7 @@ function combined() {
               <p class="svc-label">${esc(s.label)}</p>
               <h2 class="svc-headline">${withBreaks(s.headlineBefore)}<span class="charismatic-effect">${esc(s.headlineAccent)}</span>${esc(s.headlineAfter)}</h2>
             </div>
-            <div class="svc-cards">${s.columns.map(serviceCard).join('')}
+            <div class="svc-cards">${s.columns.filter((c) => !isOff(c) || c.labelWhenOff).map(serviceCard).join('')}
             </div>
           </div>
         </div>
@@ -201,7 +182,7 @@ function faq() {
               <div class="faq-expand-icon" aria-hidden="true"></div>
             </div>
             <div class="tl-faq-answer" id="faq-answer-${i}" role="region">
-              <p>${esc(it.a)}</p>
+              <p>${esc(answer(it))}</p>
             </div>
           </div>`).join('')}
         </div>
@@ -227,7 +208,7 @@ export function footer() {
         <div class="tl-footer-top-left">
           <nav class="site-footer-nav">
             <ul>
-              ${f.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('\n              ')}
+              ${enabled(f.nav).map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('\n              ')}
             </ul>
           </nav>
         </div>
@@ -264,10 +245,5 @@ export function footer() {
 }
 
 export function renderSections(target = document.getElementById('page-sections')) {
-  target.innerHTML = [hero(), carousel(), combined(), goodFit(), faq(), footer()].join('\n');
-
-  // Hero video source by viewport, as on the live site (mobile <= 768px).
-  const v = document.getElementById('home-hero-video');
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  v.src = isMobile ? v.dataset.srcMobile : v.dataset.srcDesktop;
+  target.innerHTML = [carousel(), combined(), goodFit(), faq(), footer()].join('\n');
 }

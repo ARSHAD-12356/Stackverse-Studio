@@ -9,9 +9,10 @@ import Splitting from 'splitting';
 import { gsap, ScrollTrigger } from '../gsap-setup.js';
 import { SplitText } from 'gsap/SplitText';
 import { stopScroll, startScroll } from '../lenis-setup.js';
+import { initFounder } from './founder.js';
 
 gsap.registerPlugin(SplitText);
-Object.assign(window, { jQuery, $: jQuery, imagesLoaded, Splitting, gsap, ScrollTrigger, SplitText });
+Object.assign(window, { jQuery, $: jQuery, imagesLoaded, Splitting, gsap, ScrollTrigger, SplitText, initFounder });
 
 // body.no-scroll holds the page still during the hero intro. The reference notes say the
 // script removes it after the intro, but new-about.js has no such line, and our shared

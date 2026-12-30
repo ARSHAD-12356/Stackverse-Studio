@@ -11,7 +11,6 @@
 .dark-header-two .header-nav ul li a:hover span { color: var(--color-white); border-color: var(--color-white); }
 .dark-header-two header :focus-visible { outline-color: var(--color-primary-light); }
 
-/* "Close to the work" starts with a 20vw column gap (set by new-about.js), so the heading
-   is wider than the screen until it closes, which made the page scroll sideways.
-   clip (not hidden) keeps the pins and position:fixed marquee working. */
+/* Animated sections reach past the screen edge while they move; keep that from scrolling
+   the page sideways. clip (not hidden) keeps the pins and position:fixed marquee working. */
 body.about main { overflow-x: clip; }

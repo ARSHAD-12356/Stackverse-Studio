@@ -602,59 +602,6 @@
 
 
 
-  function expensationImgText() {
-    // Initial resets
-    gsap.set(".expansion-media", { width: 0, height: 0 });
-
-    var isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-    if (!isMobile) {
-      // Desktop Setup (> 768px)
-      gsap.set(".expansion-top-text", { columnGap: "20vw" });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".expansion-close-to-work",
-          start: "top center+=20%",
-          end: "bottom 100%",
-          scrub: .5,
-          invalidateOnRefresh: true
-        }
-      });
-
-        tl.to(".expansion-top-text", {columnGap: "2vw",duration: 1.5,ease: "power2.inOut"
-        }, 0)
-        .to(".expansion-media", {width: "40vw",height: "20vw",duration: 1,ease: "none"
-        }, 0.7);
-      } else {
-      // Mobile Setup (<= 768px)
-      gsap.set(".expansion-top-text", { columnGap: "25vw" });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".expansion-close-to-work",
-          start: "top center",
-          end: "bottom 100%",
-          scrub: 1,
-          invalidateOnRefresh: true
-        }
-      });
-
-      tl.to(".expansion-top-text", {
-        columnGap: "10px",
-        duration: 1.5,
-        ease: "power2.inOut"
-      }, 0)
-      .to(".expansion-media", {
-        width: "70vw",
-        height: "35vw",
-        duration: 1,
-        ease: "none"
-      }, 0.5);
-    }
-  }
-
-
   // image , text, tab chagnes with scroll animation
   function initSelectiveScrollAnimation() {
 
@@ -763,11 +710,12 @@
       }
     }
 
-    if (typeof expensationImgText === 'function') {
+    // Founder scene (js/about/founder.js): created here so the pins stay in page order.
+    if (typeof window.initFounder === 'function') {
       try {
-        expensationImgText();
+        window.initFounder();
       } catch (e) {
-        console.warn('[initAllAboutAnimations] expensationImgText failed:', e);
+        console.warn('[initAllAboutAnimations] initFounder failed:', e);
       }
     }
 

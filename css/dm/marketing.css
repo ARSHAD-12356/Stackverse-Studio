@@ -593,11 +593,8 @@ body.marketing.dark-header header{
     white-space: nowrap;
 }
 
-.stats-badge svg {
-    width: 24px;
-    height: 24px;
-    flex: none;
-}
+.stats-badge svg { width: 24px; height: 24px; flex: none; }
+.stats-badge img { width: 28px; height: 28px; flex: none; object-fit: contain; }
 
 /* The open slot: "Your Brand Here?" */
 .stats-badge-open {

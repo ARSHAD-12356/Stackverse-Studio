@@ -1,16 +1,29 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { featureRoutes, features } from './site-features.js';
+import { heroMarkup } from './js/hero/markup.js';
 
 // Each route is <route>/index.html.
-const routes = ['design-development', 'digital-marketing-services', 'latest-work', 'about', 'contact'];
+const allRoutes = ['design-development', 'digital-marketing-services', 'latest-work', 'about', 'contact'];
+const isHidden = (route) => route in featureRoutes && !features[featureRoutes[route]];
+const routes = allRoutes.filter((r) => !isHidden(r));
+
+// <!--if:name-->on<!--else-->off<!--endif-->: keeps the side that matches site-features.js.
+const applyFeatures = (html) =>
+  html.replace(/<!--if:(\w+)-->([\s\S]*?)(?:<!--else-->([\s\S]*?))?<!--endif-->/g,
+    (_, name, on, off = '') => (features[name] ? on : off));
 
 const innerPages = () => {
   // /about and /about/ -> /about/index.html, in dev and in preview.
   const cleanUrls = (server) => {
-    server.middlewares.use((req, _res, next) => {
+    server.middlewares.use((req, res, next) => {
       const [path, query] = req.url.split('?');
       const route = path.replace(/^\/|\/$/g, '');
+      if (isHidden(route.replace(/\/index\.html$/, ''))) {
+        res.writeHead(302, { Location: '/', 'Cache-Control': 'no-store' });
+        return res.end();
+      }
       if (routes.includes(route)) req.url = `/${route}/index.html${query ? `?${query}` : ''}`;
       next();
     });
@@ -21,11 +34,15 @@ const innerPages = () => {
     configurePreviewServer: cleanUrls,
     transformIndexHtml: {
       order: 'pre',
-      // The header lives once, in the root index.html.
+      // Keep essential hero HTML in the initial response. The header is shared by all routes.
       handler(html) {
-        if (!html.includes('<!--site-header-->')) return html;
+        if (html.includes('<!--studio-hero-->')) {
+          const { hero } = JSON.parse(readFileSync(resolve('content.json'), 'utf8'));
+          html = html.replace('<!--studio-hero-->', () => heroMarkup(hero));
+        }
+        if (!html.includes('<!--site-header-->')) return applyFeatures(html);
         const header = readFileSync(resolve('index.html'), 'utf8').match(/<header[\s\S]*?<\/header>/)[0];
-        return html.replace('<!--site-header-->', () => header);
+        return applyFeatures(html.replace('<!--site-header-->', () => header));
       },
     },
   };
@@ -51,7 +68,12 @@ const copyRuntimeFiles = () => {
     configResolved(config) { outDir = config.build.outDir; },
     closeBundle() {
       const out = resolve(outDir);
-      cpSync(resolve('assets'), join(out, 'assets'), { recursive: true, force: false, filter: (src) => !RAW_RECORDINGS.test(src) });
+      const retiredVideo = resolve('assets/video/hero.mp4');
+      cpSync(resolve('assets'), join(out, 'assets'), {
+        recursive: true,
+        force: false,
+        filter: (src) => src !== retiredVideo && !RAW_RECORDINGS.test(src),
+      });
 
       // Classic scripts / styles the built HTML still points at by their source path.
       const html = readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html'));
