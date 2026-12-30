@@ -14,11 +14,12 @@
     content="Stackverse Studio | <!--if:digitalMarketing-->Website Design, Development &amp; Digital Marketing<!--else-->Website Design &amp; Development<!--endif-->">
   <meta property="og:description"
     content="Stackverse Studio is a creative agency for <!--if:digitalMarketing-->website design, development and digital marketing<!--else-->website design and development<!--endif-->.">
+  <link rel="preload" href="/assets/images/stackverse-header-logo-white.png" as="image" fetchpriority="high">
+  <script type="module" src="/js/loader.js"></script>
   <!-- Preload the two most-used faces. Apparel preloads the .woff because the
        original @font-face lists it first, so that is the file browsers fetch. -->
   <link rel="preload" href="/assets/fonts/MaisonNeue-Book.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/apparel-regularit-webfont.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/images/stackverse-header-logo-white.png" as="image">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/loader.css">
@@ -46,7 +47,7 @@
       root.removeAttribute('data-loading');
       root.removeAttribute('data-hero-pending');
       document.querySelector('.ta-loader')?.remove();
-    }, 10000);
+    }, 7000);
     try {
       const theme = localStorage.getItem('studio-theme');
       if (theme === 'dark' || theme === 'light') document.documentElement.dataset.studioTheme = theme;
@@ -57,7 +58,7 @@
     <div class="ld-lockup">
       <div class="ld-mark" aria-hidden="true">
         <span class="ld-glow"></span>
-        <svg viewBox="0 0 302 361">
+        <svg class="ld-half ld-half--a" viewBox="0 0 302 361">
           <defs>
             <linearGradient id="ld-top" x1="1" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#BC44FF" />
@@ -92,15 +93,14 @@
               <use href="#ld-r4" />
             </clipPath>
           </defs>
-          <!-- "<" : purple top + white left ribbon; ">" : white right + purple bottom ribbon -->
-          <g class="ld-half ld-half--a">
-            <use href="#ld-r1" fill="url(#ld-top)" />
-            <use href="#ld-r2" fill="url(#ld-white)" />
-          </g>
-          <g class="ld-half ld-half--b">
-            <use href="#ld-r3" fill="url(#ld-white)" />
-            <use href="#ld-r4" fill="url(#ld-bottom)" />
-          </g>
+          <use href="#ld-r1" fill="url(#ld-top)" />
+          <use href="#ld-r2" fill="url(#ld-white)" />
+        </svg>
+        <svg class="ld-half ld-half--b" viewBox="0 0 302 361">
+          <use href="#ld-r3" fill="url(#ld-white)" />
+          <use href="#ld-r4" fill="url(#ld-bottom)" />
+        </svg>
+        <svg viewBox="0 0 302 361">
           <g clip-path="url(#ld-all)">
             <g class="ld-sheen">
               <rect x="0" y="-60" width="90" height="480" fill="url(#ld-shine)" transform="skewX(-20)" />
@@ -109,7 +109,7 @@
         </svg>
       </div>
 
-      <!-- Brand name: two GPU-composited HTML image crops (no 17 SVG clipPath clones) -->
+      <!-- Both lines share the preloaded brand image. -->
       <div class="ld-name" aria-hidden="true">
         <div class="ld-word-mask">
           <div class="ld-word-line">
@@ -159,7 +159,7 @@
                   <span class="studio-drop-desc">Custom UI/UX, motion &amp; fast builds</span>
                 </span>
               </a>
-              <a class="studio-drop-item" href="/contact">
+              <a class="studio-drop-item" href="/app-development">
                 <span class="studio-drop-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
@@ -195,7 +195,7 @@
                   <span class="studio-drop-desc">Google Ads and Meta Ads</span>
                 </span>
               </a>
-              <a class="studio-drop-item" href="/contact">
+              <a class="studio-drop-item" href="/automation-services">
                 <span class="studio-drop-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <circle cx="9.5" cy="14" r="2.2" />
@@ -205,7 +205,6 @@
                 <span class="studio-drop-copy">
                   <span class="studio-drop-head">
                     <span class="studio-drop-title">Automation Services</span>
-                    <span class="studio-drop-badge">Coming Soon</span>
                     <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M7 17 17 7M8 7h9v9" />
                     </svg>
@@ -215,8 +214,8 @@
               </a>
             </div>
             <div class="studio-drop-foot">
-              <a class="studio-drop-foot-link" href="/design-development">
-                <span>Explore all capabilities</span>
+              <a class="studio-drop-foot-link" href="/latest-work">
+                <span>Explore our work</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14m-5-5 5 5-5 5" />
                 </svg>
@@ -246,7 +245,7 @@
             <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
           </svg>
         </button>
-        <a class="studio-contact studio-pill" href="/contact" data-magnetic>
+        <a class="studio-contact studio-pill" href="/contact">
           <span>Contact</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 19 19 5M5 5h14v14" />
@@ -265,18 +264,24 @@
             <li class="m-site-menu__item" style="--i:0">
               <a class="m-site-menu__link" href="/design-development">Design & Development</a>
             </li>
-            <!--if:digitalMarketing-->
             <li class="m-site-menu__item" style="--i:1">
+              <a class="m-site-menu__link" href="/app-development">App Development</a>
+            </li>
+            <!--if:digitalMarketing-->
+            <li class="m-site-menu__item" style="--i:2">
               <a class="m-site-menu__link" href="/digital-marketing-services">Digital Marketing</a>
             </li>
             <!--endif-->
-            <li class="m-site-menu__item" style="--i:2">
-              <a class="m-site-menu__link" href="/latest-work">Work</a>
-            </li>
             <li class="m-site-menu__item" style="--i:3">
-              <a class="m-site-menu__link" href="/about">About</a>
+              <a class="m-site-menu__link" href="/automation-services">Automation Services</a>
             </li>
             <li class="m-site-menu__item" style="--i:4">
+              <a class="m-site-menu__link" href="/latest-work">Work</a>
+            </li>
+            <li class="m-site-menu__item" style="--i:5">
+              <a class="m-site-menu__link" href="/about">About</a>
+            </li>
+            <li class="m-site-menu__item" style="--i:6">
               <a class="m-site-menu__link" href="/contact">Contact</a>
             </li>
           </ul>

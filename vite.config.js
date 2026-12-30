@@ -5,7 +5,7 @@ import { featureRoutes, features } from './site-features.js';
 import { heroMarkup } from './js/hero/markup.js';
 
 // Each route is <route>/index.html.
-const allRoutes = ['design-development', 'digital-marketing-services', 'latest-work', 'about', 'contact'];
+const allRoutes = ['design-development', 'app-development', 'digital-marketing-services', 'automation-services', 'latest-work', 'about', 'contact'];
 const isHidden = (route) => route in featureRoutes && !features[featureRoutes[route]];
 const routes = allRoutes.filter((r) => !isHidden(r));
 
@@ -36,6 +36,10 @@ const innerPages = () => {
       order: 'pre',
       // Keep essential hero HTML in the initial response. The header is shared by all routes.
       handler(html) {
+        // Inline only the vector marks used on this page, never the icon library.
+        html = html.replace(/<!--brand:([a-z0-9]+)-->/g, (_, name) =>
+          readFileSync(resolve('node_modules/simple-icons/icons', name + '.svg'), 'utf8')
+            .replace('<svg ', '<svg aria-hidden="true" '));
         if (html.includes('<!--studio-hero-->')) {
           const { hero } = JSON.parse(readFileSync(resolve('content.json'), 'utf8'));
           html = html.replace('<!--studio-hero-->', () => heroMarkup(hero));

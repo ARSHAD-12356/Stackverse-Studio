@@ -1,40 +1,48 @@
 import { gsap } from 'gsap';
 
+// Sample the existing power3.out curve for compositor-driven transforms.
+const ease = gsap.parseEase('power3.out');
+const easing = CSS.supports('animation-timing-function', 'linear(0, 1)')
+  ? `linear(${Array.from({ length: 33 }, (_, i) => ease(i / 32).toFixed(5)).join(', ')})`
+  : 'cubic-bezier(.165, .84, .44, 1)';
+
 export function reveal(hero) {
-  const count = hero.querySelector('.hero-info strong span');
   const root = document.documentElement;
   if (!root.hasAttribute('data-hero-pending')) return;
-
   hero.classList.add('is-revealing');
-  const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: 1 } })
-    .from('.hero-word', {
-      opacity: 0, yPercent: 118, rotation: 3, rotationX: -34, transformPerspective: 680,
-      transformOrigin: 'left bottom', stagger: .085, duration: 1.12,
-      clearProps: 'opacity,transform,transformOrigin',
-    }, 0)
-    .from('.hero-line em', {
-      opacity: 0, clipPath: 'inset(-50% 100% -50% 0%)', scale: .84, x: -16, y: 20, color: '#c490ff',
-      clearProps: 'opacity,color,clipPath,transform',
-      onComplete: () => hero.classList.remove('is-revealing'),
-    }, .83)
-    .from('.hero-copy p', { opacity: 0, y: 26, clearProps: 'transform,opacity' }, .88)
-    .from('.hero-actions a', { opacity: 0, y: 25, stagger: .1, clearProps: 'transform,opacity' }, 1.03)
-    .from('.hero-info .studio-rule', { scaleX: 0, duration: 1.3 }, .75)
-    .from('.hero-mark i, .hero-info p, .hero-info a', { opacity: 0, y: 8, stagger: .05, clearProps: 'opacity,transform' }, 1.14)
-    .from(count, { innerText: 0, snap: { innerText: 1 }, duration: 1.28, ease: 'power2.out' }, 1.16);
 
-  // Lenis disables GSAP lag smoothing globally. Don't let a slow first paint
-  // or shader compilation skip the text animation on a cold reload.
-  function advance(_, deltaMs) {
-    if (document.hidden) return;
-    timeline.time(timeline.time() + Math.min(deltaMs, 50) / 1000);
-    if (timeline.progress() === 1) gsap.ticker.remove(advance);
+  // All words share one document timeline, independent of WebGL frame times.
+  const animations = [];
+  function enter(selector, from, to, delay, duration = 1000, stagger = 0) {
+    hero.querySelectorAll(selector).forEach((el, index) => {
+      animations.push(el.animate([from, to], {
+        duration, delay: delay + index * stagger, easing, fill: 'backwards',
+      }));
+    });
   }
+
+  const settled = { opacity: 1, transform: 'none' };
+  const rise = y => ({ opacity: 0, transform: `translate3d(0, ${y}px, 0)` });
+  enter('.hero-word', {
+    opacity: 0, transform: 'perspective(680px) translateY(118%) rotate(3deg) rotateX(-34deg)',
+  }, settled, 0, 1120, 85);
+  enter('.hero-line em', {
+    opacity: 0, transform: 'translate3d(-16px, 20px, 0) scale(.84)',
+    clipPath: 'inset(-50% 100% -50% 0%)', color: '#c490ff',
+  }, { ...settled, clipPath: 'inset(-50% 0% -50% 0%)', color: 'var(--studio-accent)' }, 830);
+  enter('.hero-copy p', rise(26), settled, 880);
+  enter('.hero-actions a', rise(25), settled, 1030, 1000, 100);
+  enter('.hero-info .studio-rule', { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }, 750, 1300);
+  enter('.hero-mark i, .hero-info p, .hero-info a', rise(8), settled, 1140, 1000, 50);
+
+  const count = gsap.from(hero.querySelector('.hero-info strong span'), {
+    textContent: 0, snap: { textContent: 1 }, duration: 1.28, delay: 1.16, ease: 'power2.out',
+  });
   root.removeAttribute('data-hero-pending');
-  gsap.ticker.add(advance);
+  Promise.allSettled(animations.map(animation => animation.finished))
+    .then(() => hero.classList.remove('is-revealing'));
   return () => {
-    gsap.ticker.remove(advance);
-    timeline.kill();
+    count.kill();
+    animations.forEach(animation => animation.cancel());
   };
 }
-

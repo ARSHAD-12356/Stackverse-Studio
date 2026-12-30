@@ -1,41 +1,47 @@
-import { gsap, prefersReducedMotion } from './gsap-setup.js';
+const root = document.documentElement;
+const loader = document.querySelector('.ta-loader');
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
 
-async function runLoader() {
-  const root = document.documentElement;
-  const loader = document.querySelector('.ta-loader');
+async function startLogo() {
   if (!loader || !root.hasAttribute('data-loading')) return;
-
-  // The last STUDIO letter finishes at 2.85s. Follow its actual CSS clock,
-  // since first paint can be much later than the HTML being parsed.
-  const lastLetter = loader.querySelector('.ld-sub:last-child')?.getAnimations()[0];
-  if (lastLetter && !prefersReducedMotion) {
-    await lastLetter.finished.catch(() => {});
-    if (!loader.isConnected) return;
-  }
-  const exitAt = performance.now() + (prefersReducedMotion ? 150 : 120);
-  return new Promise((resolve) => {
-    const timeline = gsap.timeline({ paused: true });
-    if (!prefersReducedMotion) {
-      timeline.to(loader.querySelector('.ld-lockup'), { duration: .6, scale: 1.2, ease: 'power2.in' }, 0);
-    }
-    timeline.to(loader, { duration: prefersReducedMotion ? .15 : .6, opacity: 0, ease: 'power2.inOut' }, 0);
-
-    // Lenis disables GSAP's lag smoothing. A long WebGL startup frame should
-    // never consume the zoom and fade before the browser can paint them.
-    function advance(_, deltaMs) {
-      if (document.hidden || performance.now() < exitAt) return;
-      timeline.time(timeline.time() + Math.min(deltaMs, 50) / 1000);
-      if (timeline.progress() < 1) return;
-      gsap.ticker.remove(advance);
-      loader.remove();
-      root.removeAttribute('data-loading');
-      document.body.classList.add('loaded');
-      resolve();
-    }
-    gsap.ticker.add(advance);
-    root.dataset.loading = 'active';
-  });
+  // Paint the overlay and decode the single shared wordmark before starting
+  // its CSS clock. A cold renderer shouldn't skip the entrance.
+  const brand = loader.querySelector('.ld-word-line img');
+  await Promise.all([
+    frame().then(frame),
+    Promise.race([brand.decode().catch(() => {}), wait(300)]),
+  ]);
+  if (loader.isConnected) root.dataset.loading = 'playing';
 }
 
-// Both home entry points share a single hand-off. Inner pages skip this module.
+// Keep WebGL compilation and page layout out of the moving logo.
+export const logoShown = startLogo().then(async () => {
+  const word = loader?.querySelector('.ld-sub')?.getAnimations()[0];
+  if (word) await word.finished.catch(() => {});
+});
+
+async function runLoader() {
+  if (!loader || !root.hasAttribute('data-loading')) return;
+  const ready = new Promise(resolve => {
+    document.querySelector('.hero-art').addEventListener('scene-ready', resolve, { once: true });
+  });
+  await logoShown;
+  if (!loader.isConnected) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await wait(120);
+  } else {
+    // Give WebGL a bounded warm-up while the full logo is visible. A slow
+    // network or unavailable graphics context must never hold the page.
+    await Promise.all([wait(150), Promise.race([ready, wait(2000)])]);
+  }
+  if (!loader.isConnected) return;
+  loader.classList.add('is-leaving');
+  const exit = loader.getAnimations()[0];
+  if (exit) await exit.finished.catch(() => {});
+  loader.remove();
+  root.removeAttribute('data-loading');
+  document.body.classList.add('loaded');
+}
+
 export const loaderDone = runLoader();

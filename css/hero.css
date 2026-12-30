@@ -45,6 +45,10 @@
   word-spacing: .08em;
 }
 .hero-line { display: block; white-space: nowrap; }
+.is-revealing .hero-word {
+  transform-origin: left bottom;
+  will-change: transform, opacity;
+}
 .is-revealing .hero-line { clip-path: inset(-.18em -1em -.22em -.2em); }
 .hero-word, .hero-line em { display: inline-block; }
 .hero-line em {

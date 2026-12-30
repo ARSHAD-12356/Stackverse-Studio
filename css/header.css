@@ -105,7 +105,7 @@ body.project-page header.studio-header {
   pointer-events: none;
   opacity: 0;
   transform: translate3d(var(--px, 0px), -50%, 0) scale(.96);
-  background: color-mix(in srgb, var(--studio-ink) 7%, transparent);
+  background: linear-gradient(120deg, #995aff20, #985aff0a);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--studio-ink) 10%, transparent),
     inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
@@ -146,7 +146,7 @@ body.project-page header.studio-header {
   padding: .46em .9em;
   border-radius: 999px;
   color: color-mix(in srgb, var(--studio-ink) 86%, transparent);
-  transition: color .28s var(--studio-ease), opacity .28s var(--studio-ease), scale .18s var(--studio-ease);
+  transition: scale .18s var(--studio-ease);
 }
 .studio-chevron {
   width: .7em;
@@ -163,12 +163,6 @@ body.project-page header.studio-header {
 .studio-link[aria-expanded=true] .studio-chevron {
   transform: rotate(180deg);
   opacity: 1;
-}
-.studio-nav:has(.studio-link:hover) .studio-link:not(:hover):not(:focus-visible):not([aria-expanded=true]):not([aria-current]) {
-  opacity: .56;
-}
-.studio-link:is(:hover,:focus-visible,[aria-expanded=true],[aria-current]) {
-  color: var(--studio-ink);
 }
 .studio-link[aria-current] {
   color: var(--studio-accent);
@@ -473,8 +467,8 @@ body.project-page header.studio-header {
 }
 .studio-pill:hover::before { transform: translateX(115%); transition: transform .7s; }
 .studio-bar .studio-contact:hover { background-color: #7000fc; color: white; }
-.studio-pill span { transition: transform .42s var(--studio-ease); }
-.studio-pill:hover span { transform: translateX(-.1em); }
+.hero-actions .studio-pill span { transition: transform .42s var(--studio-ease); }
+.hero-actions .studio-pill:hover span { transform: translateX(-.1em); }
 .studio-pill:hover svg { transform: translate(.1em,-.1em); }
 [data-magnetic] { translate: var(--mx, 0px) var(--my, 0px); }
 [data-magnetic]:active { scale: .96; }
@@ -710,10 +704,14 @@ body.project-page header.studio-header {
 @media (max-width: 768px) {
   :root { --studio-edge: 5.3vw; --studio-height: clamp(76px, 18vw, 96px); }
   .studio-bar { grid-template-columns: 1fr auto auto; gap: 9px; }
-  .studio-nav, .studio-bar .studio-contact { display: none; }
-  .studio-bar .site-logo { width: clamp(140px, 42vw, 205px); }
+  .studio-nav { display: none; }
+  .studio-bar .site-logo { width: min(36vw, 205px); }
+  .studio-actions { gap: clamp(4px, 1.5vw, 10px); }
+  .studio-bar .studio-contact { font-size: 14px; padding-inline: .95em; gap: .3em; }
+  .home .studio-theme { width: 36px; height: 38px; }
+  .menu-open .studio-actions { visibility: hidden; }
   .is-compact .studio-bar { padding: 0 10px 0 18px; margin-top: 9px; height: 58px; }
-  .is-compact .site-logo { width: min(37vw, 148px); }
+  .is-compact .site-logo { width: min(34vw, 148px); }
   .studio-bar .mobile-hamburger {
     display: grid; align-content: center; justify-items: end;
     width: 42px; height: 44px; gap: 7px;
@@ -731,6 +729,13 @@ body.project-page header.studio-header {
   .studio-bar .m-site-menu__list { font-size: calc(27 * var(--u)); line-height: 1.25; }
   .studio-bar .m-site-menu__link { font-weight: 580; letter-spacing: -.04em; }
   .studio-bar .m-site-menu__email { font-size: calc(16 * var(--u)); }
+}
+@media (max-width: 380px) {
+  .studio-bar { gap: 5px; }
+  .studio-bar .studio-contact { font-size: 13px; padding-inline: .82em; }
+  .studio-bar .studio-contact svg { display: none; }
+  .studio-bar .mobile-hamburger { width: 34px; }
+  .is-compact .studio-bar { padding-inline: 12px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .studio-header *, .studio-header *::before, .studio-header *::after,

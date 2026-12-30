@@ -1,6 +1,4 @@
-/* Loader: deep violet screen. "<" slides in from the left, then ">" from the right, and they
-   lock into the "S" mark; then the brand name rises in letter by letter below it. The screen
-   stays until js/loader.js lifts it. Markup: .ta-loader in index.html. */
+/* Both halves of the mark enter together, followed by the wordmark. */
 .ta-loader {
   width: 100%;
   height: 100vh;
@@ -18,6 +16,10 @@
     #06040F;
 }
 
+[data-loading="pending"] .ta-loader * { animation-play-state: paused; }
+.ta-loader.is-leaving { animation: ldExit .4s ease-in-out both; }
+.ta-loader.is-leaving .ld-lockup { animation: ldLift .4s ease-in-out both; }
+
 .ld-lockup {
   display: flex;
   flex-direction: column;
@@ -33,7 +35,8 @@
 }
 
 .ld-mark svg {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -45,27 +48,19 @@
   inset: -45%;
   background: radial-gradient(closest-side, rgba(92, 44, 255, .34), rgba(70, 24, 230, .14) 50%, transparent);
   opacity: 0;
-  animation:
-    ldFlash .9s ease-out 1.5s forwards,
-    ldBreathe 1.3s ease-in-out 2.4s infinite alternate;
+  animation: ldFlash .7s ease-out .26s forwards;
 }
 
 .ld-half {
-  transform-box: fill-box;
   transform-origin: center;
   will-change: transform, opacity;
 }
-/* "<" glides in from the left, then is nudged when ">" locks into it */
-.ld-half--a {
-  animation:
-    ldFromLeft .85s cubic-bezier(.16, 1, .3, 1) .15s both,
-    ldNudge .45s ease-out 1.5s;
-}
-.ld-half--b { animation: ldFromRight .75s cubic-bezier(.3, 1.25, .5, 1) 1s both; }
+.ld-half--a { animation: ldFromLeft .54s cubic-bezier(.2, .87, .25, 1) both; }
+.ld-half--b { animation: ldFromRight .54s cubic-bezier(.2, .87, .25, 1) 35ms both; }
 
 .ld-sheen {
   transform: translateX(-340px);
-  animation: ldSheen 2.2s cubic-bezier(.5, 0, .3, 1) 1.9s infinite;
+  animation: ldSheen 1.15s cubic-bezier(.5, 0, .3, 1) .54s both;
 }
 
 /* ---------- Brand name (two GPU-composited image crops) ---------- */
@@ -125,35 +120,36 @@
 }
 
 /* Smooth GPU-only rise & track */
-.ld-word-line { animation: ldWordRise .62s cubic-bezier(.16, 1, .3, 1) 1.4s both; }
-.ld-sub { animation: ldSubTrack .52s cubic-bezier(.16, 1, .3, 1) 1.78s both; }
+.ld-word-line { animation: ldWordRise .58s cubic-bezier(.25, .86, .32, 1) .16s both; }
+.ld-sub { animation: ldSubTrack .52s cubic-bezier(.25, .86, .32, 1) .28s both; }
 
 @keyframes ldWordRise {
-  from { opacity: 0; transform: translate3d(0, 110%, 0); }
+  from { opacity: 0; transform: translate3d(0, 68%, 0); }
   25%  { opacity: 1; }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes ldSubTrack {
-  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  from { opacity: 0; transform: translate3d(15px, 0, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes ldFromLeft {
-  from { opacity: 0; transform: translateX(-560px) rotate(-35deg) scale(.7); }
+  from { opacity: .24; transform: translateX(-64px) rotate(-12deg) scale(.9); }
   35%  { opacity: 1; }
   to   { opacity: 1; transform: none; }
 }
 @keyframes ldFromRight {
-  from { opacity: 0; transform: translateX(560px) rotate(35deg) scale(.7); }
+  from { opacity: .24; transform: translateX(64px) rotate(12deg) scale(.9); }
   35%  { opacity: 1; }
   to   { opacity: 1; transform: none; }
 }
-@keyframes ldNudge { 35% { transform: translateX(-7px); } }
-@keyframes ldSheen { 55%, 100% { transform: translateX(420px); } }
+@keyframes ldSheen { from { transform: translateX(-340px); } 55%, 100% { transform: translateX(420px); } }
 @keyframes ldFlash { from { opacity: 0; transform: scale(.6); } 35% { opacity: 1; transform: scale(1.1); } to { opacity: .6; transform: none; } }
-@keyframes ldBreathe { from { opacity: .6; } to { opacity: .95; } }
+@keyframes ldExit { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ldLift { from { transform: scale(1); } to { transform: scale(1.065); } }
 
 @media (prefers-reduced-motion: reduce) {
+  .ta-loader.is-leaving { animation-duration: .12s; }
   .ta-loader * { animation: none !important; }
   .ld-glow { opacity: .8; }
   .ld-sheen { display: none; }

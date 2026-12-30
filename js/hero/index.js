@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { loaderDone } from '../loader.js';
+import { logoShown, loaderDone } from '../loader.js';
 import { reveal } from './reveal.js';
 import dayScene from '../../assets/images/studio-scene.webp';
 import nightScene from '../../assets/images/studio-scene-dark.webp';
@@ -20,6 +20,7 @@ function initHero(hero) {
   let fade;
   const fallback = () => {
     if (disposed) return;
+    art.dispatchEvent(new Event('scene-ready'));
     art.replaceChildren();
     const still = new Image();
     still.onload = still.onerror = async () => {
@@ -31,7 +32,8 @@ function initHero(hero) {
     still.src = document.documentElement.dataset.studioTheme === 'dark' ? nightScene : dayScene;
   };
   let unmount;
-  import('./canvas.tsx').then(({ mountScene }) => {
+  // Fetch the renderer in parallel, then draw its first frame behind the logo.
+  Promise.all([import('./canvas.tsx'), logoShown]).then(([{ mountScene }]) => {
     if (!disposed) unmount = mountScene(art, fallback);
   }).catch(fallback);
   function dispose() {

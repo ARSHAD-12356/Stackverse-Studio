@@ -49,6 +49,8 @@ export function useMotion(art: HTMLElement) {
     if (!timeline) return;
     if (!warmed.current) {
       warmed.current = true;
+      // The next frame runs after Three has drawn all materials once.
+      requestAnimationFrame(() => art.dispatchEvent(new Event('scene-ready')));
       return;
     }
     if (document.documentElement.hasAttribute('data-loading')) return;

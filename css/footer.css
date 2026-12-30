@@ -9,6 +9,9 @@
   color: var(--color-white);
 }
 
+/* Keep the expanded service navigation reachable on short screens. */
+body .tl-site-footer { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+.tl-site-footer .tl-footer-wrapper { height: auto; min-height: calc(100svh - 5rem); gap: clamp(36px, 7vh, 96px); }
 .tl-footer-wrapper {
   display: flex;
   justify-content: space-between;

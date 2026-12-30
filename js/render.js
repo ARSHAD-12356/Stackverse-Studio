@@ -2,7 +2,12 @@
 import content from '../content.json';
 import { features } from '../site-features.js';
 import { arrowIcon, checkIcon, glyphs, illustrations, ribbonArt } from './services-art.js';
-import { asset } from './assets.js';
+
+// Vite can serve the original URLs directly in dev. Only the production build
+// needs the fingerprint map, which imports hundreds of individual asset modules.
+const asset = import.meta.env.DEV
+  ? path => `/assets/${path}`
+  : (await import('./assets.js')).asset;
 
 const ARROW_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 17V7H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -23,49 +28,144 @@ const sectionBtn = ({ label, href }) => `
     </a>
   </div>`;
 
-function carousel() {
-  const projects = content.carousel3d;
-  const text = projects.map((p, i) => `
-          <div class="inner-content-3d project-content-${i + 1}"${p.count != null ? ` data-count="${p.count}"` : ''}>
-            <div class="carousle-content-top">
-              <div class="carousle-intro">
-                <h2>${esc(p.title)}</h2>
-                <p>${esc(p.intro)}</p>
-              </div>${p.count != null ? `
-              <div class="carousle-static-info">
-                <span class="count-num">0</span>${p.countSuffix ? `<span>${esc(p.countSuffix)}</span>` : ''}
-                <p>${withBreaks(p.statLabel)}</p>
-              </div>` : ''}
-            </div>
-            <div class="carousle-content-middle">
-              <h3>${esc(p.quote)}</h3>
-            </div>
-            <div class="carousle-content-bottom">
-              <a class="tl-simple-btn" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)}</a>
-              <div class="tl-project-category">
-                ${p.categories.map((c) => `<span>${esc(c)}</span>`).join('')}
-              </div>
-            </div>
-          </div>`).join('');
+const richQuote = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
-  const rings = projects.map((p, i) => `
-          <div class="carousle-3d-images-wrapper ring-${i + 1}">
-            ${p.images.map((src) => {
-              const url = asset(src);
-              return `<div class="image-anchor"><div class="single-3d-image"><div class="card-face card-front"><img src="${url}" alt=""></div><div class="card-face card-back"><img src="${url}" alt=""></div></div></div>`;
-            }).join('\n            ')}
-          </div>`).join('');
+// Share the device frames across projects. Only the surfaces inside them change.
+function showcase(projects) {
+  const data = projects.map(p => {
+    const s = p.showcase ?? {};
+    return {
+      domain: p.domain ?? new URL(p.link.href, document.baseURI).hostname,
+      stamp: p.stamp,
+      browser: s.browser ?? p.images[0],
+      fit: s.fit,
+      phone: s.phone ?? p.images[1] ?? p.images[0],
+      detail: s.detail?.image ?? p.images[2] ?? p.images[0],
+      detailLabel: s.detail?.label ?? 'Crafted Detail',
+      story: s.story?.image ?? p.images[0],
+      storyLabel: s.story?.label ?? 'Featured Story',
+      edit: s.edit?.images ?? p.images.slice(0, 3),
+      editLabel: s.edit?.label ?? 'Collection Edit',
+    };
+  });
+  const image = (src, fit) =>
+    `<img src="${asset(src)}" alt="" loading="lazy" decoding="async"${fit === 'contain' ? ' class="cs-fit"' : fit === 'bottom' ? ' class="cs-bottom"' : ''}>`;
+  const layers = render => data.map((s, i) =>
+    `<span class="cs-layer" data-layer="${i}">${render(s)}</span>`).join('');
+  const screens = key => data.map((s, i) =>
+    `<div class="cs-screen" data-layer="${i}">${image(s[key], key === 'browser' && s.fit)}</div>`).join('');
 
   return `
-  <section class="carousle-3d-outer" id="projects">
-    <div class="carousle-3d">
-      <div class="tl-base-container">
-        <div class="carousle-3d-wrapper relative">
-          <div class="carousel-text-stack">${text}
+        <div class="cs-stage" aria-hidden="true">
+          <div class="cs-rig">
+            <div class="cs-halo"></div>
+            <svg class="cs-lines" viewBox="0 0 640 500" fill="none">
+              <path d="M48 168V92a24 24 0 0 1 24-24h58" stroke="url(#cs-arc)" stroke-width="1.2" opacity=".55"/>
+              <path d="M518 424h26a26 26 0 0 0 26-26v-54" stroke="url(#cs-arc)" stroke-width="1.2" opacity=".45"/>
+              <defs>
+                <linearGradient id="cs-arc" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#a870ff"/>
+                  <stop offset="1" stop-color="#d7b68a" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="cs-stamp cs-slot">${layers(s => esc(s.stamp ?? ''))}</div>
+
+            <div class="cs-browser">
+              <div class="cs-browser-depth"></div>
+              <div class="cs-browser-bar">
+                <div class="cs-dots"><i></i><i></i><i></i></div>
+                <div class="cs-url">
+                  <svg viewBox="0 0 16 16"><path d="M8 2a3 3 0 0 0-3 3v1.5H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1h-1V5a3 3 0 0 0-3-3Zm-1.7 4.5V5a1.7 1.7 0 1 1 3.4 0v1.5H6.3Z" fill="currentColor"/></svg>
+                  <span class="cs-slot">${layers((s) => esc(s.domain))}</span>
+                </div>
+                <div class="cs-browser-icons">
+                  <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  <svg viewBox="0 0 16 16"><rect x="3" y="4" width="8" height="9" rx="1.6" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M5.5 4V3a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+                </div>
+              </div>
+              <div class="cs-browser-view">
+                ${screens('browser')}
+                <div class="cs-glare"></div>
+              </div>
+            </div>
+
+            <div class="cs-float cs-float--detail cs-slot">
+              ${layers(s => `
+                <span class="cs-detail">
+                  ${image(s.detail)}
+                  <span class="cs-float-lines"><strong>${esc(s.detailLabel)}</strong><span></span><span></span></span>
+                </span>`)}
+            </div>
+
+            <div class="cs-float cs-float--story cs-slot">
+              ${layers(s => `
+                <span class="cs-float-head">${esc(s.storyLabel)}</span>
+                <span class="cs-float-story-img">${image(s.story)}</span>`)}
+            </div>
+
+            <div class="cs-float cs-float--edit">
+              <div class="cs-slot">
+                ${layers(s => `
+                  <span class="cs-float-head">${esc(s.editLabel)}</span>
+                  <span class="cs-float-strip">${s.edit.map(src => image(src)).join('')}</span>`)}
+              </div>
+              <div class="cs-float-progress"><i></i></div>
+            </div>
+
+            <div class="cs-phone">
+              <div class="cs-phone-island"></div>
+              <div class="cs-phone-view">
+                ${screens('phone')}
+                <div class="cs-glare"></div>
+              </div>
+            </div>
           </div>
-          <div class="carousel-images-stack">${rings}
+        </div>`;
+}
+
+function carousel() {
+  const projects = content.carousel3d;
+  const slides = projects.map((p, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return `
+            <article id="case-${i}" class="cs-slide${i === 0 ? ' is-active' : ''}" role="tabpanel"
+              aria-labelledby="case-tab-${i}" data-cs-index="${i}"${i ? ' inert' : ''}>
+              <div class="cs-eyebrow">
+                <span class="cs-eyebrow-label">${esc(p.eyebrow ?? `${num} / Featured Case Study`)}</span>
+                ${p.badge ? `<span class="cs-eyebrow-badge">${esc(p.badge)}</span>` : ''}
+              </div>
+              <div class="cs-title-mask"><h2 class="cs-title${p.title.length > 14 ? ' cs-title--long' : ''}">${esc(p.title)}</h2></div>
+              <p class="cs-intro">${esc(p.intro)}</p>
+              <p class="cs-quote">${richQuote(p.quote)}</p>
+              <a class="cs-cta" href="${esc(p.link.href)}" target="_blank" rel="noopener">
+                <span>${esc(p.link.label)}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <div class="cs-tags">
+                ${p.categories.map((c) => `<span class="cs-tag"><i></i>${esc(c)}</span>`).join('')}
+              </div>
+            </article>`;
+  }).join('');
+
+  return `
+  <section class="carousle-3d-outer" id="projects" aria-label="Featured case studies">
+    <div class="carousle-3d">
+      <div class="cs-bg" aria-hidden="true"><div class="cs-grid"></div></div>
+      <div class="cs-container">
+        <div class="cs-copy">
+          <div class="cs-stack">${slides}
+          </div>
+          <div class="cs-pager" role="tablist" aria-label="Choose a project">
+            ${projects.map((p, i) => `
+              <button type="button" id="case-tab-${i}" class="cs-dot${i === 0 ? ' is-active' : ''}"
+                role="tab" aria-controls="case-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"
+                aria-label="${esc(p.title)}">${String(i + 1).padStart(2, '0')}</button>`).join('')}
+            <span class="cs-track" aria-hidden="true"><i></i></span>
           </div>
         </div>
+        ${showcase(projects)}
       </div>
     </div>
   </section>`;

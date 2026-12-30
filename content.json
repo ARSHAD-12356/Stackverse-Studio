@@ -18,11 +18,13 @@
             "label": "Website Design & Development",
             "href": "/design-development"
           },
+          { "label": "App Development", "href": "/app-development" },
           {
             "label": "Digital Marketing",
             "href": "/digital-marketing-services",
             "feature": "digitalMarketing"
-          }
+          },
+          { "label": "Automation Services", "href": "/automation-services" }
         ]
       },
       {
@@ -45,11 +47,13 @@
           "label": "Design & Development",
           "href": "/design-development"
         },
+        { "label": "App Development", "href": "/app-development" },
         {
           "label": "Digital Marketing",
           "href": "/digital-marketing-services",
             "feature": "digitalMarketing"
         },
+        { "label": "Automation Services", "href": "/automation-services" },
         {
           "label": "Work",
           "href": "/latest-work"
@@ -89,9 +93,13 @@
   },
   "carousel3d": [
     {
+      "eyebrow": "01 / Featured Case Study",
+      "badge": "Est. 1983",
+      "stamp": "1983",
+      "domain": "rickytasha.in",
       "title": "Ricky Tasha",
       "intro": "A heritage ethnic-wear label from 1983, rebuilt as an online store that feels as rich as its sarees.",
-      "quote": "Four decades of craftsmanship, now shown online with the same care: festive edits, bestsellers and the founder’s story, all built to turn browsers into buyers.",
+      "quote": "Four decades of *craftsmanship*, now shown online with the same *care*: festive edits, bestsellers and the founder’s story, all built to turn *browsers into buyers*.",
       "link": {
         "label": "Visit Live Site",
         "href": "https://www.rickytasha.in/",
@@ -103,6 +111,20 @@
         "Web Design",
         "Development"
       ],
+      "showcase": {
+        "browser": "3d-carousel/previews/rickytasha1.webp",
+        "phone": "3d-carousel/previews/rickytasha3.webp",
+        "detail": { "image": "3d-carousel/previews/rickytasha2.webp", "label": "Sarees & Co-ords" },
+        "story": { "image": "3d-carousel/previews/rickytasha5.webp", "label": "Founder’s Story" },
+        "edit": {
+          "label": "Festive Edits",
+          "images": [
+            "3d-carousel/previews/rickytasha2.webp",
+            "3d-carousel/previews/rickytasha3.webp",
+            "3d-carousel/previews/rickytasha4.webp"
+          ]
+        }
+      },
       "images": [
         "3d-carousel/rickytasha5.webp",
         "3d-carousel/rickytasha6.webp",
@@ -113,9 +135,13 @@
       ]
     },
     {
+      "eyebrow": "02 / Featured Case Study",
+      "badge": "B2B & Retail",
+      "stamp": "500+",
+      "domain": "nextfurnoverseas.com",
       "title": "NextFurn Overseas",
       "intro": "A furniture maker for offices, schools and hospitals, rebuilt as a catalogue and store that sells to businesses and homes alike.",
-      "quote": "From office tables to sofas and mattresses, hundreds of products now sit in one clear catalogue, with categories, bestsellers and enquiries a click away.",
+      "quote": "From office tables to *sofas and mattresses*, hundreds of products now sit in one *clear catalogue*, with categories, bestsellers and enquiries *a click away*.",
       "link": {
         "label": "Visit Live Site",
         "href": "https://nextfurnoverseas.com/",
@@ -127,6 +153,21 @@
         "Web Design",
         "Development"
       ],
+      "showcase": {
+        "browser": "3d-carousel/previews/nextfurn1.webp",
+        "fit": "bottom",
+        "phone": "3d-carousel/previews/nextfurn2.webp",
+        "detail": { "image": "3d-carousel/previews/nextfurn4.webp", "label": "Modular Range" },
+        "story": { "image": "3d-carousel/previews/nextfurn3.webp", "label": "Office & Home" },
+        "edit": {
+          "label": "Top Categories",
+          "images": [
+            "3d-carousel/previews/nextfurn2.webp",
+            "3d-carousel/previews/nextfurn5.webp",
+            "3d-carousel/previews/nextfurn6.webp"
+          ]
+        }
+      },
       "images": [
         "3d-carousel/nextfurn5.webp",
         "3d-carousel/nextfurn6.webp",
@@ -137,9 +178,13 @@
       ]
     },
     {
+      "eyebrow": "03 / Featured Case Study",
+      "badge": "Season ’26",
+      "stamp": "2026",
+      "domain": "fashino.vercel.app",
       "title": "Fashino",
       "intro": "A modern fashion store for men, women and kids, designed to make browsing feel easy and premium.",
-      "quote": "From new arrivals to trending styles, every collection has its own space, so shoppers find what they like and get to the cart faster.",
+      "quote": "From new arrivals to *trending styles*, every collection has its *own space*, so shoppers find what they like and get to the *cart faster*.",
       "link": {
         "label": "Visit Live Site",
         "href": "https://fashino.vercel.app/",
@@ -151,6 +196,21 @@
         "Web Design",
         "Development"
       ],
+      "showcase": {
+        "browser": "3d-carousel/previews/fashino1.webp",
+        "fit": "contain",
+        "phone": "3d-carousel/previews/fashino2.webp",
+        "detail": { "image": "3d-carousel/previews/fashino4.webp", "label": "Curated Look" },
+        "story": { "image": "3d-carousel/previews/fashino3.webp", "label": "All Collections" },
+        "edit": {
+          "label": "Trending Now",
+          "images": [
+            "3d-carousel/previews/fashino2.webp",
+            "3d-carousel/previews/fashino5.webp",
+            "3d-carousel/previews/fashino6.webp"
+          ]
+        }
+      },
       "images": [
         "3d-carousel/fashino5.webp",
         "3d-carousel/fashino6.webp",
@@ -343,11 +403,13 @@
         "label": "Design & Development",
         "href": "/design-development"
       },
+      { "label": "App Development", "href": "/app-development" },
       {
         "label": "Digital Marketing",
         "href": "/digital-marketing-services",
             "feature": "digitalMarketing"
       },
+      { "label": "Automation Services", "href": "/automation-services" },
       {
         "label": "Work",
         "href": "/latest-work"

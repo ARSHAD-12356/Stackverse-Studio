@@ -6,7 +6,7 @@
 //  - HTML:         <!--if:digitalMarketing-->shown<!--else-->shown when off<!--endif-->  (vite.config.js)
 //  - content.json: an entry with "feature": "digitalMarketing" is skipped when off      (js/render.js)
 export const features = {
-  digitalMarketing: false,
+  digitalMarketing: true,
 };
 
 // Pages that belong to a feature. When it is off they are not built, and in dev they go to "/".

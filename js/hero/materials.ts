@@ -16,7 +16,7 @@ class Trefoil extends Curve<Vector3> {
 }
 
 export function sculptureGeometry(low: boolean) {
-  return new TubeGeometry(new Trefoil(), low ? 216 : 384, 43.5, low ? 44 : 80, true);
+  return new TubeGeometry(new Trefoil(), low ? 180 : 288, 43.5, low ? 36 : 56, true);
 }
 
 // All three finishes share an analytic studio environment. Reflecting long

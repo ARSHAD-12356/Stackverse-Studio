@@ -95,13 +95,16 @@ function PhonePreview({ geometry, lighting, knot }: { geometry: BufferGeometry; 
     const mesh = new Mesh(geometry, material);
     mesh.scale.setScalar(.65);
     scene.add(mesh);
-    return { target, scene, camera, mesh };
+    return { target, scene, camera, mesh, warmed: false };
   }, [geometry, lighting]);
   useEffect(() => () => {
     preview.target.dispose();
     preview.mesh.material.dispose();
   }, [preview]);
   useFrame(({ gl }) => {
+    // Compile this pass once and resume when the handset starts entering.
+    if (preview.warmed && knot.scale.x < .15) return;
+    preview.warmed = true;
     preview.mesh.quaternion.copy(knot.quaternion);
     const current = gl.getRenderTarget();
     gl.setRenderTarget(preview.target);

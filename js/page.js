@@ -7,7 +7,8 @@ import { initFooter } from './footer.js';
 document.getElementById('page-footer').innerHTML = footer();
 initLenis();
 initHeader();
-initFooter();
+// Service pages use a CSS light in the footer, keeping just one WebGL context.
+if (!document.body.dataset.service) initFooter();
 startScroll();
 
 if (document.querySelector('.tl-3d-dd-hero-content')) {

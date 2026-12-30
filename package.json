@@ -26,11 +26,13 @@
     "@fontsource/instrument-serif": "^6.0.0",
     "@react-three/fiber": "^9.8.2",
     "@studio-freight/lenis": "^1.0.42",
+    "framer-motion": "^15.0.4",
     "gsap": "^3.15.0",
     "imagesloaded": "^4.1.4",
     "jquery": "^3.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "simple-icons": "^16.42.0",
     "splitting": "^1.1.0",
     "three": "^0.180.0",
     "threejs-components": "^0.0.19"

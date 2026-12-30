@@ -5,7 +5,7 @@ import { HeroScene } from './scene';
 
 function AdaptiveResolution({ ceiling }: { ceiling: number }) {
   const setDpr = useThree(state => state.setDpr);
-  const [dpr, change] = useState(ceiling);
+  const [dpr, change] = useState(Math.min(ceiling, 1.25));
   useEffect(() => setDpr(dpr), [dpr, setDpr]);
   const [sample] = useState({ frames: 0, seconds: 0 });
   useFrame((_, delta) => {
@@ -24,6 +24,8 @@ function AdaptiveResolution({ ceiling }: { ceiling: number }) {
 type CanvasProps = { art: HTMLElement; fail: () => void };
 function StudioCanvas({ art, fail }: CanvasProps) {
   const [visible, setVisible] = useState(true);
+  const isLoading = () => document.documentElement.hasAttribute('data-loading');
+  const [loading, setLoading] = useState(isLoading);
   const isNight = () => document.documentElement.dataset.studioTheme === 'dark';
   const [night, setNight] = useState(isNight);
   const [low] = useState(() => matchMedia('(max-width: 768px)').matches || navigator.hardwareConcurrency <= 4);
@@ -33,19 +35,26 @@ function StudioCanvas({ art, fail }: CanvasProps) {
     const update = () => setVisible(shown && !document.hidden);
     const io = new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; update(); });
     io.observe(art);
-    const theme = new MutationObserver(() => setNight(isNight()));
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-studio-theme'] });
+    const sync = () => {
+      setNight(isNight());
+      setLoading(isLoading());
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributeFilter: ['data-studio-theme', 'data-loading'] });
+    sync();
     document.addEventListener('visibilitychange', update);
     art.addEventListener('webglcontextlost', fail, true);
     return () => {
-      theme.disconnect();
+      observer.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', update);
       art.removeEventListener('webglcontextlost', fail, true);
     };
   }, [art, fail]);
 
-  return <Canvas frameloop={visible ? 'always' : 'never'} dpr={ceiling} flat
+  // Warm up on demand under the logo. Don't fill the GPU queue with hidden frames.
+  const frameloop = !visible ? 'never' : loading ? 'demand' : 'always';
+  return <Canvas frameloop={frameloop} dpr={Math.min(ceiling, 1.25)} flat
     camera={{ position: [0,0,4000], fov: 2*Math.atan(370/4000)*180/Math.PI, near: 100, far: 6500 }}
     gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
     <AdaptiveResolution ceiling={ceiling} />
