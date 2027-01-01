@@ -15,7 +15,7 @@
 .founder-stage { position: relative; height: 100vh; perspective: 1600px; }
 
 .founder-title h2, .founder-reveal { margin: 0; font-weight: 400; line-height: 1.05; }
-.founder-title em, .founder-reveal em, .founder-name em { font-family: var(--font-accent); font-weight: 400; line-height: 0; } /* 0: the taller serif must not push its line down */
+.founder-title em, .founder-reveal em { font-family: var(--font-accent); font-weight: 400; line-height: 0; } /* 0: the taller serif must not push its line down */
 .founder-title {
   position: absolute;
   inset: 9vh 0 auto;
