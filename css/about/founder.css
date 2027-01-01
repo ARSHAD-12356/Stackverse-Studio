@@ -93,19 +93,26 @@
 
 /* ---------- Tablet, phone and very short windows: the cards play first, the text follows ---------- */
 @media (max-width: 900px), (max-height: 559px) {
-  .founder { --frame-h: min(52vh, 96vw); --frame-h: min(52svh, 96vw); }
-  .founder-dark { background: radial-gradient(circle 55vh at 50% 40%, #2a0a66 0%, var(--color-black) 100%); }
+  .founder { --frame-h: min(46vh, 80vw); --frame-h: min(46svh, 80vw); }
+  .founder-dark { background: radial-gradient(circle 55vh at 50% 42%, #2a0a66 0%, var(--color-black) 100%); }
   .founder-stage { height: 100vh; height: 100svh; }
-  .founder-title { inset: 9svh 16px auto; font-size: clamp(2.8rem, 13.5vw, 5rem); }
-  .founder-reveal { inset: 11svh 0 auto; text-align: center; visibility: visible; font-size: clamp(3rem, 15vw, 6rem); }
+  .founder-title { inset: max(11svh, calc(var(--studio-height) + 14px)) 18px auto; font-size: clamp(2.3rem, 11vw, 4.4rem); }
+  .founder-reveal { inset: max(12svh, calc(var(--studio-height) + 14px)) 16px auto; text-align: center; visibility: visible; font-size: clamp(2.5rem, 12.5vw, 5.2rem); }
   .founder-reveal span { position: static; translate: none; }
-  .founder-card { left: calc(50% - var(--frame-w) / 2); top: auto; bottom: 9svh; }
-  .founder-snap { left: calc(50% + var(--frame-w) * .2); top: auto; bottom: 5svh; width: calc(var(--frame-w) * .42); }
-  .founder-info { position: relative; left: auto; right: auto; top: auto; translate: none; max-width: 640px; margin: 0 auto; padding: 24px 24px 90px; }
+  .founder-card { left: calc(50% - var(--frame-w) / 2); top: auto; bottom: 8svh; }
+  .founder-snap {
+    left: auto;
+    right: max(14px, calc(50% - var(--frame-w) * .6));
+    top: auto;
+    bottom: 4.5svh;
+    width: min(142px, calc(var(--frame-w) * .46));
+  }
+  .founder-info { position: relative; left: auto; right: auto; top: auto; translate: none; max-width: 640px; margin: 0 auto; padding: 28px 22px calc(76px + env(safe-area-inset-bottom, 0px)); }
   /* The text has its own dark ground, so a fast scroll never shows it on the light one. */
   .founder-info::before { content: ""; position: absolute; z-index: -1; inset: -1px -50vw 0; background: var(--color-black); }
-  .founder-text { margin-top: 22px; }
-  .founder-credits { margin-top: 26px; }
+  .founder-name { font-size: clamp(2.15rem, 9.2vw, 3.2rem); }
+  .founder-text { margin-top: 20px; }
+  .founder-credits { margin-top: 24px; }
   .founder-credits div { padding: 13px 0 11px; }
-  .founder-links { margin-top: 32px; }
+  .founder-links { margin-top: 28px; }
 }

@@ -542,14 +542,14 @@
         const kOut  = SINE_IN(clamp01((u - 0.5) / 0.5));
         const leave = 1 - kIn;
         const L = it.left;
-        const rz = (L ? 5 : -5) * leave + (L ? -1 : 1) * kOut;
-        const rx = 70 * leave - 50 * kOut;
-        const xp = (L ? -40 : 40) * leave + (L ? -20 : 20) * kOut;
-        const sx = (L ? -20 : 20) * leave + (L ? 10 : -10) * kOut;
-        const yp = 100 * leave;
-        const z  = 300 * (leave + kOut);
+        const rz = (L ? 3.5 : -3.5) * leave + (L ? -1 : 1) * kOut;
+        const rx = 34 * leave - 26 * kOut;
+        const xp = (L ? -14 : 14) * leave + (L ? -8 : 8) * kOut;
+        const sx = (L ? -8 : 8) * leave + (L ? 4 : -4) * kOut;
+        const yp = 38 * leave;
+        const z  = 90 * (leave + kOut);
         it.wrap.style.transform = `translate3d(${xp.toFixed(2)}%, ${yp.toFixed(2)}%, ${z.toFixed(2)}px) rotate(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) skewX(${sx.toFixed(2)}deg)`;
-        if (it.img) it.img.style.transform = `scaleY(${(1.8 - 0.8 * kIn + 0.8 * kOut).toFixed(3)})`;
+        if (it.img) it.img.style.transform = `scaleY(${(1.25 - 0.25 * kIn + 0.25 * kOut).toFixed(3)})`;
       };
 
       items.forEach((it) => {

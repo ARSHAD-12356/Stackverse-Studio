@@ -40,9 +40,9 @@ export function initFounder() {
     const slot = wide
       ? { s: () => (W() * 0.205) / lead.offsetWidth, x: (i) => toX(W() * (0.5 + (i - 1.5) * 0.222)), y: (i) => toY(H() * 0.635) }
       : {
-        s: () => Math.min((W() * 0.41) / lead.offsetWidth, (H() * 0.31) / lead.offsetHeight),
+        s: () => Math.min((W() * 0.40) / lead.offsetWidth, (H() * 0.285) / lead.offsetHeight),
         x: (i) => toX(W() / 2 + (i % 2 ? 1 : -1) * lead.offsetWidth * slot.s() * 0.54),
-        y: (i) => toY(H() * 0.6 + (i < 2 ? -1 : 1) * lead.offsetHeight * slot.s() * 0.54),
+        y: (i) => toY(H() * 0.62 + (i < 2 ? -1 : 1) * lead.offsetHeight * slot.s() * 0.54),
       };
 
     gsap.set(cards, { autoAlpha: 1 });
