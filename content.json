@@ -239,7 +239,7 @@
     "cta": { "label": "Start a project", "href": "/contact" },
     "columns": [
       {
-        "title": "Design & <br>Development",
+        "title": "Web Design & <br>Development",
         "href": "/design-development",
         "sculpture": 0,
         "items": ["UI/UX Design", "Web Development", "E-Commerce"]
