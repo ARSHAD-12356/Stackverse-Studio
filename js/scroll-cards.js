@@ -39,18 +39,20 @@ export function initScrollCards() {
     },
   });
 
-  if (headline) tl.to(headline, { scale: 0.7, duration: exitStart, ease: 'none' }, 0);
+  if (headline) {
+    // Clear the type as the first photo arrives so no stray letters flank the stack.
+    tl.to(headline, { scale: 0.85, opacity: 0, duration: 0.68, ease: 'power1.inOut' }, 0);
+  }
 
   cards.forEach((card, index) => {
     const at = index * cardStagger;
     tl.to(card, { x: 0, y: 0, z: 0, rotateX: 0, scale: 1, duration: cardDuration, ease: 'power2.out' }, at);
     for (let i = 0; i < index; i++) {
-      tl.to(cards[i], { y: -50 * (index - i), duration: cardDuration, ease: 'power2.out' }, at);
+      tl.to(cards[i], { y: () => -Math.min(50, window.innerHeight * 0.055) * (index - i), duration: cardDuration, ease: 'power2.out' }, at);
     }
   });
 
   const fadeOut = exitDuration * 1.5;
   tl.to(cards, { y: '-50vh', duration: fadeOut, ease: 'power2.inOut', stagger: exitStagger }, exitStart);
   tl.to(cardWrap, { opacity: 0, duration: fadeOut, ease: 'power2.inOut' }, exitStart);
-  if (headline) tl.to(headline, { y: '-50vh', duration: fadeOut, ease: 'power2.inOut' }, exitStart);
 }

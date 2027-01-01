@@ -7,6 +7,10 @@ hiker.jpg  https://images.unsplash.com/photo-1551632811-561732d1e306
 woman.jpg  https://images.unsplash.com/photo-1524504388940-b1c1722653e1
 skincare.jpg  https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b
 studio.jpg  https://images.unsplash.com/photo-1521737711867-e3b97375f902
+data-review.jpg  https://images.unsplash.com/photo-1553877522-43269d4ea984
+data-laptop.jpg  https://images.unsplash.com/photo-1460925895917-afdab827c52f
+data-report.jpg  https://images.unsplash.com/photo-1551288049-bebda4e38f71
+data-team.jpg  https://images.unsplash.com/photo-1556761175-b413da4baf72
 
 Brand symbols from Simple Icons • https://simpleicons.org/
 Brand names and logos are the property of their respective owners.

@@ -21,7 +21,8 @@ const pointer = new THREE.Vector2(0.9438202247191012 -0.40920502092050204)
 // Scene setup
 const scene = new THREE.Scene();
 
-scene.background = new THREE.Color(0xffffff); // White background
+const isDarkTheme = () => document.documentElement.dataset.studioTheme === 'dark';
+scene.background = new THREE.Color(isDarkTheme() ? 0x090710 : 0xffffff); // Respect saved theme
 
 var canvasContainer = document.getElementById("canvasContainer")
 
@@ -236,7 +237,7 @@ const scrollTrigger = new CustomScrollTrigger({
             v.material.opacity = 1
           }
          })
-         scene.background = new THREE.Color(0x000000)
+         scene.background = new THREE.Color(isDarkTheme() ? 0x090710 : 0x000000)
          var hamburger = document.querySelector(".mobile-hamburger")
          if (hamburger) hamburger.style.color = "#fff"
 
@@ -255,12 +256,13 @@ const scrollTrigger = new CustomScrollTrigger({
           v.material.opacity = 0
         }
        })
-       scene.background = new THREE.Color(0xffffff)
+       const dark = isDarkTheme();
+       scene.background = new THREE.Color(dark ? 0x090710 : 0xffffff)
   var hamburger = document.querySelector(".mobile-hamburger")
-  if (hamburger) hamburger.style.color = "#000"
+  if (hamburger) hamburger.style.color = dark ? "#fff" : "#000"
 
-  document.querySelector("#skipIntro").style.color = "#000"
-    document.querySelector(".scroll-icon").style.setProperty('--borderColor', "#000")
+  document.querySelector("#skipIntro").style.color = dark ? "#fff" : "#000"
+    document.querySelector(".scroll-icon").style.setProperty('--borderColor', dark ? "#fff" : "#000")
         
         currentBackground="white"
       }
@@ -277,6 +279,29 @@ const scrollTrigger = new CustomScrollTrigger({
 });
 
 animate();
+
+function applySceneTheme() {
+  const dark = isDarkTheme();
+  const forceBlackBg = currentBackground === "black";
+  scene.background = new THREE.Color(dark ? 0x090710 : (forceBlackBg ? 0x000000 : 0xffffff));
+  scene.traverse((node) => {
+    if (node.userData?.isSceneText && node.userData.isDarkInk && node.material?.color) {
+      node.material.color.copy(dark ? new THREE.Color(0xfcfbff) : node.userData.baseColor);
+    }
+  });
+  const uiColor = (dark || forceBlackBg) ? "#fff" : "#000";
+  const skip = document.querySelector("#skipIntro");
+  const scrollIcon = document.querySelector(".scroll-icon");
+  const hamburger = document.querySelector(".mobile-hamburger");
+  if (skip) skip.style.color = uiColor;
+  if (scrollIcon) scrollIcon.style.setProperty('--borderColor', uiColor);
+  if (hamburger && !document.body.classList.contains('menu-open')) hamburger.style.color = uiColor;
+}
+applySceneTheme();
+new MutationObserver(applySceneTheme).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-studio-theme'],
+});
 
 
 function skipIntro(){

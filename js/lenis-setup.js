@@ -35,6 +35,10 @@ export function initLenis() {
 
 export const stopScroll = () => lenis?.stop();
 export const startScroll = () => lenis?.start();
+export const scrollToTop = () => {
+  if (lenis) lenis.scrollTo(0);
+  else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+};
 
 // ---- Width-gated refresh (mobile URL-bar height changes do not refresh) ----
 const refreshHooks = [];

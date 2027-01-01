@@ -157,7 +157,12 @@
 
 /* The overlay is only active while the home page is starting up. */
 :root:not([data-loading]) .ta-loader { display: none; }
-:root[data-loading] { overflow: hidden; }
+/* Keep the same layout width when the desktop scrollbar appears. */
+:root[data-loading] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: #06040f;
+}
 [data-loading] .studio-header,
 [data-loading] .hero-copy,
 [data-loading] .hero-info,

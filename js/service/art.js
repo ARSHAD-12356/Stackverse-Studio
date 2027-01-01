@@ -1,5 +1,24 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import metaIcon from '../../node_modules/simple-icons/icons/meta.svg?raw';
+import googleadsIcon from '../../node_modules/simple-icons/icons/googleads.svg?raw';
+import instagramIcon from '../../node_modules/simple-icons/icons/instagram.svg?raw';
+import youtubeIcon from '../../node_modules/simple-icons/icons/youtube.svg?raw';
+import n8nIcon from '../../node_modules/simple-icons/icons/n8n.svg?raw';
+import zapierIcon from '../../node_modules/simple-icons/icons/zapier.svg?raw';
+import googlesheetsIcon from '../../node_modules/simple-icons/icons/googlesheets.svg?raw';
+import hubspotIcon from '../../node_modules/simple-icons/icons/hubspot.svg?raw';
+
+const BRAND_ICONS = {
+  meta: metaIcon,
+  googleads: googleadsIcon,
+  instagram: instagramIcon,
+  youtube: youtubeIcon,
+  n8n: n8nIcon,
+  zapier: zapierIcon,
+  googlesheets: googlesheetsIcon,
+  hubspot: hubspotIcon,
+};
 
 const PI = Math.PI;
 const surface = (color, metalness = .22, roughness = .24, extra = {}) =>
@@ -176,7 +195,16 @@ async function phones(root, motion) {
 
 // Use the same vector brand mark for the physical keys and the platform strip.
 async function brandTexture(id, color) {
-  const svg = document.querySelector('[data-platform="' + id + '"] svg').cloneNode(true);
+  const domSvg = document.querySelector('[data-platform="' + id + '"] svg');
+  let svg;
+  if (domSvg) {
+    svg = domSvg.cloneNode(true);
+  } else if (BRAND_ICONS[id]) {
+    const holder = document.createElement('div');
+    holder.innerHTML = BRAND_ICONS[id].trim();
+    svg = holder.querySelector('svg');
+  }
+  if (!svg) throw new Error('Missing brand icon: ' + id);
   svg.setAttribute('width','256');
   svg.setAttribute('height','256');
   svg.setAttribute('fill',color);
@@ -318,6 +346,96 @@ async function stack(root,motion) {
   await Promise.all(marks.map((row,i)=>key(root,motion,row,i,true)));
 }
 
+// A dimensional chart. The frame, columns and orbiting breakdown all live
+// in model space, so the pointer and scroll rotations share one perspective.
+function analytics(root, motion, reduced) {
+  const plot = place(root, new T.Group(), .06, -.06, 0);
+  const glass = surface(0x1055cd, .64, .16, { transparent: true, opacity: .68 });
+  const silver = surface(0x739dff, .88, .15);
+  const rim = flat(0x7bdbff);
+  const cyan = surface(0x39deff, .36, .13, { emissive: 0x008bca, emissiveIntensity: .42 });
+  const lime = surface(0xcaff6d, .22, .18, { emissive: 0xb6ff36, emissiveIntensity: .58 });
+  const base = place(plot, new T.Group(), 0, -2.28);
+  box(base, 8.74, .42, 4.48, .2, silver);
+  box(base, 8.8, .3, 4.53, .14, glass, 0, .14);
+  box(base, 8.37, .04, 4.08, .018, surface(0x091f65, .46, .19), 0, .3);
+  box(base, 7.95, .036, .03, .012, rim, 0, .09, 2.268);
+  const marks = [];
+  for (let i = -6; i <= 6; i++) marks.push(i*.62,.327,-2, i*.62,.327,2);
+  for (let i = -3; i <= 3; i++) marks.push(-4.13,.327,i*.6, 4.13,.327,i*.6);
+  const guides = new T.BufferGeometry();
+  guides.setAttribute('position',new T.Float32BufferAttribute(marks,3));
+  place(base,new T.LineSegments(guides,new T.LineBasicMaterial({color:0x7599ff,transparent:true,opacity:.44})));
+
+  const heights = [1.36, 2.46, 1.95, 3.37, 3.04, 4.98];
+  const tops = [0x588aff,0x4faeff,0x4885ff,0x4ceaff,0x679cff,0x9ffaff];
+  const bottoms = [0x15228a,0x1330bd,0x3224cd,0x0357d7,0x2a2ae5,0x0172f4];
+  heights.forEach((height,i) => {
+    const x = (i - 2.5) * 1.26;
+    const group = place(plot, new T.Group(), x, -1.94, -.23);
+    const bar = box(group, .96, height, 1.52, .112,
+      surface(0xffffff, .35, .15, {vertexColors:true}), 0, height/2);
+    const positions = bar.geometry.getAttribute('position');
+    const colors = [];
+    const low = new T.Color(bottoms[i]), high = new T.Color(tops[i]);
+    for(let j=0; j<positions.count; j++) {
+      const blend = positions.getY(j)/height+.5;
+      colors.push(...low.clone().lerp(high, blend ** 1.8).toArray());
+    }
+    bar.geometry.setAttribute('color', new T.Float32BufferAttribute(colors,3));
+    box(group,.84,.045,1.37,.021, i%2 ? cyan : rim,0,height-.004);
+    box(group,.018,height-.25,.015,.007,rim,-.38,height/2,.748);
+    motion.push((t,s) => {
+      const u = reduced ? 1 : T.MathUtils.clamp((t-.062*i)/.9,0,1);
+      group.scale.y = (.02+.98*(1-(1-u)**3))*(1+.038*Math.sin(t*1.28+i*.9)-s*(.045+i*.02));
+    });
+  });
+
+  const line = place(plot, new T.Group(),0,0,1.32);
+  const points = [[-3.94,-1.31,0],[-2.32,-.35,.02],[-.71,-.48,.07],[.78,.83,.1],[2.36,.79,.15],[4.24,2.68,.2]];
+  const trend = path(line,points,.078,lime);
+  const curve = trend.geometry.parameters.path;
+  const total = trend.geometry.index.count;
+  const tip = mesh(line,new T.ConeGeometry(.3,.74,5),lime);
+  const axis = new T.Vector3(0,1,0), tangent = new T.Vector3();
+  const dots = points.slice(1,-1).map(point => mesh(line,new T.SphereGeometry(.15,20,16),flat(0xf2ffcd),...point));
+  motion.push((t,s)=>{
+    const draw = reduced ? 1 : 1-(1-T.MathUtils.clamp((t-.28)/1.25,0,1))**3;
+    trend.geometry.setDrawRange(0, Math.floor(draw*total/3)*3);
+    tip.visible = draw>.01;
+    curve.getPointAt(draw, tip.position);
+    curve.getTangentAt(draw,tangent);
+    tip.position.addScaledVector(tangent,.23);
+    tip.quaternion.setFromUnitVectors(axis,tangent);
+    dots.forEach((dot,i)=>dot.visible=draw>(i+1)*.17);
+    line.position.z=1.32+s*.94+.1*Math.sin(t*.92);
+  });
+
+  const wheel = place(root,new T.Group(), -2.69, 2.26, .86);
+  const segments = [[0,.54,cyan],[.54,.82,surface(0x2749ff,.5,.19)],[.82,1,lime]];
+  segments.forEach(([a,b,material],i)=>{
+    const start = a*PI*2+.025, end = b*PI*2-.025;
+    const ring = new T.Shape();
+    ring.absarc(0,0,1.28,start,end,false);
+    ring.absarc(0,0,.73,end,start,true);
+    ring.closePath();
+    const slice = mesh(wheel,new T.ExtrudeGeometry(ring,{
+      depth:.42,bevelThickness:.045,bevelSize:.035,bevelSegments:3,curveSegments:48,
+    }),material);
+    const mid=(a+b)*PI;
+    motion.push((t,s)=>{
+      const gap=.067+s*.34+.037*Math.sin(t*1.24+i);
+      slice.position.set(Math.cos(mid)*gap,Math.sin(mid)*gap,i*.042);
+    });
+  });
+  motion.push((t,s)=>{
+    wheel.rotation.set(.24+.14*Math.sin(t*.72),-.4+.15*Math.cos(t*.7),.21+t*.135+s*1.2);
+    wheel.position.y=2.21+.14*Math.sin(t*.98)+s*.64;
+    plot.rotation.set(.39+.038*Math.sin(t*.8)+s*.21,.29+.07*Math.sin(t*.6)-s*.5,-.025);
+    plot.position.y=-.06+.083*Math.sin(t*1.3)-s*.36;
+  });
+}
+
 export async function mount(stage,service,reduced) {
   const renderer = new T.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'high-performance' });
   const scene = new T.Scene();
@@ -330,26 +448,31 @@ export async function mount(stage,service,reduced) {
   place(scene,new T.DirectionalLight(0xfff7eb,2.15),-4,8,7);
   place(scene,new T.DirectionalLight(0xffe9fc,2.65),5,2,-4);
   const motion = [];
-  await ({apps:phones,campaign:speaker,systems:stack})[service](root,motion);
+  await ({apps:phones,campaign:speaker,systems:stack,analytics})[service](root,motion,reduced);
   const canvas = renderer.domElement;
+  canvas.style.opacity = '0';
+  canvas.style.willChange = 'opacity, transform';
   stage.append(canvas);
   const target = new T.Vector2();
   const pointer = new T.Vector2();
-  let visible = true, elapsed = 0, last = 0, frame = 0, scroll = 0;
+  let visible = true, elapsed = 0, last = null, frame = 0, scroll = 0;
   const hero = stage.closest('.sp-hero');
   function draw(now) {
     frame = 0;
     if (!visible || document.hidden) return;
-    const dt = Math.min(.047, Math.max(0, (now-last)/1000));
+    // Start the reveal clock on the second painted frame so shader compile
+    // time never eats the opening of the 3D entrance.
+    const dt = last === null ? 0 : Math.min(.034, Math.max(0, (now - last) / 1000));
     last = now;
     elapsed += dt;
     pointer.lerp(target, 1 - Math.exp(-6 * dt));
     scroll = reduced ? 0 : Math.min(1, window.scrollY / hero.offsetHeight);
-    const reveal = reduced ? 1 : 1 - Math.pow(1 - Math.min(elapsed / 1.15,1),4);
-    root.rotation.set(-pointer.y*.115 + (1-reveal)*.26, pointer.x*.2 - (1-reveal)*.65,0);
-    root.scale.setScalar((.84 + .16*reveal)*(1-.055*scroll));
-    root.position.y = (reveal-1)*.95;
-    canvas.style.opacity = String(Math.min(1,reveal*1.4));
+    const t = Math.min(elapsed / 1.05, 1);
+    const reveal = reduced ? 1 : 1 - Math.pow(1 - t, 3.6);
+    root.rotation.set(-pointer.y * .115 + (1 - reveal) * .18, pointer.x * .2 - (1 - reveal) * .42, 0);
+    root.scale.setScalar((.88 + .12 * reveal) * (1 - .055 * scroll));
+    root.position.y = (reveal - 1) * .62;
+    canvas.style.opacity = String(reduced ? 1 : Math.min(1, reveal * 1.15));
     for(const update of motion)update(reduced ? 0 : elapsed,scroll);
     renderer.render(scene,camera);
     if(!reduced) frame=requestAnimationFrame(draw);
@@ -394,4 +517,177 @@ export async function mount(stage,service,reduced) {
   }
   canvas.addEventListener('webglcontextlost',()=>{dispose();stage.classList.add('sp-fallback');},{once:true});
   if(import.meta.hot)import.meta.hot.dispose(dispose);
+}
+
+// Single shared WebGLRenderer for cycling all 4 service hero sculptures on the homepage.
+// Keeps WebGL context count minimal (1 extra context total) with smooth 3D transitions.
+const SHOWCASE_BUILDERS = { apps: phones, campaign: speaker, systems: stack, analytics };
+
+export function createServiceShowcase(stage, hero, reduced = false) {
+  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const scene = new T.Scene();
+  const camera = new T.OrthographicCamera(-5.95, 5.95, 5, -5, 0.1, 100);
+  camera.position.z = 25;
+  scene.environment = studio();
+  scene.environmentIntensity = 1.35;
+  scene.add(new T.HemisphereLight(0xffffff, 0xd0c7eb, 1.55));
+  place(scene, new T.DirectionalLight(0xfff7eb, 2.15), -4, 8, 7);
+  place(scene, new T.DirectionalLight(0xffe9fc, 2.65), 5, 2, -4);
+
+  const canvas = renderer.domElement;
+  canvas.style.width = '100%';
+  canvas.style.height = '100%';
+  canvas.style.display = 'block';
+  stage.append(canvas);
+
+  const entries = new Map();
+  const pending = new Map();
+  const target = new T.Vector2();
+  const pointer = new T.Vector2();
+  let active = null;
+  let running = false;
+  let disposed = false;
+  let frame = 0;
+  let last = null;
+
+  function updateCamera() {
+    if (disposed) return;
+    const width = Math.max(1, stage.clientWidth);
+    const height = Math.max(1, stage.clientHeight);
+    const aspect = width / height;
+    const halfH = 5.05;
+    const halfW = halfH * aspect;
+    // Always keep the full 11.9-unit horizontal span framed inside the current .hero-art box.
+    const fit = Math.max(1, 6.0 / halfW);
+    camera.left = -halfW * fit;
+    camera.right = halfW * fit;
+    camera.top = halfH * fit;
+    camera.bottom = -halfH * fit;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setSize(width, height, false);
+  }
+
+  async function ensure(name) {
+    if (entries.has(name)) return entries.get(name);
+    if (pending.has(name)) return pending.get(name);
+    const job = (async () => {
+      const builder = SHOWCASE_BUILDERS[name];
+      if (!builder) throw new Error('Unknown service art: ' + name);
+      const group = new T.Group();
+      const motion = [];
+      await builder(group, motion, reduced);
+      if (disposed) {
+        group.traverse((node) => {
+          node.geometry?.dispose();
+          node.material?.map?.dispose();
+          node.material?.dispose();
+        });
+        return null;
+      }
+      group.visible = false;
+      scene.add(group);
+      const entry = { name, group, motion, elapsed: 0 };
+      entries.set(name, entry);
+      pending.delete(name);
+      return entry;
+    })();
+    pending.set(name, job);
+    return job;
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (disposed || !running || !active || document.hidden) return;
+    const dt = last === null ? 0 : Math.min(0.034, Math.max(0, (now - last) / 1000));
+    last = now;
+    active.elapsed += dt;
+    pointer.lerp(target, 1 - Math.exp(-6 * dt));
+    const scroll = reduced ? 0 : Math.min(1, window.scrollY / Math.max(1, hero?.offsetHeight || 1));
+    const root = active.group;
+    root.rotation.set(-pointer.y * 0.115, pointer.x * 0.2, 0);
+    root.scale.setScalar(1 - 0.055 * scroll);
+    root.position.y = 0;
+    for (const update of active.motion) update(reduced ? 0 : active.elapsed, scroll);
+    renderer.render(scene, camera);
+    if (!reduced) frame = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (disposed || !running || !active || document.hidden || frame) return;
+    last = null;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function aim(e) {
+    if (e.pointerType !== 'mouse' || !hero) return;
+    const rect = hero.getBoundingClientRect();
+    target.set((e.clientX - rect.left) / rect.width * 2 - 1, (e.clientY - rect.top) / rect.height * 2 - 1);
+  }
+  function reset() { target.set(0, 0); }
+
+  const resizeObserver = new ResizeObserver(() => {
+    updateCamera();
+    if (active && running) renderer.render(scene, camera);
+  });
+
+  if (!reduced && hero) {
+    hero.addEventListener('pointermove', aim, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+  }
+  document.addEventListener('visibilitychange', startLoop);
+  resizeObserver.observe(stage);
+  updateCamera();
+
+  async function activate(name) {
+    const entry = await ensure(name);
+    if (disposed || !entry) return false;
+    if (active && active !== entry) active.group.visible = false;
+    entry.elapsed = 0;
+    entry.group.visible = true;
+    active = entry;
+    running = true;
+    updateCamera();
+    for (const update of entry.motion) update(0, 0);
+    renderer.render(scene, camera);
+    startLoop();
+    return true;
+  }
+
+  function pause() {
+    running = false;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function resume() {
+    if (!active) return;
+    running = true;
+    startLoop();
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    pause();
+    resizeObserver.disconnect();
+    document.removeEventListener('visibilitychange', startLoop);
+    if (hero) {
+      hero.removeEventListener('pointermove', aim);
+      hero.removeEventListener('pointerleave', reset);
+    }
+    entries.forEach(({ group }) => {
+      group.traverse((node) => {
+        node.geometry?.dispose();
+        node.material?.map?.dispose();
+        node.material?.dispose();
+      });
+    });
+    entries.clear();
+    scene.environment?.dispose();
+    renderer.dispose();
+    canvas.remove();
+  }
+
+  return { preload: ensure, activate, pause, resume, dispose };
 }

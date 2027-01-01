@@ -1,12 +1,17 @@
 import '../page.js';
 import { gsap, ScrollTrigger, prefersReducedMotion as reduced } from '../gsap-setup.js';
 import { animate } from 'framer-motion';
+import { initServiceBg } from './bg.js';
+import { initTechStack } from '../dd/tech-stack.js';
 
 const service = document.body.dataset.service;
+initServiceBg(service);
+if (document.querySelector('.dd-tech-stack')) initTechStack();
 const stage = document.querySelector('.sp-model');
 const refresh = () => ScrollTrigger.refresh(true);
 const footer = document.querySelector('.tl-site-footer');
 const closing = {
+  analytics: ['What would you like to measure?', 'Tell us the question your team keeps asking and where the data lives.'],
   apps: ['Have an app in mind?', 'Tell us about the first task your users need to complete.'],
   campaign: ['What are you launching?', 'Bring your audience, your offer and a goal for the first campaign.'],
   systems: ['Which task keeps coming back?', 'Walk us through the steps and the tools you already use.'],
@@ -87,13 +92,9 @@ document.querySelectorAll('.sp-questions details').forEach(detail => {
   });
 });
 
+// Hero entrance runs purely on the CSS GPU compositor (css/service-pages.css)
+// so it never flashes or jumps when JS/Three.js boots.
 if (!reduced) {
-  gsap.timeline({ defaults: { duration: .95, ease: 'power3.out', clearProps: 'transform,opacity' } })
-    .from('.sp-kicker', { opacity: 0, y: 12 }, 0)
-    .from('.sp-intro h1 b', { opacity: 0, yPercent: 42, rotate: -2, stagger: .105 }, .08)
-    .from('.sp-intro p, .sp-actions', { opacity: 0, y: 20, stagger: .1 }, .28)
-    .from('.sp-platforms span', { opacity: 0, y: 14, stagger: .05 }, .42);
-
   for (const section of document.querySelectorAll('[data-reveal]')) {
     const blocks = section.querySelectorAll('.sp-label, h2, .sp-lead, [data-photo], article:not([data-panel]), .sp-options, .app-device-stage, .campaign-list button, .campaign-preview, .flow-board, .flow-calc, li, details');
     gsap.from(blocks, {
@@ -116,6 +117,12 @@ if (!reduced) {
 }
 document.fonts.ready.then(refresh);
 
-import('./art.js').then(({ mount }) => mount(stage, service, reduced)).catch(() => {
+// Fetch art.js immediately in parallel, but wait two clean frames (and a short
+// breath for the hero glide to start smoothly) before mounting WebGL.
+const artModule = import('./art.js');
+const settle = new Promise(resolve => {
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, reduced ? 0 : 180)));
+});
+Promise.all([artModule, settle]).then(([{ mount }]) => mount(stage, service, reduced)).catch(() => {
   stage.classList.add('sp-fallback');
 });

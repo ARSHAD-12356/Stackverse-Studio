@@ -34,3 +34,41 @@ body.project-page.no-scroll {
   overflow: visible !important;
   height: auto;
 }
+
+/* ---------- Night mode support for /latest-work (pairs with Scene/script.js) ---------- */
+:root[data-studio-theme="dark"] body.project-page,
+:root[data-studio-theme="dark"] body.project-page .project-page-content,
+:root[data-studio-theme="dark"] body.project-page .content,
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2,
+:root[data-studio-theme="dark"] body.project-page .bottom-text,
+:root[data-studio-theme="dark"] body.project-page .lw-end-sentinel,
+:root[data-studio-theme="dark"] body.project-page #preloader-projects {
+  background-color: #090710 !important;
+  color: #f6f3fc !important;
+}
+:root[data-studio-theme="dark"] body.project-page #preloader-projects .digits-wrap {
+  color: #fcfbff;
+}
+:root[data-studio-theme="dark"] body.project-page .scroll-icon,
+:root[data-studio-theme="dark"] body.project-page .skip-intro {
+  color: #fcfbff;
+  --borderColor: #fcfbff;
+}
+:root[data-studio-theme="dark"] body.project-page .work-skip-btn a {
+  color: #fcfbff;
+  border-color: rgba(216, 198, 255, 0.32);
+}
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 :is(h1, h2, h3, h4, p, a, li, span),
+:root[data-studio-theme="dark"] body.project-page .bottom-text :is(h1, h2, h3, h4, p, a, span) {
+  color: #f4f0fc;
+}
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .section-title p,
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .project-cat,
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .faq-item p {
+  color: #b8b1cd;
+}
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .faq-item,
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .accordion-item,
+:root[data-studio-theme="dark"] body.project-page .faq-wrp.prap2 .prap2-list {
+  border-color: rgba(216, 198, 255, 0.16);
+}

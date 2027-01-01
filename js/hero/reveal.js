@@ -6,9 +6,12 @@ const easing = CSS.supports('animation-timing-function', 'linear(0, 1)')
   ? `linear(${Array.from({ length: 33 }, (_, i) => ease(i / 32).toFixed(5)).join(', ')})`
   : 'cubic-bezier(.165, .84, .44, 1)';
 
-export function reveal(hero) {
+export function reveal(hero, onSettled) {
   const root = document.documentElement;
-  if (!root.hasAttribute('data-hero-pending')) return;
+  if (!root.hasAttribute('data-hero-pending')) {
+    onSettled?.();
+    return () => {};
+  }
   hero.classList.add('is-revealing');
 
   // All words share one document timeline, independent of WebGL frame times.
@@ -38,10 +41,16 @@ export function reveal(hero) {
   const count = gsap.from(hero.querySelector('.hero-info strong span'), {
     textContent: 0, snap: { textContent: 1 }, duration: 1.28, delay: 1.16, ease: 'power2.out',
   });
+  let cancelled = false;
   root.removeAttribute('data-hero-pending');
   Promise.allSettled(animations.map(animation => animation.finished))
-    .then(() => hero.classList.remove('is-revealing'));
+    .then(() => {
+      if (cancelled) return;
+      hero.classList.remove('is-revealing');
+      onSettled?.();
+    });
   return () => {
+    cancelled = true;
     count.kill();
     animations.forEach(animation => animation.cancel());
   };

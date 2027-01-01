@@ -1,12 +1,16 @@
 import { gsap } from 'gsap';
 import { logoShown, loaderDone } from '../loader.js';
 import { reveal } from './reveal.js';
+import { startHeroCycle } from './hero-cycle.js';
+import { initHeroBg } from './bg.js';
+import content from '../../content.json';
 import dayScene from '../../assets/images/studio-scene.webp';
 import nightScene from '../../assets/images/studio-scene-dark.webp';
 
 // Load the artwork behind the logo, but save the entrances for the homepage.
 function initHero(hero) {
   const art = hero.querySelector('.hero-art');
+  const stopBg = initHeroBg(hero);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.removeAttribute('data-hero-pending');
     art.classList.add('is-static');
@@ -14,8 +18,12 @@ function initHero(hero) {
   }
   let disposed = false;
   let stopReveal;
+  let stopCycle;
   loaderDone.then(() => {
-    if (!disposed) stopReveal = reveal(hero);
+    if (disposed) return;
+    stopReveal = reveal(hero, () => {
+      if (!disposed) stopCycle = startHeroCycle(hero, content.hero);
+    });
   });
   let fade;
   const fallback = () => {
@@ -38,7 +46,9 @@ function initHero(hero) {
   }).catch(fallback);
   function dispose() {
     disposed = true;
+    stopBg?.();
     stopReveal?.();
+    stopCycle?.();
     fade?.kill();
     unmount?.();
   }

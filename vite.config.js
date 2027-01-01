@@ -5,7 +5,7 @@ import { featureRoutes, features } from './site-features.js';
 import { heroMarkup } from './js/hero/markup.js';
 
 // Each route is <route>/index.html.
-const allRoutes = ['design-development', 'app-development', 'digital-marketing-services', 'automation-services', 'latest-work', 'about', 'contact'];
+const allRoutes = ['design-development', 'app-development', 'digital-marketing-services', 'automation-services', 'data-analytics', 'latest-work', 'about', 'contact'];
 const isHidden = (route) => route in featureRoutes && !features[featureRoutes[route]];
 const routes = allRoutes.filter((r) => !isHidden(r));
 
@@ -45,8 +45,9 @@ const innerPages = () => {
           html = html.replace('<!--studio-hero-->', () => heroMarkup(hero));
         }
         if (!html.includes('<!--site-header-->')) return applyFeatures(html);
+        const themeInit = `<script>try{const t=localStorage.getItem('studio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.studioTheme=t;}catch{}</script>`;
         const header = readFileSync(resolve('index.html'), 'utf8').match(/<header[\s\S]*?<\/header>/)[0];
-        return applyFeatures(html.replace('<!--site-header-->', () => header));
+        return applyFeatures(html.replace('<!--site-header-->', () => `${themeInit}\n${header}`));
       },
     },
   };

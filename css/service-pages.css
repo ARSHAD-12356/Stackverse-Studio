@@ -35,6 +35,89 @@
   --action: var(--spot);
   --action-text: #052720;
 }
+
+/* Toggleable light/dark modes for every service page */
+:root[data-studio-theme="light"] .service-page.apps {
+  --paper: #f7f4ff;
+  --ink: #161024;
+  --quiet: #524865;
+  --spot: #6d28d9;
+  --action: #1c1230;
+  --action-text: #ffffff;
+}
+:root[data-studio-theme="light"] .service-page.apps .sp-hero {
+  background:
+    radial-gradient(ellipse 46% 65% at 78% 50%, rgba(164, 120, 255, 0.3), transparent 90%),
+    radial-gradient(ellipse 30% 42% at 54% 84%, rgba(112, 0, 252, 0.1), transparent), #f7f4ff;
+}
+:root[data-studio-theme="light"] .service-page.apps .sp-art::before {
+  border-color: rgba(109, 40, 217, 0.2);
+  box-shadow: 0 0 0 3.2vw rgba(112, 0, 252, 0.05), 0 0 0 3.24vw rgba(109, 40, 217, 0.14);
+}
+:root[data-studio-theme="light"] .service-page.apps .sp-floor {
+  background: radial-gradient(ellipse closest-side, rgba(112, 0, 252, 0.26) 2%, rgba(140, 82, 255, 0.12) 55%, transparent);
+}
+:root[data-studio-theme="dark"] .service-page.campaign {
+  --paper: #160c09;
+  --ink: #fff5ee;
+  --quiet: #d6b6a5;
+  --spot: #ff9866;
+  --action: #ff8c55;
+  --action-text: #1c0c06;
+}
+:root[data-studio-theme="dark"] .service-page.campaign .sp-hero {
+  background:
+    radial-gradient(ellipse 52% 76% at 82% 62%, rgba(255, 112, 54, 0.28), transparent 88%),
+    radial-gradient(ellipse 34% 48% at 24% 28%, rgba(197, 61, 20, 0.16), transparent 76%),
+    #160c09;
+}
+:root[data-studio-theme="dark"] .service-page.campaign .sp-art::before {
+  border-color: rgba(255, 152, 102, 0.18);
+  box-shadow: 0 0 0 3.5vw rgba(255, 128, 72, 0.04), 0 0 0 3.56vw rgba(255, 152, 102, 0.12), 0 0 0 7vw rgba(255, 128, 72, 0.03);
+}
+:root[data-studio-theme="dark"] .service-page.campaign .sp-floor {
+  background: radial-gradient(ellipse closest-side, rgba(255, 112, 54, 0.34), transparent);
+}
+:root[data-studio-theme="dark"] .service-page.campaign .campaign-preview {
+  background: radial-gradient(ellipse at top right, #422219, transparent 65%), #281510;
+  color: #fff5ee;
+  box-shadow: inset 0 0 0 1px rgba(255, 152, 102, 0.2);
+}
+:root[data-studio-theme="light"] .service-page.systems {
+  --paper: #f0faf6;
+  --ink: #07261f;
+  --quiet: #3d6158;
+  --spot: #0b7a5e;
+  --action: #07261f;
+  --action-text: #edfff8;
+}
+:root[data-studio-theme="light"] .service-page.systems .sp-hero {
+  background:
+    radial-gradient(ellipse 46% 68% at 74% 54%, rgba(56, 214, 168, 0.28), transparent 88%),
+    #f0faf6;
+}
+:root[data-studio-theme="light"] .service-page.systems .sp-hero::before {
+  opacity: .75;
+  background: linear-gradient(rgba(11, 122, 94, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 122, 94, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+:root[data-studio-theme="light"] .service-page.systems .sp-floor {
+  background: radial-gradient(ellipse closest-side, rgba(11, 122, 94, 0.26), transparent);
+}
+:root[data-studio-theme="light"] .service-page.systems :is(.flow-board, .flow-calc) {
+  background: linear-gradient(145deg, #ffffff, #e6f7f0);
+  border-color: rgba(11, 122, 94, 0.22);
+}
+:root[data-studio-theme="light"] .service-page.systems .flow-head {
+  border-bottom-color: rgba(11, 122, 94, 0.16);
+}
+:root[data-studio-theme="light"] .service-page.systems .flow-board i {
+  background: #e2f5ed;
+  box-shadow: inset 0 0 0 1px rgba(11, 122, 94, 0.26);
+}
+:root[data-studio-theme="light"] .service-page.systems .flow-board li > span {
+  color: #4b6e65;
+}
 .sp-main {
   overflow: clip;
   font: 480 16px/1.55 var(--studio-font);
@@ -79,6 +162,21 @@
     radial-gradient(ellipse 46% 65% at 78% 50%, #54279698, transparent 93%),
     radial-gradient(ellipse 26% 40% at 57% 85%, #213b921f, transparent), #090711;
 }
+.sp-bg-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  animation: spFadeIn .9s cubic-bezier(.22, 1, .36, 1) .04s both;
+}
+.sp-layout,
+.sp-platforms {
+  position: relative;
+  z-index: 2;
+}
 .sp-layout {
   display: grid; flex: 1;
   grid-template-columns: 49% 51%;
@@ -96,8 +194,55 @@
   word-spacing: .028em;
   margin-left: -.045em;
 }
-.sp-intro h1 span { display: block; white-space: nowrap; }
+.sp-intro h1 span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-block: .08em;
+  margin-block: -.08em;
+  padding-inline: .04em .14em;
+  margin-inline: -.04em -.14em;
+}
 .sp-intro h1 b { display: inline-block; font-weight: inherit; }
+
+/* GPU-composited hero entrance: runs from first paint with zero flash or JS jump. */
+.sp-kicker,
+.sp-intro h1 b,
+.sp-intro p,
+.sp-actions,
+.sp-platforms span,
+.sp-floor {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.sp-kicker { animation: spSoftRise .85s cubic-bezier(.16, 1, .3, 1) .04s both; }
+.sp-intro h1 span:nth-child(1) b { animation: spLineRise .95s cubic-bezier(.16, 1, .3, 1) .1s both; }
+.sp-intro h1 span:nth-child(2) b { animation: spLineRise .95s cubic-bezier(.16, 1, .3, 1) .2s both; }
+.sp-intro p { animation: spSoftRise .9s cubic-bezier(.16, 1, .3, 1) .32s both; }
+.sp-actions { animation: spSoftRise .88s cubic-bezier(.16, 1, .3, 1) .42s both; }
+.sp-floor { animation: spFadeIn 1.1s cubic-bezier(.22, 1, .36, 1) .25s both; }
+.sp-platforms span { animation: spSoftRise .78s cubic-bezier(.16, 1, .3, 1) both; }
+.sp-platforms span:nth-child(1) { animation-delay: .46s; }
+.sp-platforms span:nth-child(2) { animation-delay: .505s; }
+.sp-platforms span:nth-child(3) { animation-delay: .55s; }
+.sp-platforms span:nth-child(4) { animation-delay: .595s; }
+.sp-platforms span:nth-child(5) { animation-delay: .64s; }
+.sp-platforms span:nth-child(6) { animation-delay: .685s; }
+.sp-platforms span:nth-child(n+7) { animation-delay: .73s; }
+
+@keyframes spLineRise {
+  from { opacity: 0; transform: translate3d(0, 106%, 0); }
+  22%  { opacity: 1; }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes spSoftRise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes spFadeIn {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
 .sp-intro p { font-size: clamp(17px, 1.45vw, 25px); line-height: 1.54; max-width: min(25em,95%); margin: clamp(24px,2.1vw,40px) 0 clamp(28px,2.8vw,46px); }
 .sp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(20px, 2.6vw, 52px); }
 .sp-main .sp-btn, .sp-main .sp-more {
@@ -145,7 +290,7 @@
 .apps .sp-art::before { inset: 16% 10%; transform: rotate(-30deg) scaleY(.68); border-color: #d9c9ff38; box-shadow: 0 0 0 3.2vw #764bff0b, 0 0 0 3.24vw #e9dbff1c; }
 .systems .sp-hero { background: radial-gradient(ellipse 43% 65% at 74% 54%,#0a695580,transparent), #050f10; }
 .systems .sp-hero::before {
-  content:""; position:absolute; inset:0; z-index:-1; opacity:.48;
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.22;
   background: linear-gradient(#84fdd814 1px,transparent 1px),linear-gradient(90deg,#84fdd814 1px,transparent 1px);
   background-size: 48px 48px; mask-image: radial-gradient(ellipse 50% 65% at 75% 53%, black, transparent);
 }

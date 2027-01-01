@@ -1,11 +1,22 @@
-/* "We're a good fit if…" stacked 3D cards: ported from new-home.css. */
-
+/* Pinned stack. Keep the lighting on the pinned panel, behind the photographs. */
 .good-fit-cards {
   padding: 0 0 3rem;
   position: relative;
   overflow: hidden;
   width: 100%;
   background-color: var(--color-bg-alt);
+  color: var(--studio-ink);
+}
+
+[data-studio-theme=dark] .good-fit-cards { background-color: var(--studio-paper); }
+[data-studio-theme=dark] .tl-scroll-card-animation::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12%;
+  background:
+    radial-gradient(ellipse 48% 55% at 66% 45%, #5623c34d, transparent),
+    radial-gradient(ellipse 36% 47% at 32% 62%, #9222df26, transparent);
+  pointer-events: none;
 }
 
 .tl-scroll-card-animation {
@@ -26,56 +37,84 @@
   z-index: 1;
   width: 100%;
   text-align: center;
-  transform-origin: center center;
-  margin: 0;
+  text-wrap: balance;
+  color: inherit;
+  mix-blend-mode: normal;
+  font: 700 1rem/1.08 var(--studio-font);
+  font-size: min(8.1vw, 14vh, 150px) !important;
+  letter-spacing: -.055em;
+  word-spacing: .07em;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, opacity;
+}
+
+.good-fit-cards h2 em,
+.tl-home-faq-ask h2 em {
+  color: var(--studio-accent);
+  font: italic 400 1.17em/.85 "Studio Serif", Georgia, serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  -webkit-text-stroke: .009em;
 }
 
 .tl-scroll-card-inner {
   position: relative;
-  width: 100%;
-  max-width: 33.87rem;
-  height: 520px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 33.87rem, 65vh);
+  top: min(7vh, 54px);
   z-index: 10;
 }
 
 .tl-single-scroll-card {
+  grid-area: 1 / 1;
+  position: relative;
   background-color: var(--color-black);
-  border-radius: 3.125rem;
-  padding: 1rem;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  box-shadow: 0px 15px 35px color-mix(in srgb, var(--color-black) 6%, transparent);
+  --radius: clamp(24px, 3.4vw, 46px);
+  --inset: clamp(10px, 1.2vw, 16px);
+  border-radius: var(--radius);
+  padding: var(--inset);
+  box-shadow: 0 15px 35px #0b0b0f12;
   transform-origin: top center;
   will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
-.tl-single-scroll-card img,
-.tl-single-scroll-card video {
-  border-radius: 2.81rem;
-  width: 100%;
-  height: 100%;
+[data-studio-theme=dark] .tl-single-scroll-card {
+  background: linear-gradient(155deg, #2c1e44, #171222 74%);
+  box-shadow: inset 0 0 0 1px #dcc1ff47, 0 24px 62px #05010e7a;
+}
+
+.tl-single-scroll-card img {
   display: block;
+  width: 100%;
+  aspect-ratio: 1.63;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - var(--inset));
 }
 
 .scroll-card-content h3 {
-  font-size: 2.31rem;
-  line-height: 1.3;
+  padding: clamp(18px, 4vh, 48px) 5%;
+  font: 580 clamp(21px, min(3vw, 4.5vh), 36px)/1.22 var(--studio-font);
+  letter-spacing: -.033em;
   text-align: center;
-  padding: 4rem 1.25rem;
-  margin: 0;
+  text-wrap: balance;
   color: var(--color-white);
-  font-weight: 400;
 }
 
-@media (max-width: 767px) {
-  .scroll-card-content h3 {
-    font-size: 1.3rem;
-    padding: 2rem;
+@media (max-width: 600px) {
+  .good-fit-cards .tl-section-headline-one { font-size: 12vw !important; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .tl-scroll-card-inner { width: min(100%, 680px, 154vh); top: 12vh; }
+  .tl-single-scroll-card {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-items: center;
+    height: min(54vh, 270px);
   }
+  .scroll-card-img { height: 100%; min-height: 0; }
+  .tl-single-scroll-card img { height: 100%; aspect-ratio: auto; }
+  .scroll-card-content h3 { padding: 0 6%; font-size: clamp(16px, 5vh, 24px); }
 }

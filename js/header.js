@@ -1,4 +1,4 @@
-import { stopScroll, startScroll } from './lenis-setup.js';
+import { stopScroll, startScroll, scrollToTop } from './lenis-setup.js';
 import { gsap, prefersReducedMotion } from './gsap-setup.js';
 
 function themeButton(button) {
@@ -30,9 +30,22 @@ function navigation(header) {
   let pillTarget = null;
   let hovered = null;
 
+  const currentPath = location.pathname.replace(/\/$/, '') || '/';
   for (const link of header.querySelectorAll('a[href^="/"]')) {
-    if (link.pathname === location.pathname.replace(/\/$/, '')) link.setAttribute('aria-current', 'page');
+    if ((link.pathname.replace(/\/$/, '') || '/') === currentPath) link.setAttribute('aria-current', 'page');
   }
+
+  // Clicking Home (or any internal "/" link) skips the loading screen.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href="/"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if ((location.pathname.replace(/\/$/, '') || '/') === '/') {
+      e.preventDefault();
+      scrollToTop();
+      return;
+    }
+    try { sessionStorage.setItem('studio-skip-loader', '1'); } catch { /* ignore */ }
+  });
 
   const currentLink = nav?.querySelector('.studio-link[aria-current="page"]') || null;
 
@@ -62,15 +75,45 @@ function navigation(header) {
   const restingTarget = () => (trigger.getAttribute('aria-expanded') === 'true' ? trigger : currentLink);
   const syncPill = (instant = false) => placePill(hovered || restingTarget(), instant);
 
+  let closeTimer = 0;
+  const cancelClose = () => {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = 0;
+    }
+  };
   const setOpen = (open) => {
+    cancelClose();
+    if (trigger.getAttribute('aria-expanded') === String(open)) return;
     trigger.setAttribute('aria-expanded', String(open));
     syncPill();
   };
-  const close = () => { pinned = false; setOpen(false); };
+  const close = () => {
+    cancelClose();
+    pinned = false;
+    setOpen(false);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer = setTimeout(() => {
+      if (!services.contains(document.activeElement) && !pinned) close();
+    }, 95);
+  };
 
-  services.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setOpen(true); });
-  services.addEventListener('pointerleave', () => { if (!services.contains(document.activeElement)) close(); });
-  trigger.addEventListener('click', () => { pinned = !pinned; setOpen(pinned); });
+  services.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    cancelClose();
+    setOpen(true);
+  });
+  services.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    if (!services.contains(document.activeElement)) scheduleClose();
+  });
+  trigger.addEventListener('click', () => {
+    cancelClose();
+    pinned = !pinned;
+    setOpen(pinned);
+  });
   services.addEventListener('focusout', (e) => { if (!services.contains(e.relatedTarget)) close(); });
   document.addEventListener('pointerdown', (e) => { if (!services.contains(e.target)) close(); });
   document.addEventListener('keydown', (e) => {
@@ -84,6 +127,8 @@ function navigation(header) {
     for (const el of links) {
       el.addEventListener('pointerenter', (e) => {
         if (e.pointerType !== 'mouse') return;
+        // Hovering any sibling link immediately shuts Services dropdown (prevents flicker).
+        if (el !== trigger) close();
         hovered = el;
         placePill(el);
       });
@@ -104,7 +149,11 @@ function navigation(header) {
       hovered = null;
       syncPill();
     });
-    if (currentLink) requestAnimationFrame(() => syncPill(true));
+    if (currentLink) {
+      syncPill(true);
+      requestAnimationFrame(() => syncPill(true));
+      document.fonts?.ready.then(() => syncPill(true));
+    }
     if (typeof ResizeObserver === 'function') {
       new ResizeObserver(() => {
         if (pillTarget && pill.classList.contains('is-visible')) placePill(pillTarget, true);
@@ -118,15 +167,32 @@ function mobileMenu(header) {
   const menu = header.querySelector('[data-menu]');
   const last = menu.querySelector('.m-site-menu__social');
   const theme = header.querySelector('.studio-theme');
-  menu.style.setProperty('--n', menu.querySelectorAll('li').length);
+  const svcTrigger = menu.querySelector('.m-site-menu__trigger');
+  const svcPanel = menu.querySelector('#mobile-services-list');
+  const setServicesOpen = (expanded) => {
+    if (!svcTrigger || !svcPanel) return;
+    svcTrigger.setAttribute('aria-expanded', String(expanded));
+    svcPanel.setAttribute('aria-hidden', String(!expanded));
+    svcPanel.inert = !expanded;
+  };
+  if (svcTrigger && svcPanel) {
+    svcPanel.inert = true;
+    svcTrigger.addEventListener('click', () => {
+      setServicesOpen(svcTrigger.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+  menu.style.setProperty('--n', menu.querySelectorAll('.m-site-menu__item').length);
   let open = false;
   function setOpen(next) {
     if (next === open) return;
     open = next;
     document.body.classList.toggle('menu-open', open);
     if (open) stopScroll();
-    else startScroll();
-    theme.inert = open;
+    else {
+      startScroll();
+      setServicesOpen(false);
+    }
+    if (theme) theme.inert = open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.setAttribute('aria-hidden', String(!open));
@@ -150,7 +216,7 @@ function mobileMenu(header) {
 export function initHeader(ready = Promise.resolve()) {
   const header = document.querySelector('.studio-header');
   if (!header) return;
-  if (document.body.classList.contains('home')) themeButton(header.querySelector('.studio-theme'));
+  if (header.querySelector('.studio-theme')) themeButton(header.querySelector('.studio-theme'));
   mobileMenu(header);
   navigation(header);
   const compact = () => {
@@ -159,13 +225,29 @@ export function initHeader(ready = Promise.resolve()) {
   };
   compact();
   window.addEventListener('scroll', compact, { passive: true });
+  // Only run the header entrance reveal after the homepage loader lifts.
+  // On every menu navigation / inner page (including direct Home), keep the
+  // navbar completely steady from frame 0 with zero jump or flash.
+  const shouldAnimateHeader =
+    document.body.classList.contains('home') &&
+    document.documentElement.hasAttribute('data-loading');
+
+  if (!prefersReducedMotion && shouldAnimateHeader) {
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: .72, clearProps: 'transform,opacity' } });
+    tl.from(header.querySelector('.site-logo'), { opacity: 0, y: 10 }, 0)
+      .from(header.querySelectorAll('.studio-link'), { opacity: 0, y: 10, stagger: .06 }, .06)
+      .from(header.querySelector('.studio-actions'), { opacity: 0, scale: .94 }, .18)
+      .from(header.querySelector('.studio-rule'), { scaleX: 0, duration: .95 }, .12);
+    ready.then(() => {
+      function advance(_, deltaMs) {
+        if (document.hidden) return;
+        tl.time(tl.time() + Math.min(deltaMs, 50) / 1000);
+        if (tl.progress() === 1) gsap.ticker.remove(advance);
+      }
+      gsap.ticker.add(advance);
+    });
+  }
   if (prefersReducedMotion) return;
-  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: .75, clearProps: 'transform,opacity' } });
-  tl.from(header.querySelector('.site-logo'), { opacity: 0, y: 12 }, 0)
-    .from(header.querySelectorAll('.studio-link'), { opacity: 0, y: 12, stagger: .075 }, .08)
-    .from(header.querySelector('.studio-actions'), { opacity: 0, scale: .9 }, .22)
-    .from(header.querySelector('.studio-rule'), { scaleX: 0, duration: 1.1 }, .15);
-  ready.then(() => tl.play());
   for (const button of document.querySelectorAll('[data-magnetic]')) {
     button.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse') return;

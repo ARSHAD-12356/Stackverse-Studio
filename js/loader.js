@@ -4,7 +4,11 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
 
 async function startLogo() {
-  if (!loader || !root.hasAttribute('data-loading')) return;
+  if (!loader || !root.hasAttribute('data-loading')) {
+    loader?.remove();
+    document.body.classList.add('loaded');
+    return;
+  }
   // Paint the overlay and decode the single shared wordmark before starting
   // its CSS clock. A cold renderer shouldn't skip the entrance.
   const brand = loader.querySelector('.ld-word-line img');
@@ -17,6 +21,7 @@ async function startLogo() {
 
 // Keep WebGL compilation and page layout out of the moving logo.
 export const logoShown = startLogo().then(async () => {
+  if (!root.hasAttribute('data-loading')) return;
   const word = loader?.querySelector('.ld-sub')?.getAnimations()[0];
   if (word) await word.finished.catch(() => {});
 });

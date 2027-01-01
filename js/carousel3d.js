@@ -1,11 +1,68 @@
 import { gsap, ScrollTrigger, prefersReducedMotion } from './gsap-setup.js';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(SplitText);
 
 export const CAROUSEL_REFRESH_PRIORITY = 3; // page order: carousel 3 > combined 2 > cards 1
 
+// Measure the exit from Services; the mobile sticky frame extends underneath it.
+function projectParallax(section, first, words) {
+  const projects = section.closest('#projects');
+  const hero = document.querySelector('.studio-hero');
+  const services = document.querySelector('.services-section-outer');
+  const enter = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: projects, start: 'top bottom', end: 'top top',
+      scrub: true, invalidateOnRefresh: true,
+    },
+  });
+
+  const radius = () => Math.min(64, Math.max(26, window.innerWidth * .0375));
+  enter.to(hero, { borderBottomLeftRadius: radius, borderBottomRightRadius: radius, duration: .2 }, 0)
+    .from(section.querySelector('.cs-grid'), { yPercent: -28, duration: 1 }, 0)
+    .from(section.querySelector('.cs-stage'), {
+      yPercent: -22, scale: .91, duration: 1,
+    }, 0)
+    .from(section.querySelector('.cs-stack'), { yPercent: 9, duration: .92 }, 0)
+    // The reel owns slide opacity and vertical motion. Use separate masks
+    // so a resize or scroll reversal never makes an inactive project visible.
+    .fromTo(first.querySelector('.cs-eyebrow'),
+      { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .19 }, .1)
+    .fromTo(first.querySelector('.cs-title-mask'),
+      { clipPath: 'inset(0 0 100% 0)', y: 32 },
+      { clipPath: 'inset(0 0 0% 0)', y: 0, duration: .28, ease: 'power2.out' }, .2)
+    .fromTo(first.querySelector('.cs-intro'),
+      { clipPath: 'inset(0 0 100% 0)' },
+      { clipPath: 'inset(0 0 0% 0)', duration: .18, ease: 'power1.out' }, .31)
+    .to(words, { opacity: 1, duration: .075, stagger: { amount: .32 } }, .395)
+    .from(section.querySelector('.cs-pager'), { y: 15, opacity: 0, duration: .17 }, .79);
+
+  const exit = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: services, start: 'top bottom', end: 'top top',
+      scrub: true, invalidateOnRefresh: true,
+    },
+  });
+  // Only the desktop pin needs a compensating translation. On touch,
+  // sticky already holds the frame through the entire overlap.
+  if (!projects.classList.contains('cs-sticky')) {
+    exit.to(section.querySelector('.cs-surface'), { y: () => window.innerHeight, duration: 1 }, 0);
+  }
+  exit.to(section.querySelector('.cs-container'), {
+      scale: .89, transformOrigin: 'left top', duration: .9,
+    }, 0)
+    .to(section.querySelector('.cs-shade'), { opacity: 1, duration: .9 }, 0)
+    .to(services, { borderTopLeftRadius: 0, borderTopRightRadius: 0, duration: .13 }, .87);
+}
+
 // A single playhead controls all panels, including a reversal mid-transition.
 // The browser page slides over the previous one, the phone changes sideways.
-function buildReel(section, slides) {
-  const reel = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+function buildReel(section, slides, quotes, touchLayout) {
+  // Keep the same masks on touch with a gentler peak speed mid-swipe.
+  const ease = touchLayout ? 'sine.inOut' : 'power2.inOut';
+  const reel = gsap.timeline({ paused: true, defaults: { ease } });
   const parts = slides.map((slide, i) => ({
     title: slide.querySelector('.cs-title'),
     text: slide.querySelectorAll('.cs-eyebrow, .cs-intro, .cs-quote, .cs-cta, .cs-tags'),
@@ -32,6 +89,11 @@ function buildReel(section, slides) {
       .to(prev.info, { opacity: 0, y: -8, duration: .3 }, t + .08)
       .fromTo(info, { opacity: 0, y: 10 },
         { opacity: 1, y: 0, duration: .54, stagger: .015 }, t + .4);
+    if (quotes[i]) {
+      reel.to(quotes[i].words, {
+        opacity: 1, duration: .1, stagger: { amount: .46 }, ease: 'none',
+      }, t + .42);
+    }
   });
   return reel;
 }
@@ -47,10 +109,28 @@ export function initCarousel3d(lenis) {
   const rig = section.querySelector('.cs-rig');
   const stage = section.querySelector('.cs-stage');
   const track = section.querySelector('.cs-track i');
-  const reel = buildReel(section, slides);
+  const quotes = prefersReducedMotion ? [] : slides.map(slide =>
+    SplitText.create(slide.querySelector('.cs-quote'), { type: 'words', tag: 'span', wordsClass: 'cs-word' }));
+  const touchLayout = matchMedia('(pointer: coarse)').matches;
+  const reel = buildReel(section, slides, quotes, touchLayout);
+  // Resolve the transform origins and initial values before the first swipe.
+  if (touchLayout && !prefersReducedMotion) reel.time(last, true).time(0, true);
   section.classList.add('cs-ready');
   let active = 0;
-  let pin;
+
+  // One tick advances at most two 60 Hz frames. A missed mobile frame
+  // should never jump over the middle of a title or device reveal.
+  function advanceTouchReel(_, elapsed) {
+    const current = reel.time();
+    const distance = active - current;
+    const step = Math.min(elapsed, 1000 / 30) / 740;
+    if (Math.abs(distance) <= step) {
+      reel.time(active);
+      gsap.ticker.remove(advanceTouchReel);
+    } else {
+      reel.time(current + Math.sign(distance) * step);
+    }
+  }
 
   function select(index) {
     if (index === active) return;
@@ -64,6 +144,7 @@ export function initCarousel3d(lenis) {
       dots[i].tabIndex = current ? 0 : -1;
     });
     if (prefersReducedMotion) reel.time(index);
+    else if (touchLayout) gsap.ticker.add(advanceTouchReel);
     else {
       // Retarget from the exact current frame, never queue a second slide animation.
       reel.tweenTo(index, {
@@ -74,14 +155,9 @@ export function initCarousel3d(lenis) {
   }
 
   function goTo(i) {
-    if (pin) {
-      const y = pin.start + (pin.end - pin.start) * i / last;
-      if (lenis) lenis.scrollTo(y, { duration: .65 });
-      else window.scrollTo({ top: y, behavior: 'smooth' });
-    } else {
-      select(i);
-      gsap.set(track, { scaleX: i / last });
-    }
+    const y = pin.start + (pin.end - pin.start) * i / last;
+    if (lenis) lenis.scrollTo(y, { duration: .65 });
+    else window.scrollTo({ top: y, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
   }
 
   dots.forEach((dot, i) => {
@@ -96,18 +172,21 @@ export function initCarousel3d(lenis) {
     });
   });
 
-  let x;
-  stage.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - x;
-    if (Math.abs(dx) > 55) goTo(gsap.utils.clamp(0, last, active - Math.sign(dx)));
+  // Only deliberate horizontal swipes change slides directly. Leave a
+  // vertical or diagonal swipe to the native scroll and the shared pin.
+  let touch;
+  stage.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
   }, { passive: true });
-
-  if (prefersReducedMotion) return;
-  const visibility = new IntersectionObserver(([entry]) => {
-    section.classList.toggle('in-view', entry.isIntersecting);
-  });
-  visibility.observe(section);
+  stage.addEventListener('touchend', e => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      goTo(gsap.utils.clamp(0, last, active - Math.sign(dx)));
+    }
+  }, { passive: true });
 
   const setProgress = gsap.quickSetter(track, 'scaleX');
   function sync({ progress }) {
@@ -117,27 +196,43 @@ export function initCarousel3d(lenis) {
     if (Math.abs(position - active) > .52) select(Math.round(position));
   }
 
-  // Leave the section in normal document flow when it cannot fit on screen.
-  const layout = gsap.matchMedia();
-  layout.add('(min-width: 900px) and (min-height: 600px), (max-width: 899px) and (min-height: 780px)', () => {
-    pin = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: () => '+=' + Math.round(window.innerHeight * .8 * last),
-      pin: true,
-      anticipatePin: 1,
-      refreshPriority: CAROUSEL_REFRESH_PRIORITY,
-      onRefresh: sync,
-      onUpdate: sync,
-    });
-    return () => { pin = null; };
+  // Native touch scrolling can run ahead of the JS scroll event. Let the
+  // browser hold the frame and use ScrollTrigger only for the reel on touch.
+  const projects = section.closest('#projects');
+  const travel = () => Math.round(Math.max(540, window.innerHeight * .8) * last);
+  if (touchLayout) {
+    projects.classList.add('cs-sticky');
+    const measure = () => {
+      // Hold the measured size through changes in mobile browser chrome.
+      section.style.removeProperty('--cs-height');
+      const height = section.offsetHeight;
+      section.style.setProperty('--cs-height', height + 'px');
+      projects.style.setProperty('--cs-travel', travel() + 'px');
+      projects.style.setProperty('--cs-top', Math.min(0, window.innerHeight - height) + 'px');
+    };
+    measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
+  }
+  const pin = ScrollTrigger.create({
+    id: 'projects',
+    trigger: touchLayout ? projects : section,
+    start: () => 'top ' + Math.min(0, window.innerHeight - section.offsetHeight),
+    end: () => '+=' + travel(),
+    pin: !touchLayout,
+    anticipatePin: 0,
+    refreshPriority: CAROUSEL_REFRESH_PRIORITY,
+    onRefresh: sync,
+    onUpdate: sync,
   });
 
-  gsap.from([section.querySelector('.cs-stack'), stage], {
-    opacity: 0, y: 32, duration: .78, stagger: .08, ease: 'power3.out',
-    clearProps: 'opacity,transform',
-    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
-  });
+  if (prefersReducedMotion) return;
+  const visibility = new IntersectionObserver(([entry]) => {
+    section.classList.toggle('in-view', entry.isIntersecting);
+  }, { rootMargin: '120px 0px' });
+  visibility.observe(section);
+
+  projectParallax(section, slides[0], quotes[0].words);
+  const layout = gsap.matchMedia();
 
   // Only the shared rig responds to the pointer, never the scrolling surfaces.
   layout.add('(hover: hover) and (pointer: fine)', () => {

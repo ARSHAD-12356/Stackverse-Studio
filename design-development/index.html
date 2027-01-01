@@ -12,26 +12,57 @@
   <link rel="stylesheet" href="/css/short-viewport.css">
   <link rel="stylesheet" href="/css/design-page.css">
   <link rel="stylesheet" href="/css/dd-tiles.css">
+  <link rel="stylesheet" href="/css/dd-tech.css">
   <link rel="stylesheet" href="/css/dd-sections.css">
   <link rel="stylesheet" href="/css/dd-how-we-work.css">
 </head>
-<body class="absolute-header dark-hero">
+<body class="absolute-header dd-page dark-hero">
   <!--site-header-->
   <main>
     <section class="design-hero">
-      <canvas class="design-hero__ribbon" data-ribbon aria-hidden="true"></canvas>
-      <div class="tl-base-container">
-        <h1>Websites that earn <br>a second look.</h1>
-        <p class="design-hero__text">One team plans, writes, designs and builds it, so every page pulls in the same direction.</p>
-        <div class="design-hero__actions">
-          <a class="tl-simple-btn" href="/latest-work">View Our Work</a>
-          <div class="tl-section-btn">
-            <a href="/contact">
-              <p>Book a Discovery Call</p>
-              <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 17V7H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="dd-hero-bg" aria-hidden="true">
+        <canvas class="design-hero__ribbon" data-ribbon aria-hidden="true"></canvas>
+        <div class="dd-hero-vignette"></div>
+      </div>
+
+      <div class="dd-hero-layout">
+        <div class="dd-hero-copy">
+          <div class="dd-hero-kicker"><i></i>Web Design &amp; Development</div>
+          <h1>
+            <span><b>Built to stand out.</b></span>
+            <span><b>Engineered to <em>convert.</em></b></span>
+          </h1>
+          <p class="design-hero__text">We design and engineer bespoke websites with sharp UI, fluid motion and clean code — crafted so your brand feels unmistakable on every screen.</p>
+          <div class="design-hero__actions">
+            <a class="dd-hero-btn" href="/contact">
+              <span>Launch your project</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </a>
+            <a class="dd-hero-link" href="/latest-work">
+              <span>See selected work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
             </a>
           </div>
         </div>
+
+        <div class="dd-stage" aria-hidden="true">
+          <div class="dd-rig">
+            <div class="dd-stage-glow"></div>
+            <div class="dd-floor-shadow"></div>
+            <div class="dd-sculpture">
+              <img src="/assets/services/webdev-hero.webp" alt="" decoding="async" draggable="false">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dd-tech-bar" aria-label="Core web technologies">
+        <span style="--brand:#c084fc"><!--brand:figma-->Figma</span>
+        <span style="--brand:#61dafb"><!--brand:react-->React</span>
+        <span style="--brand:currentColor"><!--brand:nextdotjs-->Next.js</span>
+        <span style="--brand:#5b9bff"><!--brand:typescript-->TypeScript</span>
+        <span style="--brand:#59e87e"><!--brand:gsap-->GSAP</span>
+        <span style="--brand:#d8b4fe"><!--brand:threedotjs-->Three.js</span>
       </div>
     </section>
 
@@ -89,12 +120,111 @@
         </div>
       </div>
     </section>
+
+    <section class="dd-tech-stack" id="tech-stack" aria-labelledby="ts-heading">
+      <div class="ts-backdrop" aria-hidden="true"></div>
+      <div class="ts-container">
+        <div class="ts-top">
+          <div class="ts-copy">
+            <div class="ts-kicker"><i></i>Technology Stack</div>
+            <h2 class="ts-headline" id="ts-heading">
+              <span>Built on modern</span>
+              <span><em>battle-tested</em> tech.</span>
+            </h2>
+            <p class="ts-lead">From pixel-perfect frontends to scalable APIs, databases, and e-commerce stores — we pick the exact stack your web application needs to fly.</p>
+            <div class="ts-readout" aria-live="polite">
+              <div class="ts-readout-badge" aria-hidden="true">&lt;/&gt;</div>
+              <div>
+                <strong>16 Core Technologies</strong>
+                <small>Hover any orbiting icon to explore its role</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="ts-orbit-stage" aria-label="360 degree rotating technology orbit">
+            <div class="ts-orbit-glow" aria-hidden="true"></div>
+            <div class="ts-core" aria-hidden="true">
+              <div>
+                <strong>16+</strong>
+                <span>Stack</span>
+              </div>
+            </div>
+
+            <!-- Inner 360° Ring: Core Frontend -->
+            <div class="ts-ring ts-ring--1">
+              <div class="ts-orb-slot" style="--a:0deg; --r:clamp(87px, 11vw, 156px)"><button type="button" class="ts-orb" style="--brand:#61dafb" data-name="React Js" data-desc="Component-driven interactive UIs" aria-label="React Js"><!--brand:react--></button></div>
+              <div class="ts-orb-slot" style="--a:90deg; --r:clamp(87px, 11vw, 156px)"><button type="button" class="ts-orb" style="--brand:currentColor" data-name="Next Js" data-desc="SSR, SEO & full-stack web apps" aria-label="Next Js"><!--brand:nextdotjs--></button></div>
+              <div class="ts-orb-slot" style="--a:180deg; --r:clamp(87px, 11vw, 156px)"><button type="button" class="ts-orb" style="--brand:#3178c6" data-name="TypeScript" data-desc="Type-safe, scalable architecture" aria-label="TypeScript"><!--brand:typescript--></button></div>
+              <div class="ts-orb-slot" style="--a:270deg; --r:clamp(87px, 11vw, 156px)"><button type="button" class="ts-orb" style="--brand:#38bdf8" data-name="Tailwind CSS" data-desc="Rapid, fluid responsive styling" aria-label="Tailwind CSS"><!--brand:tailwindcss--></button></div>
+            </div>
+
+            <!-- Middle 360° Ring: Backend & Python -->
+            <div class="ts-ring ts-ring--2">
+              <div class="ts-orb-slot" style="--a:24deg; --r:clamp(122px, 15.5vw, 222px)"><button type="button" class="ts-orb" style="--brand:#5fa04e" data-name="Node.js" data-desc="Fast event-driven backend runtime" aria-label="Node.js"><!--brand:nodedotjs--></button></div>
+              <div class="ts-orb-slot" style="--a:96deg; --r:clamp(122px, 15.5vw, 222px)"><button type="button" class="ts-orb" style="--brand:currentColor" data-name="Express.js" data-desc="Clean REST APIs & middleware" aria-label="Express.js"><!--brand:express--></button></div>
+              <div class="ts-orb-slot" style="--a:168deg; --r:clamp(122px, 15.5vw, 222px)"><button type="button" class="ts-orb" style="--brand:#47a248" data-name="MongoDB" data-desc="Flexible NoSQL cloud database" aria-label="MongoDB"><!--brand:mongodb--></button></div>
+              <div class="ts-orb-slot" style="--a:240deg; --r:clamp(122px, 15.5vw, 222px)"><button type="button" class="ts-orb" style="--brand:#ffca28" data-name="Python Full Stack" data-desc="End-to-end Python web systems" aria-label="Python Full Stack"><!--brand:python--></button></div>
+              <div class="ts-orb-slot" style="--a:312deg; --r:clamp(122px, 15.5vw, 222px)"><button type="button" class="ts-orb" style="--brand:#44b78b" data-name="Django" data-desc="Secure, batteries-included framework" aria-label="Django"><!--brand:django--></button></div>
+            </div>
+
+            <!-- Outer 360° Ring: CMS, E-comm & Web Core -->
+            <div class="ts-ring ts-ring--3">
+              <div class="ts-orb-slot" style="--a:10deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#95bf47" data-name="Shopify" data-desc="High-converting custom storefronts" aria-label="Shopify"><!--brand:shopify--></button></div>
+              <div class="ts-orb-slot" style="--a:61deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#21759b" data-name="WordPress" data-desc="Flexible CMS & custom themes" aria-label="WordPress"><!--brand:wordpress--></button></div>
+              <div class="ts-orb-slot" style="--a:112deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:currentColor" data-name="Flask" data-desc="Lightweight Python microservices" aria-label="Flask"><!--brand:flask--></button></div>
+              <div class="ts-orb-slot" style="--a:163deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#f7df1e" data-name="JavaScript" data-desc="Dynamic logic & rich interactions" aria-label="JavaScript"><!--brand:javascript--></button></div>
+              <div class="ts-orb-slot" style="--a:214deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#0769ad" data-name="jQuery" data-desc="Fast DOM helpers & legacy support" aria-label="jQuery"><!--brand:jquery--></button></div>
+              <div class="ts-orb-slot" style="--a:265deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#e34f26" data-name="HTML" data-desc="Semantic, SEO-ready markup" aria-label="HTML"><!--brand:html5--></button></div>
+              <div class="ts-orb-slot" style="--a:316deg; --r:clamp(150px, 19vw, 270px)"><button type="button" class="ts-orb" style="--brand:#663399" data-name="CSS" data-desc="Modern grids, glass & 3D motion" aria-label="CSS"><!--brand:css--></button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-filters">
+          <div class="ts-tabs" role="group" aria-label="Filter technologies">
+            <button type="button" class="ts-tab" data-filter="all" aria-pressed="true">All (16)</button>
+            <button type="button" class="ts-tab" data-filter="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="ts-tab" data-filter="backend" aria-pressed="false">Backend &amp; DB</button>
+            <button type="button" class="ts-tab" data-filter="cms" aria-pressed="false">CMS &amp; E-comm</button>
+          </div>
+          <span class="ts-count" aria-live="polite">Showing 16 technologies</span>
+        </div>
+
+        <div class="ts-grid">
+          <article class="ts-card" data-group="frontend" style="--brand:#61dafb"><div class="ts-icon"><!--brand:react--></div><div class="ts-meta"><h3>React Js</h3><p>Interactive SPA &amp; UI systems</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:currentColor"><div class="ts-icon"><!--brand:nextdotjs--></div><div class="ts-meta"><h3>Next Js</h3><p>Fast SSR &amp; SEO-first web apps</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#3178c6"><div class="ts-icon"><!--brand:typescript--></div><div class="ts-meta"><h3>TypeScript</h3><p>Clean, type-safe engineering</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:#47a248"><div class="ts-icon"><!--brand:mongodb--></div><div class="ts-meta"><h3>MongoDB</h3><p>Scalable NoSQL database</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#38bdf8"><div class="ts-icon"><!--brand:tailwindcss--></div><div class="ts-meta"><h3>Tailwind CSS</h3><p>Modern responsive styling</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:#5fa04e"><div class="ts-icon"><!--brand:nodedotjs--></div><div class="ts-meta"><h3>Node.js</h3><p>High-throughput API runtime</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:currentColor"><div class="ts-icon"><!--brand:express--></div><div class="ts-meta"><h3>Express.js</h3><p>Modular REST APIs</p></div></article>
+          <article class="ts-card" data-group="cms" style="--brand:#95bf47"><div class="ts-icon"><!--brand:shopify--></div><div class="ts-meta"><h3>Shopify</h3><p>Custom e-commerce stores</p></div></article>
+          <article class="ts-card" data-group="cms" style="--brand:#21759b"><div class="ts-icon"><!--brand:wordpress--></div><div class="ts-meta"><h3>WordPress</h3><p>Custom themes &amp; easy CMS</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:#ffca28"><div class="ts-icon"><!--brand:python--></div><div class="ts-meta"><h3>Python Full Stack</h3><p>Complete web &amp; API builds</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:#44b78b"><div class="ts-icon"><!--brand:django--></div><div class="ts-meta"><h3>Django</h3><p>Robust, secure web apps</p></div></article>
+          <article class="ts-card" data-group="backend" style="--brand:currentColor"><div class="ts-icon"><!--brand:flask--></div><div class="ts-meta"><h3>Flask</h3><p>Fast lightweight APIs</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#0769ad"><div class="ts-icon"><!--brand:jquery--></div><div class="ts-meta"><h3>jQuery</h3><p>Quick DOM &amp; UI scripting</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#f7df1e"><div class="ts-icon"><!--brand:javascript--></div><div class="ts-meta"><h3>JavaScript</h3><p>Dynamic web interactions</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#e34f26"><div class="ts-icon"><!--brand:html5--></div><div class="ts-meta"><h3>HTML</h3><p>Semantic accessible structure</p></div></article>
+          <article class="ts-card" data-group="frontend" style="--brand:#8b5cf6"><div class="ts-icon"><!--brand:css--></div><div class="ts-meta"><h3>CSS</h3><p>Animations, layouts &amp; 3D</p></div></article>
+        </div>
+
+        <div class="ts-marquee" aria-hidden="true">
+          <div class="ts-marquee-track">
+            <span>React Js</span><span>Next Js</span><span>TypeScript</span><span>MongoDB</span><span>Tailwind CSS</span><span>Node.js</span><span>Express.js</span><span>Shopify</span><span>WordPress</span><span>Python Full Stack</span><span>Django</span><span>Flask</span><span>jQuery</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+            <span>React Js</span><span>Next Js</span><span>TypeScript</span><span>MongoDB</span><span>Tailwind CSS</span><span>Node.js</span><span>Express.js</span><span>Shopify</span><span>WordPress</span><span>Python Full Stack</span><span>Django</span><span>Flask</span><span>jQuery</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="build-right-website">
       <div class="tl-base-container">
         <h2 class="tl-section-headline-two">Everything required to build the right website.</h2>
       </div>
       <div class="right-website-list-wrapper">
-        <div class="moving-building-bg" aria-hidden="true"></div>
+        <div class="moving-building-bg moving-building-bg--contrast" aria-hidden="true"></div>
+        <div class="moving-building-bg moving-building-bg--tint" aria-hidden="true"></div>
         <div class="single-website-build-content build-content-border"><h3>Discovery &amp; Business Strategy</h3><p>Understand the business, audience, competitive landscape, and objectives before a single screen is designed.</p></div>
         <div class="single-website-build-content build-content-border"><h3>Positioning &amp; Messaging</h3><p>Clarify what makes your company valuable—and why the right buyers should choose you.</p></div>
         <div class="single-website-build-content build-content-border"><h3>Information Architecture</h3><p>Organize pages and content so visitors quickly understand what you do and find what matters.</p></div>

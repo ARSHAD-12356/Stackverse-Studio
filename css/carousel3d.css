@@ -1,17 +1,259 @@
-/* Featured Case Studies showcase: editorial left column + 3D animated right mockup stage. */
+/* Featured Case Studies showcase: editorial left column + 3D animated right mockup stage.
+   Light theme is the default; [data-studio-theme="dark"] activates the obsidian night palette. */
 
-.carousle-3d-outer { overflow-x: clip; }
+.carousle-3d-outer {
+  --cs-bg: #f6f2fd;
+  --cs-surface:
+    radial-gradient(56% 68% at 16% 42%, rgba(164, 118, 255, 0.2) 0%, transparent 66%),
+    radial-gradient(50% 64% at 72% 48%, rgba(190, 146, 255, 0.22) 0%, transparent 70%),
+    radial-gradient(38% 44% at 62% 76%, rgba(218, 174, 112, 0.14) 0%, transparent 72%),
+    #f6f2fd;
+  --cs-ink: #161024;
+  --cs-grid: rgba(112, 0, 252, 0.068);
+  --cs-eyebrow-bg: rgba(112, 0, 252, 0.075);
+  --cs-eyebrow-border: rgba(112, 0, 252, 0.22);
+  --cs-eyebrow-inset: rgba(255, 255, 255, 0.8);
+  --cs-eyebrow-text: #5617bf;
+  --cs-badge-text: #2a1848;
+  --cs-badge-bg: rgba(255, 255, 255, 0.82);
+  --cs-badge-border: rgba(68, 36, 128, 0.16);
+  --cs-title-grad: linear-gradient(102deg, #161024 0%, #4c1d95 52%, #8b5a24 100%);
+  --cs-intro: #514862;
+  --cs-quote: rgba(26, 18, 42, 0.9);
+  --cs-em: #6b21a8;
+  --cs-cta-color: #19102b;
+  --cs-cta-bg: rgba(255, 255, 255, 0.86);
+  --cs-cta-bg-hover: #ffffff;
+  --cs-cta-border: linear-gradient(125deg, #7000fc 0%, rgba(168, 85, 247, 0.65) 45%, #c98f46 100%);
+  --cs-cta-shadow:
+    0 12px 28px -12px rgba(48, 18, 102, 0.22),
+    0 0 24px -10px rgba(124, 58, 237, 0.24),
+    0 0 20px -10px rgba(201, 143, 70, 0.2);
+  --cs-cta-shadow-hover:
+    0 18px 36px -12px rgba(48, 18, 102, 0.28),
+    0 0 32px -8px rgba(124, 58, 237, 0.36),
+    0 0 26px -8px rgba(201, 143, 70, 0.3);
+  --cs-tag-color: #36294c;
+  --cs-tag-bg: rgba(255, 255, 255, 0.72);
+  --cs-tag-border: rgba(56, 28, 108, 0.14);
+  --cs-dot-accent: #7000fc;
+  --cs-halo: radial-gradient(closest-side, rgba(146, 92, 255, 0.22), rgba(214, 170, 108, 0.14) 55%, transparent);
+  --cs-stamp-border: rgba(166, 118, 56, 0.42);
+  --cs-stamp-ring-soft: rgba(166, 118, 56, 0.08);
+  --cs-stamp-ring: rgba(166, 118, 56, 0.28);
+  --cs-stamp-bg: rgba(255, 252, 246, 0.84);
+  --cs-stamp-color: #7c5220;
+  --cs-browser-bg: #ffffff;
+  --cs-browser-border: rgba(44, 24, 88, 0.14);
+  --cs-browser-shadow:
+    0 34px 72px -22px rgba(34, 14, 72, 0.28),
+    0 14px 36px -14px rgba(118, 60, 240, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --cs-browser-depth: inset 0 -2px 0 rgba(124, 58, 237, 0.16);
+  --cs-browser-bar: linear-gradient(180deg, rgba(250, 247, 255, 0.98), rgba(238, 232, 249, 0.98));
+  --cs-browser-bar-line: rgba(44, 24, 88, 0.09);
+  --cs-url-bg: rgba(44, 24, 88, 0.06);
+  --cs-url-border: rgba(44, 24, 88, 0.09);
+  --cs-url-color: rgba(34, 22, 58, 0.78);
+  --cs-browser-icon: rgba(44, 24, 88, 0.5);
+  --cs-screen-bg: #f3effb;
+  --cs-phone-frame: linear-gradient(145deg, #ebe6f4, #b9afd0 48%, #ded6ec);
+  --cs-phone-border: rgba(255, 255, 255, 0.9);
+  --cs-phone-shadow:
+    -16px 26px 46px -14px rgba(32, 12, 72, 0.34),
+    0 8px 28px -8px rgba(124, 58, 237, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --cs-island: #161024;
+  --cs-float-bg: linear-gradient(132deg, rgba(255, 255, 255, 0.95), rgba(246, 241, 255, 0.94) 80%);
+  --cs-float-border: rgba(44, 24, 88, 0.13);
+  --cs-float-shadow:
+    0 20px 42px -14px rgba(34, 14, 72, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --cs-float-head: rgba(24, 16, 42, 0.9);
+  --cs-float-line: rgba(44, 24, 88, 0.18);
+  --cs-progress-bg: rgba(44, 24, 88, 0.14);
+  --cs-progress-dot: #7c3aed;
+  --cs-progress-glow: rgba(124, 58, 237, 0.45);
+  --cs-track: rgba(68, 32, 142, 0.18);
+  --cs-track-fill: linear-gradient(90deg, #7000fc, #c98f46);
+  --cs-pager-bg: #ffffff;
+  --cs-pager-border: rgba(88, 42, 176, 0.24);
+  --cs-pager-color: #5a506c;
+  --cs-pager-hover: #19102b;
+  --cs-pager-hover-border: #7000fc;
+  --cs-pager-active-bg: #6d28d9;
+  --cs-pager-active-border: #6d28d9;
+  --cs-pager-active-color: #ffffff;
+  --cs-pager-active-shadow: 0 0 0 4px rgba(112, 0, 252, 0.14), 0 10px 22px -6px rgba(112, 0, 252, 0.45);
 
-.carousle-3d {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  background:
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--cs-bg);
+  transition: background-color .48s;
+}
+
+:root[data-studio-theme="dark"] .carousle-3d-outer {
+  --cs-bg: #090710;
+  --cs-surface:
     radial-gradient(54% 66% at 18% 44%, rgba(92, 38, 178, 0.24) 0%, transparent 66%),
     radial-gradient(48% 64% at 72% 48%, rgba(128, 62, 224, 0.22) 0%, transparent 70%),
     radial-gradient(36% 42% at 62% 76%, rgba(212, 168, 114, 0.08) 0%, transparent 72%),
     #090710;
-  color: #f6f3fc;
+  --cs-ink: #f6f3fc;
+  --cs-grid: rgba(176, 138, 255, 0.075);
+  --cs-eyebrow-bg: rgba(142, 88, 255, 0.11);
+  --cs-eyebrow-border: rgba(186, 140, 255, 0.24);
+  --cs-eyebrow-inset: rgba(255, 255, 255, 0.08);
+  --cs-eyebrow-text: #cbb7f6;
+  --cs-badge-text: #e6dcfb;
+  --cs-badge-bg: rgba(255, 255, 255, 0.08);
+  --cs-badge-border: rgba(255, 255, 255, 0.16);
+  --cs-title-grad: linear-gradient(102deg, #d7c9f2 0%, #f7efe5 48%, #e4cfb0 100%);
+  --cs-intro: #aba3bc;
+  --cs-quote: rgba(247, 243, 252, 0.92);
+  --cs-em: #f6e7d4;
+  --cs-cta-color: #faf6ff;
+  --cs-cta-bg: rgba(20, 14, 34, 0.78);
+  --cs-cta-bg-hover: rgba(34, 22, 56, 0.9);
+  --cs-cta-border: linear-gradient(125deg, #a875ff 0%, rgba(204, 168, 255, 0.55) 42%, #e8c38c 100%);
+  --cs-cta-shadow:
+    0 12px 32px -10px rgba(0, 0, 0, 0.65),
+    0 0 28px -8px rgba(138, 86, 255, 0.42),
+    0 0 24px -10px rgba(232, 184, 120, 0.32);
+  --cs-cta-shadow-hover:
+    0 18px 40px -10px rgba(0, 0, 0, 0.72),
+    0 0 36px -6px rgba(148, 96, 255, 0.58),
+    0 0 30px -8px rgba(232, 184, 120, 0.45);
+  --cs-tag-color: #cbc4dc;
+  --cs-tag-bg: rgba(255, 255, 255, 0.045);
+  --cs-tag-border: rgba(255, 255, 255, 0.11);
+  --cs-dot-accent: #a56bff;
+  --cs-halo: radial-gradient(closest-side, rgba(138, 76, 255, 0.28), rgba(212, 166, 114, 0.09) 55%, transparent);
+  --cs-stamp-border: rgba(218, 188, 146, 0.34);
+  --cs-stamp-ring-soft: rgba(218, 188, 146, 0.07);
+  --cs-stamp-ring: rgba(218, 188, 146, 0.22);
+  --cs-stamp-bg: rgba(16, 11, 24, 0.45);
+  --cs-stamp-color: rgba(232, 206, 168, 0.85);
+  --cs-browser-bg: #141020;
+  --cs-browser-border: rgba(255, 255, 255, 0.22);
+  --cs-browser-shadow:
+    0 36px 80px -18px rgba(0, 0, 0, 0.82),
+    0 14px 40px -14px rgba(118, 60, 240, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --cs-browser-depth: inset 0 -2px 0 rgba(190, 150, 255, 0.25);
+  --cs-browser-bar: linear-gradient(180deg, rgba(42, 34, 62, 0.96), rgba(26, 20, 42, 0.96));
+  --cs-browser-bar-line: rgba(255, 255, 255, 0.08);
+  --cs-url-bg: rgba(255, 255, 255, 0.075);
+  --cs-url-border: rgba(255, 255, 255, 0.09);
+  --cs-url-color: rgba(240, 234, 252, 0.78);
+  --cs-browser-icon: rgba(240, 234, 252, 0.52);
+  --cs-screen-bg: #100d1c;
+  --cs-phone-frame: linear-gradient(145deg, #433a56, #171222 45%, #372d48);
+  --cs-phone-border: rgba(255, 255, 255, 0.28);
+  --cs-phone-shadow:
+    -18px 26px 50px -10px rgba(0, 0, 0, 0.85),
+    0 8px 28px -8px rgba(142, 82, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --cs-island: #08060e;
+  --cs-float-bg: linear-gradient(132deg, #30283fee, #181224fa 80%);
+  --cs-float-border: rgba(255, 255, 255, 0.16);
+  --cs-float-shadow:
+    0 20px 44px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --cs-float-head: rgba(245, 240, 255, 0.9);
+  --cs-float-line: rgba(255, 255, 255, 0.22);
+  --cs-progress-bg: rgba(255, 255, 255, 0.16);
+  --cs-progress-dot: #f5e6d3;
+  --cs-progress-glow: rgba(245, 230, 211, 0.7);
+  --cs-track: #d5c5fc35;
+  --cs-track-fill: linear-gradient(90deg, #a478ff, #efd6ac);
+  --cs-pager-bg: #141020;
+  --cs-pager-border: #d8bbff42;
+  --cs-pager-color: #b5acc8;
+  --cs-pager-hover: #ffffff;
+  --cs-pager-hover-border: #c299ff;
+  --cs-pager-active-bg: #39245b;
+  --cs-pager-active-border: #bd98fb;
+  --cs-pager-active-color: #ffffff;
+  --cs-pager-active-shadow: 0 0 0 4px #9770ff15, 0 0 24px #975dff4a;
+}
+
+/* Keep the project frame in the same layer throughout a touch scroll.
+   A single native snap point catches the incoming fling at the first case. */
+.cs-sticky > .carousle-3d {
+  position: sticky;
+  top: var(--cs-top, 0px);
+}
+.cs-sticky::after {
+  content: "";
+  display: block;
+  height: var(--cs-travel);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the first case catches incoming momentum. Leaving snap enabled
+     on the last case pulls short swipes back from Services. */
+  :root:has(#projects.cs-sticky .cs-slide:first-child.is-active) {
+    scroll-snap-type: y proximity;
+  }
+  .cs-sticky {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    /* Keep Fashino stationary while Services covers it. The negative
+       margin offsets the extra sticky space without adding scroll time. */
+    margin-bottom: -100svh;
+  }
+  .cs-sticky::after { height: calc(var(--cs-travel) + 100svh); }
+}
+
+/* Slow the content to a stop just as the frame sticks. Use
+   translate independently of the GSAP scale on the way out to Services. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-sticky { view-timeline-name: --projects-in; }
+    .cs-sticky .cs-container {
+      animation: csSettle linear both;
+      animation-timeline: --projects-in;
+      animation-range: entry 59.5% entry 100%;
+    }
+    @keyframes csSettle {
+      0% { translate: 0 0; animation-timing-function: cubic-bezier(.333, 0, .667, 1); }
+      66.667% { translate: 0 -6svh; animation-timing-function: cubic-bezier(.333, 0, .667, .25); }
+      100% { translate: 0 0; }
+    }
+  }
+}
+
+/* The hero lifts off the showcase. Services then cover it from below. */
+@media (prefers-reduced-motion: no-preference) {
+  .home { --panel-radius: clamp(26px, 3.75vw, 64px); }
+
+  .home .studio-hero {
+    box-shadow: 0 var(--panel-radius) #f6f2fd;
+  }
+
+  :root[data-studio-theme="dark"] .home .studio-hero {
+    box-shadow: 0 var(--panel-radius) #090710;
+  }
+
+  .home .services-section-outer {
+    border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+    overflow: clip;
+    box-shadow: 0 -18px 68px rgb(40 16 86 / 14%);
+  }
+
+  :root[data-studio-theme="dark"] .home .services-section-outer {
+    box-shadow: 0 -18px 68px rgb(0 0 0 / 30%);
+  }
+}
+
+.cs-surface {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--cs-surface);
+  color: var(--cs-ink);
+  transition: color .48s;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -30,8 +272,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(176, 138, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(176, 138, 255, 0.075) 1px, transparent 1px);
+    linear-gradient(var(--cs-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cs-grid) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: radial-gradient(ellipse 46% 60% at 69% 52%, #000 10%, transparent 78%);
   mask-image: radial-gradient(ellipse 46% 60% at 69% 52%, #000 10%, transparent 78%);
@@ -81,9 +323,9 @@
   gap: 10px;
   padding: 5px 6px 5px 14px;
   border-radius: 999px;
-  background: rgba(142, 88, 255, 0.11);
-  border: 1px solid rgba(186, 140, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: var(--cs-eyebrow-bg);
+  border: 1px solid var(--cs-eyebrow-border);
+  box-shadow: inset 0 1px 0 var(--cs-eyebrow-inset);
   margin-bottom: clamp(10px, 2svh, 22px);
 }
 
@@ -93,7 +335,7 @@
   font-weight: 560;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #cbb7f6;
+  color: var(--cs-eyebrow-text);
   white-space: nowrap;
 }
 
@@ -103,9 +345,9 @@
   font-family: var(--studio-font, "Studio Sans", sans-serif);
   font-size: 11px;
   font-weight: 520;
-  color: #e6dcfb;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--cs-badge-text);
+  background: var(--cs-badge-bg);
+  border: 1px solid var(--cs-badge-border);
   white-space: nowrap;
 }
 
@@ -117,7 +359,7 @@
   font-weight: 400;
   line-height: 1.21;
   letter-spacing: -0.025em;
-  background: linear-gradient(102deg, #d7c9f2 0%, #f7efe5 48%, #e4cfb0 100%);
+  background: var(--cs-title-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -131,7 +373,7 @@
   font-size: clamp(0.94rem, 1.12vw, 1.06rem);
   font-weight: 430;
   line-height: 1.52;
-  color: #aba3bc;
+  color: var(--cs-intro);
   max-width: 28rem;
 }
 
@@ -142,15 +384,17 @@
   font-weight: 400;
   line-height: 1.44;
   letter-spacing: -0.01em;
-  color: rgba(247, 243, 252, 0.92);
+  color: var(--cs-quote);
   max-width: 30rem;
 }
+
+.cs-word { opacity: .22; }
 
 .cs-quote em {
   font-family: "Instrument Serif", "Apparel It", Georgia, serif;
   font-style: italic;
   font-size: 1.1em;
-  color: #f6e7d4;
+  color: var(--cs-em);
 }
 
 /* Glowing violet-to-gold rimmed CTA pill */
@@ -167,12 +411,9 @@
   font-size: 14.5px;
   font-weight: 560;
   letter-spacing: -0.01em;
-  color: #faf6ff;
-  background: rgba(20, 14, 34, 0.78);
-  box-shadow:
-    0 12px 32px -10px rgba(0, 0, 0, 0.65),
-    0 0 28px -8px rgba(138, 86, 255, 0.42),
-    0 0 24px -10px rgba(232, 184, 120, 0.32);
+  color: var(--cs-cta-color);
+  background: var(--cs-cta-bg);
+  box-shadow: var(--cs-cta-shadow);
   isolation: isolate;
   transition: translate .3s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease, background-color .28s ease;
 }
@@ -183,7 +424,7 @@
   inset: 0;
   padding: 1.25px;
   border-radius: inherit;
-  background: linear-gradient(125deg, #a875ff 0%, rgba(204, 168, 255, 0.55) 42%, #e8c38c 100%);
+  background: var(--cs-cta-border);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -203,11 +444,8 @@
 
 .cs-cta:is(:hover, :focus-visible) {
   translate: 0 -2px;
-  background: rgba(34, 22, 56, 0.9);
-  box-shadow:
-    0 18px 40px -10px rgba(0, 0, 0, 0.72),
-    0 0 36px -6px rgba(148, 96, 255, 0.58),
-    0 0 30px -8px rgba(232, 184, 120, 0.45);
+  background: var(--cs-cta-bg-hover);
+  box-shadow: var(--cs-cta-shadow-hover);
 }
 
 .cs-cta:is(:hover, :focus-visible) svg {
@@ -230,9 +468,9 @@
   font-family: var(--studio-font, "Studio Sans", sans-serif);
   font-size: 12px;
   font-weight: 480;
-  color: #cbc4dc;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--cs-tag-color);
+  background: var(--cs-tag-bg);
+  border: 1px solid var(--cs-tag-border);
   white-space: nowrap;
 }
 
@@ -240,8 +478,8 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #a56bff;
-  box-shadow: 0 0 8px #a56bff;
+  background: var(--cs-dot-accent);
+  box-shadow: 0 0 8px var(--cs-dot-accent);
 }
 
 /* ---------- Right Column (3D Animated Showcase Stage) ---------- */
@@ -271,7 +509,7 @@
   position: absolute;
   inset: 4% 4% 2% 6%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(138, 76, 255, 0.28), rgba(212, 166, 114, 0.09) 55%, transparent);
+  background: var(--cs-halo);
   transform: translateZ(-60px);
   pointer-events: none;
 }
@@ -295,10 +533,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(218, 188, 146, 0.34);
-  box-shadow: inset 0 0 0 5px rgba(218, 188, 146, 0.07), inset 0 0 0 6px rgba(218, 188, 146, 0.22);
-  background: rgba(16, 11, 24, 0.45);
-  color: rgba(232, 206, 168, 0.85);
+  border: 1px solid var(--cs-stamp-border);
+  box-shadow: inset 0 0 0 5px var(--cs-stamp-ring-soft), inset 0 0 0 6px var(--cs-stamp-ring);
+  background: var(--cs-stamp-bg);
+  color: var(--cs-stamp-color);
   font-family: Georgia, serif;
   font-size: clamp(13px, 1.1vw, 15px);
   letter-spacing: 0.06em;
@@ -313,12 +551,9 @@
   top: 6%;
   width: 79%;
   border-radius: 16px;
-  background: #141020;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 36px 80px -18px rgba(0, 0, 0, 0.82),
-    0 14px 40px -14px rgba(118, 60, 240, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: var(--cs-browser-bg);
+  border: 1px solid var(--cs-browser-border);
+  box-shadow: var(--cs-browser-shadow);
   transform: translateZ(0px);
   transform-style: preserve-3d;
   animation: csFloatBrowser 6.4s ease-in-out infinite;
@@ -331,7 +566,7 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  box-shadow: inset 0 -2px 0 rgba(190, 150, 255, 0.25);
+  box-shadow: var(--cs-browser-depth);
   pointer-events: none;
   z-index: 3;
 }
@@ -344,8 +579,8 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(180deg, rgba(42, 34, 62, 0.96), rgba(26, 20, 42, 0.96));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--cs-browser-bar);
+  border-bottom: 1px solid var(--cs-browser-bar-line);
 }
 
 .cs-dots {
@@ -371,11 +606,11 @@
   padding: 3px 14px;
   max-width: 210px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--cs-url-bg);
+  border: 1px solid var(--cs-url-border);
   font-family: var(--studio-font, "Studio Sans", sans-serif);
   font-size: 9.5px;
-  color: rgba(240, 234, 252, 0.78);
+  color: var(--cs-url-color);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -391,7 +626,7 @@
 .cs-browser-icons {
   display: inline-flex;
   gap: 6px;
-  color: rgba(240, 234, 252, 0.52);
+  color: var(--cs-browser-icon);
 }
 
 .cs-browser-icons svg {
@@ -404,14 +639,14 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #120e1c;
+  background: var(--cs-screen-bg);
 }
 
 .cs-screen {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #100d1c;
+  background: var(--cs-screen-bg);
 }
 .cs-screen img {
   width: 100%;
@@ -452,12 +687,9 @@
   aspect-ratio: 9 / 18.6;
   border-radius: 26px;
   padding: 6px;
-  background: linear-gradient(145deg, #433a56, #171222 45%, #372d48);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    -18px 26px 50px -10px rgba(0, 0, 0, 0.85),
-    0 8px 28px -8px rgba(142, 82, 255, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  background: var(--cs-phone-frame);
+  border: 1px solid var(--cs-phone-border);
+  box-shadow: var(--cs-phone-shadow);
   transform: translateZ(96px) rotateZ(4deg);
   animation: csFloatPhone 5.8s ease-in-out infinite;
 }
@@ -470,7 +702,7 @@
   width: 34%;
   height: 10px;
   border-radius: 999px;
-  background: #08060e;
+  background: var(--cs-island);
   z-index: 3;
 }
 
@@ -480,18 +712,16 @@
   height: 100%;
   border-radius: 20px;
   overflow: hidden;
-  background: #140f1e;
+  background: var(--cs-screen-bg);
 }
 
 /* Floating Glass Micro-Cards */
 .cs-float {
   position: absolute;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(132deg, #30283fee, #181224fa 80%);
-  box-shadow:
-    0 20px 44px -12px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--cs-float-border);
+  background: var(--cs-float-bg);
+  box-shadow: var(--cs-float-shadow);
   overflow: hidden;
   font-family: var(--studio-font, "Studio Sans", sans-serif);
 }
@@ -500,7 +730,7 @@
   display: block;
   font-size: 9.5px;
   font-weight: 580;
-  color: rgba(245, 240, 255, 0.9);
+  color: var(--cs-float-head);
   letter-spacing: -0.005em;
   margin-bottom: 6px;
   white-space: nowrap;
@@ -534,7 +764,7 @@
 .cs-float-lines strong {
   font-size: 9px;
   font-weight: 580;
-  color: #f3ecff;
+  color: var(--cs-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -543,7 +773,7 @@
 .cs-float-lines span {
   height: 3px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--cs-float-line);
 }
 
 .cs-float-lines span:last-child { width: 65%; }
@@ -602,7 +832,7 @@
   margin-top: 8px;
   height: 2px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--cs-progress-bg);
   position: relative;
 }
 
@@ -613,8 +843,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f5e6d3;
-  box-shadow: 0 0 8px rgba(245, 230, 211, 0.7);
+  background: var(--cs-progress-dot);
+  box-shadow: 0 0 8px var(--cs-progress-glow);
   animation: csSliderDot 4.8s ease-in-out infinite alternate;
 }
 
@@ -632,14 +862,14 @@
   position: absolute;
   inset: 50% 16px auto;
   height: 1px;
-  background: #d5c5fc35;
+  background: var(--cs-track);
   pointer-events: none;
 }
 
 .cs-track i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #a478ff, #efd6ac);
+  background: var(--cs-track-fill);
   transform-origin: left;
   transform: scaleX(0);
 }
@@ -650,9 +880,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid #d8bbff42;
-  background: #141020;
-  color: #b5acc8;
+  border: 1px solid var(--cs-pager-border);
+  background: var(--cs-pager-bg);
+  color: var(--cs-pager-color);
   font: 600 11px var(--studio-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: .05em;
@@ -660,12 +890,28 @@
   transition: background-color .28s, border-color .28s, box-shadow .28s, color .28s;
 }
 
-.cs-dot:hover, .cs-dot:focus-visible { color: white; border-color: #c299ff; }
+.cs-dot:hover, .cs-dot:focus-visible { color: var(--cs-pager-hover); border-color: var(--cs-pager-hover-border); }
 .cs-dot.is-active {
-  color: #fff;
-  background: #39245b;
-  border-color: #bd98fb;
-  box-shadow: 0 0 0 4px #9770ff15, 0 0 24px #975dff4a;
+  color: var(--cs-pager-active-color);
+  background: var(--cs-pager-active-bg);
+  border-color: var(--cs-pager-active-border);
+  box-shadow: var(--cs-pager-active-shadow);
+}
+
+/* Keep the gradient and the scaling artwork on separate compositor layers
+   while the showcase is visible, including the return from Services. */
+.carousle-3d.in-view .cs-surface { will-change: transform; }
+.carousle-3d.in-view .cs-container { will-change: transform; }
+@media (pointer: coarse) {
+  .carousle-3d.in-view :is(.cs-screen, .cs-screen img, .cs-title) { will-change: transform; }
+}
+.cs-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--cs-bg);
 }
 
 /* Stop decorative motion when the section is outside the viewport. */
@@ -733,11 +979,22 @@
   .cs-float--story { padding: 6px; width: 22%; }
 }
 
+/* Hold the panel at its measured height during a swipe.
+   Size the contents against that panel so collapsing browser chrome can't
+   switch the layout partway through a project transition. */
+@media (max-width: 899px), (max-height: 560px) {
+  .carousle-3d {
+    height: var(--cs-height, 100svh);
+    container: projects / size;
+  }
+  .cs-surface { min-height: 100cqh; }
+}
+
 @media (max-width: 899px) {
-  .carousle-3d { padding: 86px 6vw 22px; }
+  .cs-surface { padding: 86px 6vw 22px; }
   .cs-container { grid-template-columns: 1fr; max-width: 600px; gap: 18px; }
   .cs-copy { display: contents; }
-  .cs-stage { max-width: min(100%, 52svh); }
+  .cs-stage { max-width: min(100%, 52cqh); }
   .cs-pager { grid-row: 3; margin: 0 auto; width: min(100%, 264px); }
   .cs-title-mask { font-size: clamp(36px, 10.5vw, 54px); }
   .cs-eyebrow { margin-bottom: 8px; padding: 3px 5px 3px 10px; }
@@ -753,7 +1010,7 @@
 }
 
 @media (max-width: 540px) {
-  .carousle-3d { padding: 80px 5vw 20px; }
+  .cs-surface { padding: 80px 5vw 20px; }
   .cs-browser { border-radius: 10px; }
   .cs-browser-bar { height: 18px; gap: 5px; padding: 0 7px; }
   .cs-browser-icons svg, .cs-url svg { height: 7px; width: 7px; }
@@ -769,12 +1026,6 @@
   .cs-float-progress { display: none; }
 }
 
-@media (max-width: 899px) and (max-height: 850px) {
-  .cs-container { gap: 14px; }
-  .cs-stage { max-width: min(100%, 47svh); }
-  .cs-quote { font-size: 17px; }
-  .cs-pager { margin-top: 6px; }
-}
 @media (min-width: 900px) and (max-height: 660px) {
   .cs-tag { padding: 3px 7px; font-size: 10px; }
   .cs-quote { font-size: 18px; }
@@ -785,4 +1036,63 @@
   .cs-title--long { font-size: .73em; }
   .cs-tag { font-size: 9px; padding-inline: 5px; }
   .cs-eyebrow-label, .cs-eyebrow-badge { font-size: 9px; }
+}
+
+/* Reserve the pager and the tallest case first. Scale both devices as a unit
+   inside the remaining space, including when the phone's toolbar is visible. */
+@container projects (max-width: 899px) and (max-height: 850px) {
+  .cs-surface { padding-block: 78px 12px; }
+  .cs-container {
+    height: calc(100cqh - 90px);
+    grid-template-rows: max-content minmax(0, 1fr) max-content;
+    gap: 10px;
+  }
+  .cs-quote { font-size: 17px; }
+  .cs-stage {
+    aspect-ratio: auto;
+    height: 100%;
+    max-width: min(100%, 47cqh);
+    container-type: size;
+  }
+  .cs-rig {
+    width: min(100%, 124cqh);
+    height: auto;
+    aspect-ratio: 640 / 490;
+  }
+}
+@container projects (max-width: 899px) and (max-height: 760px) {
+  .cs-eyebrow { margin-bottom: 4px; padding-block: 2px; }
+  .cs-title-mask { font-size: clamp(33px, 9.3vw, 42px); }
+  .cs-intro { margin-top: 4px; font-size: 13px; line-height: 1.35; }
+  .cs-quote { margin-top: 8px; font-size: 16px; line-height: 1.29; }
+  .cs-cta { margin-top: 10px; padding: 8px 16px; }
+  .cs-tags { margin-top: 8px; }
+  .cs-tag { padding: 3px 6px; }
+}
+@container projects (max-width: 539px) and (max-height: 640px) {
+  .cs-tags { display: none; }
+  .cs-quote { font-size: 15px; }
+  .cs-container { gap: 6px; }
+}
+@container projects (min-width: 540px) and (max-height: 560px) {
+  .cs-surface { padding: 80px 4vw 10px; }
+  .cs-container {
+    max-width: 1050px;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: calc(100cqh - 90px);
+    gap: 6px 3vw;
+  }
+  .cs-copy { display: contents; }
+  .cs-stack { grid-area: 1 / 1 / 3 / 2; }
+  .cs-stage { grid-area: 1 / 2; height: 100%; max-width: 100%; aspect-ratio: auto; container-type: size; }
+  .cs-rig { width: min(100%, 124cqh); height: auto; aspect-ratio: 640 / 490; }
+  .cs-pager { grid-area: 2 / 2; width: min(100%, 230px); margin: 0 auto; }
+  .cs-title-mask { font-size: clamp(25px, 4vw, 38px); }
+  .cs-eyebrow { margin-bottom: 3px; padding: 2px 5px 2px 8px; }
+  .cs-eyebrow-label, .cs-eyebrow-badge { font-size: 9px; }
+  .cs-intro { font-size: 13px; margin-top: 3px; line-height: 1.3; }
+  .cs-quote { margin-top: 6px; font-size: 15px; line-height: 1.23; }
+  .cs-cta { margin-top: 8px; padding: 7px 15px; font-size: 12px; }
+  .cs-tags { display: none; }
 }

@@ -10,11 +10,16 @@
   justify-items: center;
   align-items: center;
   padding: 12vh 2.5rem;
-  background: var(--color-black);
+  background: #08060f;
   color: var(--color-white);
   overflow: clip;
   perspective: var(--perspective);
   perspective-origin: 50% 50%;
+  transition: background-color .42s, color .42s;
+}
+:root[data-studio-theme="light"] .tl-3d-dd-hero-content {
+  background: #f5f1fc;
+  color: #120c22;
 }
 
 /* The grid: one 9:8 image cut into 6 x 8 tiles of 3:2, no gaps so they join seamlessly. */

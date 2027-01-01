@@ -281,8 +281,16 @@ export function createElementHelpers(scene, loadingManager, camera) {
         }
 
         const textMaterial = new THREE.MeshBasicMaterial({ color: computedStyles.color, opacity: 0, transparent: true });
+        const baseColor = textMaterial.color.clone();
+        const isDarkInk = (baseColor.r + baseColor.g + baseColor.b) / 3 < 0.28;
+        if (isDarkInk && document.documentElement.dataset.studioTheme === 'dark') {
+          textMaterial.color.setHex(0xfcfbff);
+        }
 
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
+        textMesh.userData.isSceneText = true;
+        textMesh.userData.isDarkInk = isDarkInk;
+        textMesh.userData.baseColor = baseColor;
 
         textMesh.position.set(
           position[0],

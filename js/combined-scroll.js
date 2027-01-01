@@ -7,28 +7,10 @@ import { splitTextForReveal } from './reveal-text.js';
 
 export const COMBINED_REFRESH_PRIORITY = 2;
 
-// Services background: white -> off-white once its top passes the viewport middle.
-export function initServicesBackground() {
-  const services = document.querySelector('.services-section');
-  if (!services) return;
-  let isOffWhite = null;
-  new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const midpoint = entry.rootBounds ? entry.rootBounds.bottom : window.innerHeight / 2;
-      const next = entry.boundingClientRect.top <= midpoint;
-      if (next !== isOffWhite) {
-        isOffWhite = next;
-        services.classList.toggle('off-white-bg', next);
-      }
-    }
-  }, { rootMargin: '0px 0px -50% 0px', threshold: 0 }).observe(services);
-}
-
 export function initCombinedScroll() {
   const mainContainer = document.querySelector('.combind-scroll-animation');
   if (!mainContainer) return;
 
-  const serviceSection = document.querySelector('.services-section-outer');
   const wrapper = document.querySelector('.scroll-images-wrapper');
   const trailController = initImageTrail();
 
@@ -89,27 +71,9 @@ export function initCombinedScroll() {
   const PIN_RELEASE_LEAD = 0.2 * TEXT_REVEAL_SCROLL_FACTOR;
   const tl = gsap.timeline();
 
-  const servicesScrollVh = serviceSection ? Math.max(100, (serviceSection.offsetHeight / window.innerHeight) * 100) : 100;
-  const STAGE_0_DURATION = servicesScrollVh / VH_PER_TL_SECOND;
-
-  // Stage 0: services panel slides up off the pinned stage.
-  if (serviceSection) {
-    gsap.to(serviceSection, {
-      yPercent: -100,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: mainContainer,
-        start: 'top top',
-        end: () => `+=${Math.round(STAGE_0_DURATION * VH_PER_TL_SECOND)}%`,
-        scrub: true,
-        refreshPriority: COMBINED_REFRESH_PRIORITY,
-        invalidateOnRefresh: true,
-      },
-    });
-  }
-
-  // Stage 1: columns open up and converge.
-  const stage1 = STAGE_0_DURATION;
+  // Services scrolls naturally over the first viewport of the pinned gallery.
+  // Its responsive height never changes the gallery's animation duration.
+  const stage1 = 100 / VH_PER_TL_SECOND;
   tl.to('.moving-col', { gap: '40vh', ease: 'none', duration: 0.6 }, stage1);
   tl.to([leftCol, rightCol], { y: () => getPositions().leftTargetY, ease: 'none', duration: 0.6 }, stage1);
   tl.to(middleCol, { y: () => getPositions().middleTargetStage1Y, ease: 'none', duration: 0.6 }, stage1);

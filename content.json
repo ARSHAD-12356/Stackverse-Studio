@@ -19,12 +19,14 @@
             "href": "/design-development"
           },
           { "label": "App Development", "href": "/app-development" },
+          { "label": "Data Analytics", "href": "/data-analytics" },
           {
             "label": "Digital Marketing",
             "href": "/digital-marketing-services",
-            "feature": "digitalMarketing"
+            "feature": "digitalMarketing",
+            "status": "Coming Soon"
           },
-          { "label": "Automation Services", "href": "/automation-services" }
+          { "label": "Automation Services", "href": "/automation-services", "status": "Coming Soon" }
         ]
       },
       {
@@ -48,12 +50,14 @@
           "href": "/design-development"
         },
         { "label": "App Development", "href": "/app-development" },
+        { "label": "Data Analytics", "href": "/data-analytics" },
         {
           "label": "Digital Marketing",
           "href": "/digital-marketing-services",
-            "feature": "digitalMarketing"
+          "feature": "digitalMarketing",
+          "status": "Coming Soon"
         },
-        { "label": "Automation Services", "href": "/automation-services" },
+        { "label": "Automation Services", "href": "/automation-services", "status": "Coming Soon" },
         {
           "label": "Work",
           "href": "/latest-work"
@@ -80,6 +84,12 @@
   "hero": {
     "headline": ["A dull design", "makes a great", "brand look"],
     "headlineAccent": "small.",
+    "headlineAlternates": [
+      {
+        "headline": ["We turn bold", "ideas into a", "brand that"],
+        "headlineAccent": "leads."
+      }
+    ],
     "description": "We bridge the distance between how good you are and how you look online.",
     "primaryLink": {
       "label": "View Our Work",
@@ -222,44 +232,43 @@
     }
   ],
   "services": {
+    "label": "Services",
     "headlineBefore": "Everything your business <br>needs to ",
     "headlineAccent": "stand out",
     "headlineAfter": " and grow.",
-    "label": "Services",
+    "cta": { "label": "Start a project", "href": "/contact" },
     "columns": [
       {
         "title": "Design & <br>Development",
-        "icon": "code",
-        "art": "laptop",
-        "link": { "label": "Explore Services", "href": "/design-development" },
-        "items": [
-          "Website Strategy",
-          "UX/UI Design",
-          "Website Design",
-          "Copywriting",
-          "Web Development",
-          "E-Commerce",
-          "Web & Mobile Applications",
-          "Brand Identity"
-        ]
+        "href": "/design-development",
+        "sculpture": 0,
+        "items": ["UI/UX Design", "Web Development", "E-Commerce"]
+      },
+      {
+        "title": "App <br>Development",
+        "href": "/app-development",
+        "sculpture": 1,
+        "items": ["Android Apps", "iOS Apps", "Cross-Platform Apps"]
+      },
+      {
+        "title": "Data <br>Analytics",
+        "href": "/data-analytics",
+        "sculpture": 4,
+        "items": ["SQL Analysis", "Python Analytics", "Power BI Dashboards"]
       },
       {
         "title": "Digital <br>Marketing",
-        "icon": "megaphone",
-        "art": "marketing",
-        "feature": "digitalMarketing",
-        "labelWhenOff": "Coming Soon",
-        "link": { "label": "Explore Services", "href": "/digital-marketing-services" },
-        "items": [
-          "Google Ads",
-          "Meta Ads (Facebook + Instagram)",
-          "SEO",
-          "AEO",
-          "GEO",
-          "Conversion Optimization",
-          "Remarketing",
-          "Analytics & Tracking"
-        ]
+        "href": "/digital-marketing-services",
+        "status": "Coming Soon",
+        "sculpture": 2,
+        "items": ["Google & Meta Ads", "SEO, AEO & GEO", "Analytics & Tracking"]
+      },
+      {
+        "title": "Automation <br>Services",
+        "href": "/automation-services",
+        "status": "Coming Soon",
+        "sculpture": 3,
+        "items": ["Workflow Automation", "API Integration", "CRM Automation"]
       }
     ]
   },
@@ -350,7 +359,7 @@
     ]
   },
   "goodFit": {
-    "headline": "We’re a good fit if…",
+    "headline": "We’re a *good fit* if…",
     "cards": [
       {
         "image": "scroll-cards/card-1.webp",
@@ -370,7 +379,7 @@
     ]
   },
   "faq": {
-    "headline": "Before you ask.",
+    "headline": "Before you *ask.*",
     "items": [
       {
         "q": "What is a typical project investment?",
@@ -400,29 +409,25 @@
   "footer": {
     "nav": [
       {
-        "label": "Design & Development",
-        "href": "/design-development"
-      },
-      { "label": "App Development", "href": "/app-development" },
-      {
-        "label": "Digital Marketing",
-        "href": "/digital-marketing-services",
-            "feature": "digitalMarketing"
-      },
-      { "label": "Automation Services", "href": "/automation-services" },
-      {
-        "label": "Work",
-        "href": "/latest-work"
+        "title": "Services",
+        "links": [
+          { "label": "Web Design & Development", "href": "/design-development" },
+          { "label": "App Development", "href": "/app-development" },
+          { "label": "Digital Marketing", "href": "/digital-marketing-services", "feature": "digitalMarketing" },
+          { "label": "Automation Services", "href": "/automation-services" },
+          { "label": "Data Analytics", "href": "/data-analytics" }
+        ]
       },
       {
-        "label": "About",
-        "href": "/about"
-      },
-      {
-        "label": "Insights",
-        "href": "/blog"
+        "title": "Studio",
+        "links": [
+          { "label": "Our work", "href": "/latest-work" },
+          { "label": "About us", "href": "/about" },
+          { "label": "Contact", "href": "/contact" }
+        ]
       }
     ],
+    "contactLabel": "Get in touch",
     "phone": {
       "label": "+91 91423 12801",
       "href": "tel:+919142312801"
@@ -435,15 +440,20 @@
       "href": "https://www.instagram.com/stackverse_studio/",
       "target": "_blank",
       "icon": "icons/insta-icon.png",
-      "alt": "insta icon"
+      "alt": "Stackverse Studio on Instagram"
     },
-    "headline": "Bring us the ambition.",
-    "description": "We’ll make sure your website lives up to it.",
+    "headline": "What are you *working on?*",
+    "description": "Send us a few lines about your idea, along with a rough budget and timeline.",
     "cta": {
-      "label": "Book a Discovery Call",
+      "label": "Share project details",
       "href": "/contact"
     },
-    "copyright": "© 2026 Stackverse Studio. All Rights Reserved.",
+    "contactPage": {
+      "headline": "Prefer to email us?",
+      "description": "Send us your notes, a project brief or a link to your current site.",
+      "ctaLabel": "Email the studio"
+    },
+    "copyright": "© 2026 Stackverse Studio. All rights reserved.",
     "logo": {
       "href": "/",
       "alt": "Stackverse Studio",

@@ -1,0 +1,608 @@
+/* /design-development, 3rd section: 360° 3D rotating tech stack orbit + interactive 3D bento grid.
+   Supports both Light and Night modes seamlessly via CSS variables. */
+
+.dd-tech-stack {
+  --ts-bg: #080511;
+  --ts-bg-grad:
+    radial-gradient(52% 58% at 74% 38%, rgba(124, 38, 255, 0.24), transparent 70%),
+    radial-gradient(46% 52% at 22% 72%, rgba(56, 118, 255, 0.14), transparent 72%),
+    radial-gradient(38% 42% at 50% 10%, rgba(196, 112, 255, 0.12), transparent 68%),
+    #080511;
+  --ts-ink: #fcfbff;
+  --ts-muted: #b4acc8;
+  --ts-accent: #bc87ff;
+  --ts-accent-2: #7000fc;
+  --ts-grid-line: rgba(188, 135, 255, 0.08);
+  --ts-card-bg: linear-gradient(145deg, rgba(26, 18, 44, 0.78), rgba(14, 10, 26, 0.88));
+  --ts-card-border: rgba(212, 192, 255, 0.14);
+  --ts-card-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ts-orb-bg: rgba(24, 16, 42, 0.88);
+  --ts-orb-border: rgba(212, 192, 255, 0.28);
+  --ts-orb-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.72), 0 0 22px -6px color-mix(in srgb, var(--brand) 48%, transparent);
+  --ts-ring: rgba(188, 135, 255, 0.26);
+  --ts-core-bg: radial-gradient(circle at 35% 30%, #9b4dff, #4a0fc2 60%, #1c074a 100%);
+  --ts-pill-bg: rgba(255, 255, 255, 0.055);
+  --ts-pill-border: rgba(212, 192, 255, 0.18);
+  --ts-pill-active-bg: #f4eeff;
+  --ts-pill-active-ink: #120822;
+  --ts-spotlight: rgba(188, 135, 255, 0.2);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(84px, 8.5vw, 140px) max(4.8vw, (100vw - 1440px) / 2);
+  background: var(--ts-bg-grad);
+  color: var(--ts-ink);
+  font-family: var(--studio-font, "Studio Sans", sans-serif);
+  transition: background-color .42s, color .42s;
+}
+
+:root[data-studio-theme="light"] .dd-tech-stack {
+  --ts-bg: #f6f2ff;
+  --ts-bg-grad:
+    radial-gradient(54% 60% at 74% 38%, rgba(148, 86, 255, 0.24), transparent 72%),
+    radial-gradient(44% 52% at 22% 72%, rgba(92, 142, 255, 0.16), transparent 72%),
+    radial-gradient(40% 44% at 50% 6%, rgba(216, 152, 255, 0.2), transparent 68%),
+    #f6f2ff;
+  --ts-ink: #120c22;
+  --ts-muted: #504664;
+  --ts-accent: #6c0df8;
+  --ts-accent-2: #8c2bf6;
+  --ts-grid-line: rgba(108, 13, 248, 0.075);
+  --ts-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(244, 238, 255, 0.9));
+  --ts-card-border: rgba(78, 36, 164, 0.14);
+  --ts-card-shadow: 0 20px 44px -22px rgba(48, 16, 112, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --ts-orb-bg: rgba(255, 255, 255, 0.96);
+  --ts-orb-border: rgba(108, 13, 248, 0.2);
+  --ts-orb-shadow: 0 14px 30px -12px rgba(44, 16, 98, 0.28), 0 0 20px -8px color-mix(in srgb, var(--brand) 38%, transparent);
+  --ts-ring: rgba(108, 13, 248, 0.24);
+  --ts-core-bg: radial-gradient(circle at 35% 30%, #9b4dff, #6d10fc 62%, #3a0099 100%);
+  --ts-pill-bg: rgba(108, 13, 248, 0.06);
+  --ts-pill-border: rgba(108, 13, 248, 0.18);
+  --ts-pill-active-bg: #140c28;
+  --ts-pill-active-ink: #ffffff;
+  --ts-spotlight: rgba(108, 13, 248, 0.14);
+}
+
+/* Subtle animated perspective dot/grid backdrop */
+.ts-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--ts-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ts-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 44%, #000 18%, transparent 88%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 44%, #000 18%, transparent 88%);
+}
+
+.ts-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* ---------- Top Editorial + 360° 3D Orbit Split ---------- */
+.ts-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  margin-bottom: clamp(52px, 6vw, 88px);
+}
+
+.ts-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--ts-pill-border);
+  background: var(--ts-pill-bg);
+  font-size: 11.5px;
+  font-weight: 660;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ts-accent);
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.ts-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 20%, transparent);
+  animation: tsPulseDot 2.4s ease-in-out infinite;
+}
+
+.dd-tech-stack .ts-headline {
+  margin: 0;
+  font-size: clamp(38px, 4.7vw, 76px);
+  font-weight: 695;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  color: var(--ts-ink);
+}
+
+.ts-headline span {
+  display: block;
+  overflow: hidden;
+  padding-block: .05em;
+  margin-block: -.05em;
+  padding-inline: .02em .12em;
+  margin-inline: -.02em -.12em;
+}
+
+.ts-headline em {
+  font-family: "DD Serif", "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15em;
+  color: var(--ts-accent);
+  letter-spacing: -0.03em;
+}
+
+.ts-lead {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  max-width: 30em;
+  font-size: clamp(15.5px, 1.24vw, 20px);
+  font-weight: 450;
+  line-height: 1.56;
+  color: var(--ts-muted);
+}
+
+/* Live interactive readout card under hero copy */
+.ts-readout {
+  margin-top: clamp(22px, 2.6vw, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--ts-card-border);
+  background: var(--ts-card-bg);
+  box-shadow: var(--ts-card-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  min-width: min(100%, 340px);
+  transition: transform .3s var(--studio-ease), border-color .3s ease;
+}
+
+.ts-readout-badge {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ts-accent-2), var(--ts-accent));
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--ts-accent-2) 65%, transparent);
+}
+
+.ts-readout strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 680;
+  color: var(--ts-ink);
+  letter-spacing: -0.02em;
+}
+
+.ts-readout small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ts-muted);
+}
+
+/* ---------- 360° 3D Rotating Orbital Gyroscope ---------- */
+.ts-orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.ts-orbit-glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ts-accent) 34%, transparent), transparent 72%);
+  pointer-events: none;
+  animation: tsGlowPulse 5.2s ease-in-out infinite;
+}
+
+.ts-core {
+  position: relative;
+  z-index: 6;
+  width: clamp(86px, 8.5vw, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--ts-core-bg);
+  color: #fff;
+  box-shadow:
+    0 20px 44px -10px color-mix(in srgb, var(--ts-accent-2) 72%, transparent),
+    inset 0 2px 12px rgba(255, 255, 255, 0.38);
+  animation: tsCoreFloat 5.6s ease-in-out infinite;
+}
+
+.ts-core strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 760;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.ts-core span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: .86;
+}
+
+/* Concentric 3D tilted rings spinning 360° continuously */
+.ts-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--ts-ring);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ts-ring--1 {
+  width: 58%;
+  height: 58%;
+  animation: tsSpin360A 22s linear infinite;
+}
+.ts-ring--2 {
+  width: 82%;
+  height: 82%;
+  border-style: dashed;
+  animation: tsSpin360B 30s linear infinite;
+}
+.ts-ring--3 {
+  width: 100%;
+  height: 100%;
+  animation: tsSpin360C 38s linear infinite;
+}
+
+.ts-orbit-stage:hover .ts-ring {
+  animation-play-state: paused;
+}
+
+.ts-orb-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(var(--r));
+}
+
+.ts-orb {
+  --size: clamp(44px, 4.2vw, 56px);
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 16px;
+  border: 1px solid var(--ts-orb-border);
+  background: var(--ts-orb-bg);
+  box-shadow: var(--ts-orb-shadow);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .3s var(--studio-ease), border-color .28s ease, box-shadow .28s ease;
+  animation: tsKeepUpright 22s linear infinite reverse;
+}
+
+.ts-ring--2 .ts-orb { animation-duration: 30s; animation-direction: normal; }
+.ts-ring--3 .ts-orb { animation-duration: 38s; }
+.ts-orbit-stage:hover .ts-orb { animation-play-state: paused; }
+
+.ts-orb svg {
+  width: 54%;
+  height: 54%;
+  fill: var(--brand, var(--ts-accent));
+  display: block;
+}
+
+.ts-orb:is(:hover, :focus-visible) {
+  scale: 1.24;
+  border-color: var(--brand, var(--ts-accent));
+  box-shadow:
+    0 18px 36px -10px rgba(0, 0, 0, 0.55),
+    0 0 28px -2px color-mix(in srgb, var(--brand) 70%, transparent);
+  z-index: 20;
+}
+
+/* ---------- Category Filter Bar ---------- */
+.ts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(24px, 2.8vw, 38px);
+}
+
+.ts-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ts-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ts-pill-border);
+  background: var(--ts-pill-bg);
+  color: var(--ts-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: background-color .26s var(--studio-ease), color .26s ease, border-color .26s ease, transform .18s ease;
+}
+
+.ts-tab:hover {
+  color: var(--ts-ink);
+  border-color: var(--ts-accent);
+}
+
+.ts-tab[aria-pressed="true"] {
+  background: var(--ts-pill-active-bg);
+  color: var(--ts-pill-active-ink);
+  border-color: transparent;
+}
+
+.ts-tab:active { transform: scale(.96); }
+
+.ts-count {
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--ts-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3D Tilt Spotlight Bento Grid ---------- */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 18px);
+  perspective: 1200px;
+}
+
+.ts-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(16px, 1.45vw, 22px);
+  border-radius: 18px;
+  border: 1px solid var(--ts-card-border);
+  background: var(--ts-card-bg);
+  box-shadow: var(--ts-card-shadow);
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform .28s var(--studio-ease),
+    border-color .28s ease,
+    box-shadow .32s ease,
+    opacity .28s ease;
+  will-change: transform;
+}
+
+.ts-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand, var(--ts-accent)) 22%, transparent), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease;
+}
+
+.ts-card:hover {
+  border-color: color-mix(in srgb, var(--brand, var(--ts-accent)) 52%, transparent);
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.42),
+    0 0 28px -10px color-mix(in srgb, var(--brand, var(--ts-accent)) 45%, transparent);
+}
+
+.ts-card:hover::before { opacity: 1; }
+
+.ts-card.is-hidden {
+  display: none;
+}
+
+.ts-icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--brand, var(--ts-accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand, var(--ts-accent)) 28%, transparent);
+  transition: transform .36s var(--studio-ease), background-color .3s ease, box-shadow .3s ease;
+}
+
+.ts-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--brand, var(--ts-accent));
+  display: block;
+}
+
+.ts-card:hover .ts-icon {
+  transform: translateZ(18px) scale(1.08) rotate(-4deg);
+  background: color-mix(in srgb, var(--brand, var(--ts-accent)) 22%, transparent);
+  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--brand, var(--ts-accent)) 60%, transparent);
+}
+
+.ts-meta {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.ts-meta h3 {
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17.5px);
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  color: var(--ts-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-meta p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 460;
+  color: var(--ts-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Marquee ribbon strip at bottom of section ---------- */
+.ts-marquee {
+  margin-top: clamp(44px, 5vw, 72px);
+  border-block: 1px solid var(--ts-card-border);
+  padding-block: 16px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ts-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: tsMarquee 28s linear infinite;
+}
+
+.ts-marquee:hover .ts-marquee-track { animation-play-state: paused; }
+
+.ts-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+  white-space: nowrap;
+}
+
+.ts-marquee-track span::after {
+  content: "✦";
+  margin-left: 26px;
+  color: var(--ts-accent);
+  opacity: .7;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes tsSpin360A {
+  from { transform: rotateX(58deg) rotateY(-12deg) rotateZ(0deg); }
+  to   { transform: rotateX(58deg) rotateY(-12deg) rotateZ(360deg); }
+}
+@keyframes tsSpin360B {
+  from { transform: rotateX(66deg) rotateY(22deg) rotateZ(360deg); }
+  to   { transform: rotateX(66deg) rotateY(22deg) rotateZ(0deg); }
+}
+@keyframes tsSpin360C {
+  from { transform: rotateX(48deg) rotateY(-28deg) rotateZ(0deg); }
+  to   { transform: rotateX(48deg) rotateY(-28deg) rotateZ(360deg); }
+}
+@keyframes tsKeepUpright {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes tsCoreFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+@keyframes tsGlowPulse {
+  0%, 100% { transform: scale(.94); opacity: .78; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+@keyframes tsPulseDot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
+@keyframes tsMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .ts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .ts-top {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    text-align: center;
+  }
+  .ts-lead { margin-inline: auto; }
+  .ts-readout { margin-inline: auto; text-align: left; }
+  .ts-orbit-stage { max-width: 390px; }
+  .ts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .dd-tech-stack { padding: 68px 18px; }
+  .ts-orbit-stage { max-width: 300px; }
+  .ts-orb { --size: 38px; border-radius: 12px; }
+  .ts-grid { gap: 10px; }
+  .ts-card { padding: 13px 12px; gap: 10px; border-radius: 14px; }
+  .ts-icon { width: 38px; height: 38px; border-radius: 11px; }
+  .ts-icon svg { width: 19px; height: 19px; }
+  .ts-meta h3 { font-size: 13.5px; }
+  .ts-meta p { font-size: 11px; }
+  .ts-filters { justify-content: center; }
+  .ts-tabs { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-tech-stack *, .dd-tech-stack *::before, .dd-tech-stack *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

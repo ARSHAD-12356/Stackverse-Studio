@@ -1,7 +1,7 @@
 // /design-development, section 1: "Everything required to build the right website."
 // (DD-ANIMATIONS.md, section 2.)
 // a) rows slide in from x:-40 once the list reaches 75% of the viewport;
-// b) a white `difference` band follows the row whose centre is nearest the viewport centre.
+// b) a violet highlight follows the row whose centre is nearest the viewport centre.
 import { gsap, prefersReducedMotion } from '../gsap-setup.js';
 import { registerRefreshHook } from '../lenis-setup.js';
 
@@ -9,7 +9,7 @@ export function initServicesList({ refreshPriority = 0 } = {}) {
   const wrapper = document.querySelector('.right-website-list-wrapper');
   if (!wrapper) return;
   const items = [...wrapper.querySelectorAll('.single-website-build-content')];
-  const band = wrapper.querySelector('.moving-building-bg');
+  const layers = wrapper.querySelectorAll('.moving-building-bg');
 
   // a) Entrance
   if (!prefersReducedMotion) {
@@ -21,7 +21,7 @@ export function initServicesList({ refreshPriority = 0 } = {}) {
       });
   }
 
-  if (!band || !items.length) return;
+  if (!layers.length || !items.length) return;
 
   // b) Highlight band
   let boxes = [];
@@ -31,8 +31,8 @@ export function initServicesList({ refreshPriority = 0 } = {}) {
   const moveTo = (i, instant) => {
     active = i;
     const { top, height } = boxes[i];
-    if (instant) gsap.set(band, { y: top, height });
-    else gsap.to(band, { y: top, height, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
+    if (instant) gsap.set(layers, { y: top, height });
+    else gsap.to(layers, { y: top, height, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
   };
 
   const nearest = () => {

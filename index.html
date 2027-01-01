@@ -37,17 +37,28 @@
 <body class="home absolute-header">
   <script>
     const root = document.documentElement;
-    root.dataset.loading = 'pending';
+    let skipLoader = false;
+    try {
+      if (sessionStorage.getItem('studio-skip-loader') === '1') {
+        sessionStorage.removeItem('studio-skip-loader');
+        skipLoader = true;
+      }
+    } catch { }
+    if (!skipLoader) {
+      root.dataset.loading = 'pending';
+    }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.setAttribute('data-hero-pending', '');
     }
     // Keep the static page accessible even if the entry module fails to load.
-    setTimeout(() => {
-      if (root.dataset.loading !== 'pending') return;
-      root.removeAttribute('data-loading');
-      root.removeAttribute('data-hero-pending');
-      document.querySelector('.ta-loader')?.remove();
-    }, 7000);
+    if (!skipLoader) {
+      setTimeout(() => {
+        if (root.dataset.loading !== 'pending') return;
+        root.removeAttribute('data-loading');
+        root.removeAttribute('data-hero-pending');
+        document.querySelector('.ta-loader')?.remove();
+      }, 7000);
+    }
     try {
       const theme = localStorage.getItem('studio-theme');
       if (theme === 'dark' || theme === 'light') document.documentElement.dataset.studioTheme = theme;
@@ -135,6 +146,7 @@
       </a>
       <nav class="studio-nav" aria-label="Main">
         <span class="studio-nav-pill" aria-hidden="true"></span>
+        <a class="studio-link" href="/">Home</a>
         <div class="studio-services">
           <button class="studio-link" type="button" aria-expanded="false" aria-controls="services-links">Services<svg
               class="studio-chevron" viewBox="0 0 16 16" aria-hidden="true">
@@ -176,6 +188,22 @@
                   <span class="studio-drop-desc">Android or iOS</span>
                 </span>
               </a>
+              <a class="studio-drop-item" href="/data-analytics">
+                <span class="studio-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 4v16h18M8 15v-4m5 4V5m5 10V8" />
+                  </svg>
+                </span>
+                <span class="studio-drop-copy">
+                  <span class="studio-drop-head">
+                    <span class="studio-drop-title">Data Analytics</span>
+                    <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                  <span class="studio-drop-desc">SQL, Python &amp; Power BI dashboards</span>
+                </span>
+              </a>
               <a class="studio-drop-item" href="<!--if:digitalMarketing-->/digital-marketing-services<!--else-->/contact<!--endif-->">
                 <span class="studio-drop-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
@@ -185,9 +213,7 @@
                 <span class="studio-drop-copy">
                   <span class="studio-drop-head">
                     <span class="studio-drop-title">Digital Marketing</span>
-                    <!--if:digitalMarketing--><!--else-->
                     <span class="studio-drop-badge">Coming Soon</span>
-                    <!--endif-->
                     <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M7 17 17 7M8 7h9v9" />
                     </svg>
@@ -205,6 +231,7 @@
                 <span class="studio-drop-copy">
                   <span class="studio-drop-head">
                     <span class="studio-drop-title">Automation Services</span>
+                    <span class="studio-drop-badge">Coming Soon</span>
                     <svg class="studio-drop-arrow" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M7 17 17 7M8 7h9v9" />
                     </svg>
@@ -221,7 +248,7 @@
                 </svg>
               </a>
               <div class="studio-drop-foot-right">
-                <span class="studio-drop-count">4 Services</span>
+                <span class="studio-drop-count">5 Services</span>
                 <a class="studio-drop-foot-link" href="/contact">
                   <span>Book a call</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -262,40 +289,53 @@
         <div class="m-site-menu__content">
           <ul class="m-site-menu__list">
             <li class="m-site-menu__item" style="--i:0">
-              <a class="m-site-menu__link" href="/design-development">Design & Development</a>
+              <a class="m-site-menu__link" href="/">Home</a>
             </li>
-            <li class="m-site-menu__item" style="--i:1">
-              <a class="m-site-menu__link" href="/app-development">App Development</a>
+            <li class="m-site-menu__item m-site-menu__item--group" style="--i:1">
+              <button class="m-site-menu__link m-site-menu__trigger" type="button" aria-expanded="false" aria-controls="mobile-services-list">
+                <span>Services</span>
+                <svg class="m-site-menu__chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 6.25 8 10.25l4-4" />
+                </svg>
+              </button>
+              <div class="m-site-menu__subwrap" id="mobile-services-list" aria-hidden="true">
+                <ul class="m-site-menu__sub">
+                  <li><a href="/design-development">Website Design &amp; Development</a></li>
+                  <li><a href="/app-development">App Development</a></li>
+                  <li><a href="/data-analytics">Data Analytics</a></li>
+                  <!--if:digitalMarketing-->
+                  <li><a href="/digital-marketing-services">Digital Marketing <span class="studio-drop-badge">Coming Soon</span></a></li>
+                  <!--endif-->
+                  <li><a href="/automation-services">Automation Services <span class="studio-drop-badge">Coming Soon</span></a></li>
+                </ul>
+              </div>
             </li>
-            <!--if:digitalMarketing-->
             <li class="m-site-menu__item" style="--i:2">
-              <a class="m-site-menu__link" href="/digital-marketing-services">Digital Marketing</a>
-            </li>
-            <!--endif-->
-            <li class="m-site-menu__item" style="--i:3">
-              <a class="m-site-menu__link" href="/automation-services">Automation Services</a>
-            </li>
-            <li class="m-site-menu__item" style="--i:4">
               <a class="m-site-menu__link" href="/latest-work">Work</a>
             </li>
-            <li class="m-site-menu__item" style="--i:5">
+            <li class="m-site-menu__item" style="--i:3">
               <a class="m-site-menu__link" href="/about">About</a>
-            </li>
-            <li class="m-site-menu__item" style="--i:6">
-              <a class="m-site-menu__link" href="/contact">Contact</a>
             </li>
           </ul>
           <div class="m-site-menu__foot">
-            <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s"
-              href="mailto:hello@stackversestudio.com">hello@stackversestudio.com</a>
-            <a class="m-site-menu__social m-site-menu__fade" style="--d:.58s"
-              href="https://www.instagram.com/stackverse_studio/" aria-label="Instagram">
-              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                <path
-                  d="M24 0C28.4183 0 32 3.58172 32 8V24C32 28.4183 28.4183 32 24 32H8C3.58172 32 0 28.4183 0 24V8C0 3.58172 3.58172 0 8 0H24ZM16.5 9.5C12.9101 9.5 10 12.4101 10 16C10 19.5899 12.9101 22.5 16.5 22.5C20.0899 22.5 23 19.5899 23 16C23 12.4101 20.0899 9.5 16.5 9.5ZM25.5 5.5C24.6716 5.5 24 6.17157 24 7C24 7.82843 24.6716 8.5 25.5 8.5C26.3284 8.5 27 7.82843 27 7C27 6.17157 26.3284 5.5 25.5 5.5Z"
-                  fill="currentColor" />
+            <a class="m-site-menu__cta studio-pill m-site-menu__fade" style="--d:.44s" href="/contact">
+              <span>Contact</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
               </svg>
             </a>
+            <div class="m-site-menu__meta">
+              <a class="m-site-menu__email m-site-menu__fade" style="--d:.5s"
+                href="mailto:hello@stackversestudio.com">hello@stackversestudio.com</a>
+              <a class="m-site-menu__social m-site-menu__fade" style="--d:.58s"
+                href="https://www.instagram.com/stackverse_studio/" aria-label="Instagram">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path
+                    d="M24 0C28.4183 0 32 3.58172 32 8V24C32 28.4183 28.4183 32 24 32H8C3.58172 32 0 28.4183 0 24V8C0 3.58172 3.58172 0 8 0H24ZM16.5 9.5C12.9101 9.5 10 12.4101 10 16C10 19.5899 12.9101 22.5 16.5 22.5C20.0899 22.5 23 19.5899 23 16C23 12.4101 20.0899 9.5 16.5 9.5ZM25.5 5.5C24.6716 5.5 24 6.17157 24 7C24 7.82843 24.6716 8.5 25.5 8.5C26.3284 8.5 27 7.82843 27 7C27 6.17157 26.3284 5.5 25.5 5.5Z"
+                    fill="currentColor" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </nav>

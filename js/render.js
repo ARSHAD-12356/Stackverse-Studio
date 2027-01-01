@@ -1,7 +1,6 @@
 // Sections below the static hero and the shared footer.
 import content from '../content.json';
 import { features } from '../site-features.js';
-import { arrowIcon, checkIcon, glyphs, illustrations, ribbonArt } from './services-art.js';
 
 // Vite can serve the original URLs directly in dev. Only the production build
 // needs the fingerprint map, which imports hundreds of individual asset modules.
@@ -28,7 +27,7 @@ const sectionBtn = ({ label, href }) => `
     </a>
   </div>`;
 
-const richQuote = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const withEmphasis = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
 // Share the device frames across projects. Only the surfaces inside them change.
 function showcase(projects) {
@@ -48,12 +47,14 @@ function showcase(projects) {
       editLabel: s.edit?.label ?? 'Collection Edit',
     };
   });
-  const image = (src, fit) =>
-    `<img src="${asset(src)}" alt="" loading="lazy" decoding="async"${fit === 'contain' ? ' class="cs-fit"' : fit === 'bottom' ? ' class="cs-bottom"' : ''}>`;
+  // Start the device screenshots behind the loader, with later projects at
+  // lower priority. Keep the decorative thumbnails lazy.
+  const image = (src, fit, priority) =>
+    `<img src="${asset(src)}" alt="" ${priority ? `fetchpriority="${priority}"` : 'loading="lazy"'} decoding="async"${fit === 'contain' ? ' class="cs-fit"' : fit === 'bottom' ? ' class="cs-bottom"' : ''}>`;
   const layers = render => data.map((s, i) =>
     `<span class="cs-layer" data-layer="${i}">${render(s)}</span>`).join('');
   const screens = key => data.map((s, i) =>
-    `<div class="cs-screen" data-layer="${i}">${image(s[key], key === 'browser' && s.fit)}</div>`).join('');
+    `<div class="cs-screen" data-layer="${i}">${image(s[key], key === 'browser' && s.fit, i === 0 ? 'auto' : 'low')}</div>`).join('');
 
   return `
         <div class="cs-stage" aria-hidden="true">
@@ -138,7 +139,7 @@ function carousel() {
               </div>
               <div class="cs-title-mask"><h2 class="cs-title${p.title.length > 14 ? ' cs-title--long' : ''}">${esc(p.title)}</h2></div>
               <p class="cs-intro">${esc(p.intro)}</p>
-              <p class="cs-quote">${richQuote(p.quote)}</p>
+              <p class="cs-quote">${withEmphasis(p.quote)}</p>
               <a class="cs-cta" href="${esc(p.link.href)}" target="_blank" rel="noopener">
                 <span>${esc(p.link.label)}</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -152,50 +153,81 @@ function carousel() {
   return `
   <section class="carousle-3d-outer" id="projects" aria-label="Featured case studies">
     <div class="carousle-3d">
-      <div class="cs-bg" aria-hidden="true"><div class="cs-grid"></div></div>
-      <div class="cs-container">
-        <div class="cs-copy">
-          <div class="cs-stack">${slides}
+      <div class="cs-surface">
+        <div class="cs-shade" aria-hidden="true"></div>
+        <div class="cs-bg" aria-hidden="true"><div class="cs-grid"></div></div>
+        <div class="cs-container">
+          <div class="cs-copy">
+            <div class="cs-stack">${slides}
+            </div>
+            <div class="cs-pager" role="tablist" aria-label="Choose a project">
+              ${projects.map((p, i) => `
+                <button type="button" id="case-tab-${i}" class="cs-dot${i === 0 ? ' is-active' : ''}"
+                  role="tab" aria-controls="case-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"
+                  aria-label="${esc(p.title)}">${String(i + 1).padStart(2, '0')}</button>`).join('')}
+              <span class="cs-track" aria-hidden="true"><i></i></span>
+            </div>
           </div>
-          <div class="cs-pager" role="tablist" aria-label="Choose a project">
-            ${projects.map((p, i) => `
-              <button type="button" id="case-tab-${i}" class="cs-dot${i === 0 ? ' is-active' : ''}"
-                role="tab" aria-controls="case-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"
-                aria-label="${esc(p.title)}">${String(i + 1).padStart(2, '0')}</button>`).join('')}
-            <span class="cs-track" aria-hidden="true"><i></i></span>
-          </div>
+          ${showcase(projects)}
         </div>
-        ${showcase(projects)}
       </div>
     </div>
   </section>`;
 }
 
-// One Services card; "icon" and "art" are keys into services-art.js. A card with "labelWhenOff"
-// stays visible while its feature is off: it shows that label and drops the link to the hidden page.
-const isOff = (c) => Boolean(c.feature) && !features[c.feature];
-const serviceCard = (c) => `
-              <article class="svc-card svc-card--${c.art}">
-                <div class="svc-card__tilt">
-                  <div class="svc-glass"></div>
-                  <div class="svc-icon">${glyphs[c.icon]}</div>${isOff(c) ? `
-                  <p class="svc-soon">${esc(c.labelWhenOff)}</p>` : ''}
-                  <div class="svc-body">
-                    <h3 class="svc-title">${withBreaks(c.title)}</h3>
-                    <ul class="svc-list">
-                      ${c.items.map((li) => `<li>${checkIcon}<span>${esc(li)}</span></li>`).join('\n                      ')}
-                    </ul>
-                    ${isOff(c) ? '' : `<a class="svc-cta" href="${esc(c.link.href)}" aria-label="${esc(c.link.label)}: ${esc(c.title.replace('<br>', ''))}">
-                      <span>${esc(c.link.label)}</span><span class="svc-cta__btn">${arrowIcon}</span>
-                    </a>`}
-                  </div>
-                  ${illustrations[c.art]()}
-                </div>
-              </article>`;
+const northEast = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+
+function serviceColumn(service, index) {
+  const title = service.title.replace('<br>', '');
+  const control = service.status
+    ? `<span class="svc-status">${esc(service.status)}</span>`
+    : `<a class="svc-open" href="${esc(service.href)}" aria-label="${esc(title)}${service.href === '/contact' ? ' enquiry' : ''}">${northEast}</a>`;
+  return `<article class="svc-column">
+    <i class="svc-divider" aria-hidden="true"></i>
+    <div class="svc-cap">
+      <span aria-hidden="true" class="svc-num">${String(index + 1).padStart(2, '0')}</span>
+      ${control}
+    </div>
+    <div class="svc-art" data-sculpture="${service.sculpture}" aria-hidden="true"></div>
+    <div class="svc-caption">
+      <h3>${withBreaks(service.title)}</h3>
+      <ul>${service.items.map(line => `<li>${esc(line)}</li>`).join('')}</ul>
+    </div>
+  </article>`;
+}
+
+function services() {
+  const s = content.services;
+  const [first, second] = s.headlineBefore.split('<br>');
+  const words = str => str.trim().split(' ').map(word => `<span class="svc-cut"><span class="svc-word">${esc(word)}</span></span>`).join(' ');
+  return `
+  <section class="services-section-outer" id="services" aria-labelledby="services-title">
+    <div class="services-section svc">
+      <div class="svc-light" aria-hidden="true"></div>
+      <div class="svc-spot" aria-hidden="true"></div>
+      <div class="svc-head">
+        <div>
+          <p class="svc-label" aria-label="${esc(s.label)}">${[...s.label].map(c => `<span aria-hidden="true">${esc(c)}</span>`).join('')}<i></i></p>
+          <h2 id="services-title" class="svc-headline">
+            <span class="svc-line">${words(first)}</span>
+            <span class="svc-line">${words(second)} <span class="svc-cut"><em>${esc(s.headlineAccent)}</em></span> ${words(s.headlineAfter)}</span>
+          </h2>
+        </div>
+        <div class="svc-action"><a href="${esc(s.cta.href)}">${esc(s.cta.label)}<span>${northEast}</span></a></div>
+      </div>
+      <div class="svc-gallery">
+        <i class="svc-rule svc-top" aria-hidden="true"></i>
+        ${s.columns.map(serviceColumn).join('')}
+        <div class="svc-canvas" aria-hidden="true"></div>
+        <i class="svc-rule svc-bottom" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>`;
+}
 
 function combined() {
-  const s = content.services;
   const m = content.movingImages;
+  const headline = esc(m.middleText.headline).replace(/\S+$/, '<span>$&</span>');
   const col = (items, cls) => `
           <div class="${cls} moving-col">
             ${items.map((it) => `<div class="moving-img${it.cls ? ' ' + it.cls : ''}"><img src="${asset(it.src)}" alt="" ${it.lazy ? 'loading="lazy"' : 'decoding="async"'}>${it.overlay ? '<div class="img-dark-overlay"></div>' : ''}</div>`).join('\n            ')}
@@ -203,26 +235,10 @@ function combined() {
 
   return `
   <section class="combind-scroll-animation relative">
-    <div class="services-section-outer">
-      <div class="services-section">
-        <div class="svc">
-          ${ribbonArt()}
-          <div class="svc-inner">
-            <div class="svc-head">
-              <p class="svc-label">${esc(s.label)}</p>
-              <h2 class="svc-headline">${withBreaks(s.headlineBefore)}<span class="charismatic-effect">${esc(s.headlineAccent)}</span>${esc(s.headlineAfter)}</h2>
-            </div>
-            <div class="svc-cards">${s.columns.filter((c) => !isOff(c) || c.labelWhenOff).map(serviceCard).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="scroll-card-moving" id="stickyGrid">
       <div class="scroll-img-animation relative">
         <div class="img-scroll-middle-text">
-          <h2 class="tl-section-headline-one">${esc(m.middleText.headline)}</h2>
+          <h2 class="tl-section-headline-one">${headline}</h2>
           <p class="tl-banner-description">${esc(m.middleText.description)}</p>
         </div>
         <div class="scroll-images-wrapper">${col(m.columns.left, 'tl-scroll-img-left')}${col(m.columns.middle, 'tl-scroll-img-middle')}${col(m.columns.right, 'tl-scroll-img-right')}
@@ -254,7 +270,7 @@ function goodFit() {
   <section class="good-fit-cards">
     <div class="tl-base-container">
       <div class="tl-scroll-card-animation">
-        <h2 class="tl-section-headline-one">${esc(g.headline)}</h2>
+        <h2 class="tl-section-headline-one">${withEmphasis(g.headline)}</h2>
         <div class="tl-scroll-card-inner">
           ${g.cards.map((c) => `
           <div class="tl-single-scroll-card">
@@ -273,7 +289,7 @@ function faq() {
   <section class="tl-home-faq-ask">
     <div class="tl-base-container">
       <div class="tl-faq-wrapper">
-        <h2 class="tl-section-headline-two">${esc(f.headline)}</h2>
+        <h2 class="tl-section-headline-two">${withEmphasis(f.headline)}</h2>
         <div class="faq-content-inner">
           ${f.items.map((it, i) => `
           <div class="tl-single-faq">
@@ -293,6 +309,9 @@ function faq() {
 
 export function footer() {
   const f = content.footer;
+  const onContact = document.body.classList.contains('contact');
+  const message = onContact ? f.contactPage : f;
+  const cta = onContact ? { label: message.ctaLabel, href: f.email.href } : f.cta;
   const insta = `
             <div class="tl-single-footer-social">
               <a href="${esc(f.instagram.href)}" target="_blank" rel="noopener">
@@ -306,13 +325,16 @@ export function footer() {
     <div class="tl-footer-wrapper relative">
       <div class="tl-footer-top">
         <div class="tl-footer-top-left">
-          <nav class="site-footer-nav">
+          ${f.nav.map((group) => `
+          <nav class="site-footer-nav" aria-label="${esc(group.title)}">
+            <p class="tl-footer-label">${esc(group.title)}</p>
             <ul>
-              ${enabled(f.nav).map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('\n              ')}
+              ${enabled(group.links).map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('\n              ')}
             </ul>
-          </nav>
+          </nav>`).join('')}
         </div>
         <div class="tl-footer-top-right">
+          <p class="tl-footer-label">${esc(f.contactLabel)}</p>
           <div class="footer-contact-info">
             <a href="${esc(f.phone.href)}">${esc(f.phone.label)}</a>
             <a href="${esc(f.email.href)}">${esc(f.email.label)}</a>
@@ -322,9 +344,9 @@ export function footer() {
         </div>
       </div>
       <div class="tl-footer-middle">
-        <h2 class="tl-section-headline-two">${esc(f.headline)}</h2>
-        <p class="tl-banner-description">${esc(f.description)}</p>
-        ${sectionBtn(f.cta)}
+        <h2 class="tl-section-headline-two">${withEmphasis(message.headline)}</h2>
+        <p class="tl-banner-description">${esc(message.description)}</p>
+        ${sectionBtn(cta)}
       </div>
       <div class="tl-footer-bottom">
         <div class="tl-footer-bottom-left">
@@ -345,5 +367,5 @@ export function footer() {
 }
 
 export function renderSections(target = document.getElementById('page-sections')) {
-  target.innerHTML = [carousel(), combined(), goodFit(), faq(), footer()].join('\n');
+  target.innerHTML = [carousel(), services(), combined(), goodFit(), faq(), footer()].join('\n');
 }

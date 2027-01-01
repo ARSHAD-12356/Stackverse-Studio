@@ -22,3 +22,7 @@ if (document.querySelector('.tl-3d-dd-hero-content')) {
 
 const ribbon =document.querySelector('[data-ribbon]');
 if (ribbon) import('./ribbon.js').then(({ initRibbon }) => initRibbon(ribbon));
+
+if (document.querySelector('.dd-tech-stack')) {
+  import('./dd/tech-stack.js').then(({ initTechStack }) => initTechStack());
+}

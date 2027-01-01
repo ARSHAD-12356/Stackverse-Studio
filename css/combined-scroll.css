@@ -4,39 +4,6 @@
  * merged here to the values the cascade actually resolves to.
  */
 
-/* ---------- Services ---------- */
-.services-section-outer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 20;
-  background-color: var(--color-white);
-  will-change: transform;
-  transition: none !important; /* GSAP scrubs this */
-}
-
-.services-section {
-  position: relative;
-  z-index: 20;
-  min-height: 100vh;
-  padding-top: 8.75rem;
-  padding-bottom: 6.25rem;
-  color: var(--color-black);
-  background-color: var(--color-white);
-  transition: .8s ease-in-out;
-  overflow-x: hidden;
-}
-
-.services-section.off-white-bg {
-  background-color: var(--color-bg-alt);
-  transition: .8s ease-in-out;
-}
-
-.charismatic-effect { display: inline-block; }
-.charismatic-effect span:after { display: none; }
-.charismatic-effect .char-effect { display: inline-block; }
-
 /* ---------- Moving image columns ---------- */
 .scroll-card-moving {
   position: relative;
@@ -112,6 +79,40 @@
   will-change: opacity;
 }
 
+/* Use the hero palette for the gallery and the final zoomed frame at night. */
+[data-studio-theme=dark] .scroll-card-moving {
+  background:
+    radial-gradient(ellipse 62% 60% at 82% 42%, #6624d44a, transparent),
+    radial-gradient(ellipse 56% 62% at 17% 76%, #50189a38, transparent),
+    var(--studio-paper);
+}
+[data-studio-theme=dark] .img-dark-overlay {
+  background:
+    radial-gradient(ellipse 55% 46% at 65% 48%, #6021c742, transparent),
+    var(--studio-paper);
+}
+
+/* Gallery and zoomed statements share the hero typography in both themes. */
+.combind-scroll-animation .tl-section-headline-one {
+  mix-blend-mode: normal;
+  color: inherit;
+  font-family: var(--studio-font);
+  font-size: var(--gallery-size, min(7.95vw, 12.8vh, 148px)) !important;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+  word-spacing: .095em;
+}
+
+.img-scroll-middle-text h2 span,
+.combind-scroll-animation .reveal-wrapper-one .word:last-child,
+.combind-scroll-animation .reveal-wrapper-three .word:first-child {
+  color: var(--gallery-accent, var(--studio-accent));
+  font: italic 400 1.17em/.8 "Studio Serif", Georgia, serif;
+  letter-spacing: -.035em;
+  -webkit-text-stroke: .009em;
+}
+
 /* "Average is expensive" */
 .img-scroll-middle-text {
   position: absolute;
@@ -120,23 +121,42 @@
   transform: translate(-50%, -50%);
   width: 100%;
   text-align: center;
+  color: var(--studio-ink);
   z-index: 100;
   pointer-events: none;
 }
 
+/* Fade the photos locally where they pass behind the type. */
+.img-scroll-middle-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12vh -12vw;
+  background: radial-gradient(ellipse closest-side,
+    color-mix(in srgb, var(--studio-paper) 90%, transparent),
+    color-mix(in srgb, var(--studio-paper) 72%, transparent) 48%, transparent);
+}
+
 .img-scroll-middle-text .tl-section-headline-one {
-  font-family: var(--font-accent) !important;
-  opacity: 1;
+  text-shadow: 0 3px 20px color-mix(in srgb, var(--studio-paper) 65%, transparent);
   transform: translateY(20px);
   will-change: opacity, transform;
-  text-align: center;
-  width: 100%;
 }
 
 .img-scroll-middle-text .tl-banner-description {
+  max-width: 25em;
+  margin: clamp(16px, 1.65vw, 32px) auto 0;
+  font: 480 clamp(16px, 1.7vw, 28px)/1.48 var(--studio-font);
+  letter-spacing: -.012em;
+  word-spacing: .07em;
+  color: var(--studio-muted);
+  text-shadow: 0 1px 6px var(--studio-paper), 0 2px 14px var(--studio-paper);
+  text-wrap: balance;
   transform: translateY(20px);
   will-change: opacity, transform;
 }
+
+[data-studio-theme=dark] .img-scroll-middle-text .tl-banner-description { color: #e6dff5; }
 
 .img-scroll-middle-text .tl-banner-description .char {
   opacity: 0;
@@ -161,11 +181,13 @@
   width: 100%;
   height: 100%;
   padding: 0 20px;
+  /* The zoomed photo fades to a dark frame even in light mode. */
+  --gallery-accent: #bc87ff;
+  color: #fcfbff;
+  text-shadow: 0 3px 22px #09081099;
   z-index: 10002;
   pointer-events: none;
 }
-
-.tl-reveal-text-animation * { color: var(--color-white) !important; }
 
 .reveal-wrapper-one,
 .reveal-wrapper-two,
@@ -184,35 +206,25 @@
   pointer-events: none;
 }
 
-.reveal-wrapper-one h2,
-.reveal-wrapper-two h2,
-.reveal-wrapper-three h2 {
-  color: var(--color-white) !important;
-  opacity: 1;
-  transform: none;
+.combind-scroll-animation .reveal-wrapper-one h2 {
+  --gallery-size: min(6.85vw, 14vh, 126px);
+  text-wrap: balance;
 }
 
-.reveal-wrapper-one .tl-section-headline-one {
-  text-align: center;
-  font-family: var(--font-body) !important;
-}
-
-.reveal-wrapper-two h2 {
-  font-size: 3.125rem;
-  line-height: 1.2;
-  max-width: 63rem;
+.combind-scroll-animation .reveal-wrapper-two h2 {
+  max-width: min(83vw, 24em);
   margin: 0 auto;
-  text-align: left;
-  font-weight: 400;
+  font: 540 clamp(23px, min(3.6vw, 7vh), 68px)/1.26 var(--studio-font);
+  letter-spacing: -.028em;
+  word-spacing: .065em;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.reveal-wrapper-three .tl-section-headline-one span.word:first-child span {
-  font-family: var(--font-accent) !important;
-  font-style: normal !important;
+.combind-scroll-animation .reveal-wrapper-three .tl-section-headline-one {
+  --gallery-size: min(6.8vw, 13vh, 128px);
+  line-height: 1.22;
 }
-
-.reveal-wrapper-three h2:nth-child(2) { margin-left: 15rem; }
-.reveal-wrapper-three h2:nth-child(3) { margin-left: 2rem; }
 
 .tl-reveal-text-animation .char {
   opacity: 0;
@@ -252,28 +264,17 @@
   will-change: transform, opacity;
 }
 
-@media (max-width: 1420px) {
-  .reveal-wrapper-three .tl-section-headline-one { font-size: 5.2rem; }
-}
-
 @media (max-width: 768px) {
-  .reveal-wrapper-two h2 { font-size: 1.5rem; }
-
-  .reveal-wrapper-three h2:nth-child(2),
-  .reveal-wrapper-three h2:nth-child(3) {
-    margin-left: 0;
-    margin-top: 22px;
-  }
-
   .img-scroll-middle-text .tl-banner-description { padding: 0 20px; }
 }
 
 @media (max-width: 600px) {
-  .img-scroll-middle-text .tl-section-headline-one {
-    font-size: 10vw;
-    text-align: center;
+  .img-scroll-middle-text h2 { --gallery-size: min(14vw, 15vh); }
+  .img-scroll-middle-text h2 span { display: block; }
+  .img-scroll-middle-text .tl-banner-description { max-width: 23em; }
+  .combind-scroll-animation .reveal-wrapper-one h2 { --gallery-size: 11vw; }
+  .combind-scroll-animation .reveal-wrapper-three .tl-section-headline-one {
+    --gallery-size: 7.6vw;
+    line-height: 1.55;
   }
-
-  .reveal-wrapper-one .tl-section-headline-one { text-align: center; }
-  .reveal-wrapper-three .tl-section-headline-one { text-align: left; }
 }

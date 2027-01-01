@@ -34,3 +34,21 @@
   .reveal-wrapper-three h2{margin-left:0!important}
 }
 @media (max-width:430px){.reveal-wrapper-two h2{font-size:2rem}.tl-how-we-work .reveal-wrapper-three .tl-section-headline-one{text-align:left}}
+
+/* Light mode support for HOW WE WORK (keeps particle animations untouched) */
+:root[data-studio-theme="light"] .tl-how-we-work {
+  background: #f6f2fd;
+  color: #161024;
+  transition: background-color .42s, color .42s;
+}
+:root[data-studio-theme="light"] .tl-how-we-work .tl-header-label {
+  color: #5617bf;
+}
+:root[data-studio-theme="light"] .tl-how-we-work .particle-title,
+:root[data-studio-theme="light"] .tl-how-we-work .reveal-wrapper-two h2,
+:root[data-studio-theme="light"] .tl-how-we-work .reveal-wrapper-three h2 {
+  color: #161024 !important;
+}
+:root[data-studio-theme="light"] .tl-how-we-work #canvas-container {
+  filter: invert(1) hue-rotate(180deg);
+}
