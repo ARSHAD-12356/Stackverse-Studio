@@ -56,19 +56,23 @@ export function initRibbon(canvas) {
   }));
 
   function drawAtmosphere() {
+    const mobile = w < 768;
+    const baseSpan = mobile ? w : Math.max(w, h);
+    const tint = mobile ? 0.52 : 1;
+
     // Primary volumetric aurora bloom behind the 3D showcase
     const g1 = ctx.createRadialGradient(
-      w * (0.72 + mx * 0.05), h * (0.46 + my * 0.04), 24,
-      w * 0.72, h * 0.46, Math.max(w, h) * 0.58,
+      w * (mobile ? 0.5 : 0.72 + mx * 0.05), h * (mobile ? 0.66 : 0.46 + my * 0.04), 24,
+      w * (mobile ? 0.5 : 0.72), h * (mobile ? 0.66 : 0.46), baseSpan * (mobile ? 0.92 : 0.58),
     );
     if (isDark) {
-      g1.addColorStop(0, 'rgba(130, 44, 255, 0.36)');
-      g1.addColorStop(0.45, 'rgba(58, 18, 148, 0.18)');
+      g1.addColorStop(0, rgba([130, 44, 255], 0.36 * tint));
+      g1.addColorStop(0.45, rgba([58, 18, 148], 0.18 * tint));
       g1.addColorStop(1, 'rgba(7, 4, 17, 0)');
     } else {
-      g1.addColorStop(0, 'rgba(140, 72, 255, 0.36)');
-      g1.addColorStop(0.42, 'rgba(182, 128, 255, 0.22)');
-      g1.addColorStop(0.74, 'rgba(214, 190, 255, 0.10)');
+      g1.addColorStop(0, rgba([140, 72, 255], 0.36 * tint));
+      g1.addColorStop(0.42, rgba([182, 128, 255], 0.22 * tint));
+      g1.addColorStop(0.74, rgba([214, 190, 255], 0.10 * tint));
       g1.addColorStop(1, 'rgba(247, 243, 255, 0)');
     }
     ctx.fillStyle = g1;
@@ -77,14 +81,14 @@ export function initRibbon(canvas) {
     // Orchid/rose warm accent bloom mid-right for luxury studio depth
     const g3 = ctx.createRadialGradient(
       w * (0.88 - mx * 0.03), h * 0.22, 10,
-      w * 0.88, h * 0.22, Math.max(w, h) * 0.38,
+      w * 0.88, h * 0.22, baseSpan * (mobile ? 0.68 : 0.38),
     );
     if (isDark) {
-      g3.addColorStop(0, 'rgba(212, 92, 255, 0.2)');
+      g3.addColorStop(0, rgba([212, 92, 255], 0.2 * tint));
       g3.addColorStop(1, 'rgba(7, 4, 17, 0)');
     } else {
-      g3.addColorStop(0, 'rgba(232, 126, 255, 0.24)');
-      g3.addColorStop(0.6, 'rgba(245, 198, 255, 0.1)');
+      g3.addColorStop(0, rgba([232, 126, 255], 0.24 * tint));
+      g3.addColorStop(0.6, rgba([245, 198, 255], 0.1 * tint));
       g3.addColorStop(1, 'rgba(247, 243, 255, 0)');
     }
     ctx.fillStyle = g3;
@@ -93,14 +97,14 @@ export function initRibbon(canvas) {
     // Soft cool sky-indigo bloom top-left
     const g2 = ctx.createRadialGradient(
       w * 0.12, h * 0.20, 10,
-      w * 0.12, h * 0.20, Math.max(w, h) * 0.44,
+      w * 0.12, h * 0.20, baseSpan * (mobile ? 0.72 : 0.44),
     );
     if (isDark) {
-      g2.addColorStop(0, 'rgba(64, 96, 255, 0.18)');
+      g2.addColorStop(0, rgba([64, 96, 255], 0.18 * tint));
       g2.addColorStop(1, 'rgba(7, 4, 17, 0)');
     } else {
-      g2.addColorStop(0, 'rgba(98, 138, 255, 0.22)');
-      g2.addColorStop(0.55, 'rgba(176, 198, 255, 0.1)');
+      g2.addColorStop(0, rgba([98, 138, 255], 0.22 * tint));
+      g2.addColorStop(0.55, rgba([176, 198, 255], 0.1 * tint));
       g2.addColorStop(1, 'rgba(247, 243, 255, 0)');
     }
     ctx.fillStyle = g2;
@@ -137,19 +141,20 @@ export function initRibbon(canvas) {
   }
 
   function drawDepthGrid(time, scroll) {
-    const horizonY = h * (0.50 + my * 0.025) - scroll * h * 0.08;
-    const vanishX = w * (0.56 + mx * 0.07);
-    const cols = 16;
-    const rows = 11;
+    const mobile = w < 768;
+    const horizonY = h * ((mobile ? 0.56 : 0.50) + my * 0.025) - scroll * h * 0.08;
+    const vanishX = w * ((mobile ? 0.5 : 0.56) + mx * 0.07);
+    const cols = mobile ? 8 : 16;
+    const rows = mobile ? 7 : 11;
     const lineColor = isDark ? [184, 134, 255] : [107, 13, 248];
-    const baseAlpha = isDark ? 0.17 : 0.22;
+    const baseAlpha = mobile ? (isDark ? 0.11 : 0.11) : (isDark ? 0.17 : 0.22);
 
     // Subtle soft floor tint below horizon in light mode for crisp 3D plane separation
     if (!isDark) {
       const floor = ctx.createLinearGradient(0, horizonY, 0, h);
-      floor.addColorStop(0, 'rgba(130, 72, 245, 0.07)');
-      floor.addColorStop(0.55, 'rgba(130, 72, 245, 0.02)');
-      floor.addColorStop(1, 'rgba(130, 72, 245, 0.09)');
+      floor.addColorStop(0, rgba([130, 72, 245], mobile ? 0.03 : 0.07));
+      floor.addColorStop(0.55, rgba([130, 72, 245], mobile ? 0.01 : 0.02));
+      floor.addColorStop(1, rgba([130, 72, 245], mobile ? 0.04 : 0.09));
       ctx.fillStyle = floor;
       ctx.fillRect(0, horizonY, w, h - horizonY);
     }
@@ -199,12 +204,15 @@ export function initRibbon(canvas) {
   }
 
   function drawPrisms(time, scroll) {
+    const mobile = w < 768;
     const edgeColor = isDark ? [204, 162, 255] : [107, 13, 248];
     const fillColor = isDark ? [146, 86, 255] : [152, 92, 255];
-    const scaleFactor = Math.min(1.15, Math.max(0.65, w / 1400));
+    const scaleFactor = Math.min(1.15, Math.max(mobile ? 0.56 : 0.65, w / 1400));
+    const prismFade = mobile ? 0.65 : 1;
 
     ctx.save();
     for (let i = 0; i < prisms.length; i += 1) {
+      if (mobile && (i === 1 || i === 4)) continue;
       const p = prisms[i];
       const rx = p.rx + time * p.speed + my * 0.25;
       const ry = p.ry + time * p.speed * 1.3 + mx * 0.35;
@@ -224,7 +232,7 @@ export function initRibbon(canvas) {
         return [cx + x1 * sz * persp, cy + y2 * sz * persp, z2];
       });
 
-      const depthAlpha = 1 - p.z * 0.42;
+      const depthAlpha = (1 - p.z * 0.42) * prismFade;
 
       // Soft translucent tinted glass faces for real 3D solid volume
       const faceOrder = CUBE_FACES
@@ -262,14 +270,17 @@ export function initRibbon(canvas) {
   }
 
   function drawMotes(time, scroll) {
+    const mobile = w < 768;
     const color = isDark ? [216, 182, 255] : [118, 42, 252];
     ctx.save();
-    for (const m of motes) {
+    for (let i = 0; i < motes.length; i += 1) {
+      if (mobile && i % 2 === 1) continue;
+      const m = motes[i];
       const px = ((m.x + Math.sin(time * 0.00024 * m.speed + m.phase) * 0.025 + mx * (1 - m.z) * 0.04) + 1) % 1 * w;
       const py = ((m.y + Math.cos(time * 0.00028 * m.speed + m.phase) * 0.03 + my * (1 - m.z) * 0.03 - scroll * (1 - m.z) * 0.25) + 1) % 1 * h;
       const pulse = 0.45 + 0.55 * Math.sin(time * 0.0014 + m.phase);
       const radius = m.r * (1.25 - m.z * 0.45);
-      const alpha = (isDark ? 0.5 : 0.44) * (1 - m.z * 0.5) * pulse;
+      const alpha = (isDark ? 0.5 : 0.44) * (mobile ? 0.62 : 1) * (1 - m.z * 0.5) * pulse;
 
       // Soft outer bokeh halo
       ctx.fillStyle = rgba(color, alpha * 0.26);

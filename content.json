@@ -86,8 +86,28 @@
     "headlineAccent": "small.",
     "headlineAlternates": [
       {
-        "headline": ["We turn bold", "ideas into a", "brand that"],
-        "headlineAccent": "leads."
+        "kind": "apps",
+        "headline": ["iOS & Android", "apps built to", "feel truly"],
+        "headlineAccent": "native.",
+        "description": "We design and engineer fast, intuitive mobile apps for iOS and Android."
+      },
+      {
+        "kind": "campaign",
+        "headline": ["Meta & Google", "ads that turn", "clicks into"],
+        "headlineAccent": "sales.",
+        "description": "Google Ads, Meta Ads and SEO campaigns built to drive measurable growth."
+      },
+      {
+        "kind": "systems",
+        "headline": ["Automate the", "busywork and", "scale with"],
+        "headlineAccent": "ease.",
+        "description": "We connect your CRM, sheets and apps so daily tasks run on autopilot."
+      },
+      {
+        "kind": "analytics",
+        "headline": ["Turn raw data", "into insights", "that drive"],
+        "headlineAccent": "growth.",
+        "description": "SQL, Python and interactive Power BI dashboards built for smarter moves."
       }
     ],
     "description": "We bridge the distance between how good you are and how you look online.",

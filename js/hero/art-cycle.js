@@ -136,6 +136,10 @@ export function createArtController(hero) {
     if (SEQUENCE[index] !== 'studio') showcase?.resume();
   }
 
+  function getNextKind() {
+    return SEQUENCE[(index + 1) % SEQUENCE.length];
+  }
+
   function isReady() {
     return preparedNext;
   }
@@ -152,5 +156,5 @@ export function createArtController(hero) {
     delete hero.dataset.artKind;
   }
 
-  return { prepareNext, exit, enterNext, pause, resume, isReady, dispose };
+  return { prepareNext, exit, enterNext, pause, resume, isReady, getNextKind, dispose };
 }

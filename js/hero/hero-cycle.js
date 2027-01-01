@@ -69,9 +69,10 @@ export function startHeroCycle(hero, heroContent) {
     await wait(PAUSE_BETWEEN_MS);
     if (disposed) return;
 
-    // Phase 2 — BOTH enter together on the exact same frame.
+    // Phase 2 — BOTH enter together on the exact same frame with matching service kind.
+    const nextKind = art?.getNextKind?.();
     const enters = [];
-    if (headline) enters.push(headline.enterNext());
+    if (headline) enters.push(headline.enterNext(nextKind));
     if (art) enters.push(art.enterNext());
     await Promise.allSettled(enters);
     if (disposed) return;

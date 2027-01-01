@@ -1,6 +1,7 @@
-// Controller for the homepage hero headline reverse-exit / forward-enter transitions.
-// Has NO internal timer — driven directly by hero-cycle.js so it stays frame-locked
-// with the right-side 3D component transition.
+// Controller for the homepage hero headline + subtitle transitions.
+// Has NO internal timer — driven directly by hero-cycle.js with exact service
+// kind matching so every headline/subtitle matches the active right-side 3D art:
+//   studio -> apps -> campaign -> systems -> analytics -> studio ...
 import { gsap } from 'gsap';
 
 const EXIT_WORD_MS = 420;
@@ -25,6 +26,7 @@ const WORD_HIDDEN = {
   transform: 'perspective(680px) translateY(118%) rotate(3deg) rotateX(-34deg)',
 };
 const SETTLED = { opacity: 1, transform: 'none' };
+const DESC_HIDDEN = { opacity: 0, transform: 'translate3d(0, 12px, 0)' };
 const ACCENT_HIDDEN = {
   opacity: 0,
   transform: 'translate3d(-16px, 20px, 0) scale(.84)',
@@ -66,13 +68,22 @@ function fillLines(lineEls, { headline, headlineAccent }) {
 export function createHeadlineController(hero, heroContent) {
   if (!hero || !heroContent?.headlineAlternates?.length) return null;
   const title = hero.querySelector('#hero-title');
+  const desc = hero.querySelector('.hero-copy > p');
   if (!title) return null;
   const lineEls = [...title.querySelectorAll('.hero-line')];
   if (!lineEls.length) return null;
 
   const variants = [
-    { headline: heroContent.headline, headlineAccent: heroContent.headlineAccent },
-    ...heroContent.headlineAlternates,
+    {
+      kind: 'studio',
+      headline: heroContent.headline,
+      headlineAccent: heroContent.headlineAccent,
+      description: heroContent.description,
+    },
+    ...heroContent.headlineAlternates.map((alt) => ({
+      ...alt,
+      description: alt.description || heroContent.description,
+    })),
   ];
   if (variants.some((v) => v.headline.length !== lineEls.length)) return null;
 
@@ -88,8 +99,8 @@ export function createHeadlineController(hero, heroContent) {
 
   async function exit() {
     if (disposed) return;
-    const lockedHeight = title.getBoundingClientRect().height;
-    title.style.minHeight = `${lockedHeight}px`;
+    title.style.minHeight = `${title.getBoundingClientRect().height}px`;
+    if (desc) desc.style.minHeight = `${desc.getBoundingClientRect().height}px`;
     hero.classList.add('is-cycling');
 
     const wordsOut = [...title.querySelectorAll('.hero-word')];
@@ -119,15 +130,28 @@ export function createHeadlineController(hero, heroContent) {
       exitPromises.push(anim.finished);
     });
 
+    if (desc) {
+      const descAnim = track(desc.animate([SETTLED, DESC_HIDDEN], {
+        duration: 420,
+        delay: 60,
+        easing: EASE_EXIT,
+        fill: 'forwards',
+      }));
+      exitPromises.push(descAnim.finished);
+    }
+
     await Promise.allSettled(exitPromises);
   }
 
-  async function enterNext() {
+  async function enterNext(targetKind) {
     if (disposed) return;
-    const nextIndex = (index + 1) % variants.length;
+    const matched = targetKind ? variants.findIndex((v) => v.kind === targetKind) : -1;
+    const nextIndex = matched >= 0 ? matched : (index + 1) % variants.length;
+    const nextVariant = variants[nextIndex];
 
-    fillLines(lineEls, variants[nextIndex]);
-    title.setAttribute('aria-label', fullText(variants[nextIndex]));
+    fillLines(lineEls, nextVariant);
+    title.setAttribute('aria-label', fullText(nextVariant));
+    if (desc && nextVariant.description) desc.textContent = nextVariant.description;
 
     const wordsIn = [...title.querySelectorAll('.hero-word')];
     const accentIn = title.querySelector('.hero-line em');
@@ -154,6 +178,16 @@ export function createHeadlineController(hero, heroContent) {
       enterPromises.push(anim.finished);
     }
 
+    if (desc) {
+      const descAnim = track(desc.animate([DESC_HIDDEN, SETTLED], {
+        duration: 720,
+        delay: 240,
+        easing: EASE_ENTER,
+        fill: 'both',
+      }));
+      enterPromises.push(descAnim.finished);
+    }
+
     await Promise.allSettled(enterPromises);
     if (disposed) return;
 
@@ -161,6 +195,7 @@ export function createHeadlineController(hero, heroContent) {
     activeAnimations.clear();
     hero.classList.remove('is-cycling');
     title.style.minHeight = '';
+    if (desc) desc.style.minHeight = '';
     index = nextIndex;
   }
 
@@ -170,6 +205,7 @@ export function createHeadlineController(hero, heroContent) {
     activeAnimations.clear();
     hero.classList.remove('is-cycling');
     title.style.minHeight = '';
+    if (desc) desc.style.minHeight = '';
   }
 
   return { exit, enterNext, dispose };
