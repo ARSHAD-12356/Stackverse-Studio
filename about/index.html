@@ -69,12 +69,12 @@
           <!-- White ground below the street's bottom edge: follows the street exactly, only ever seen during the exit ramp -->
           <div class="about-hero-layer about-hero-layer--ground" aria-hidden="true"></div>
           <div class="about-hero-layer about-hero-layer--street" data-layer="street">
-            <img src="/assets/images/new-about/street-2x.webp" srcset="/assets/images/new-about/street-1x.webp 1523w, /assets/images/new-about/street-2x.webp 3046w" sizes="1523px" alt="" fetchpriority="high">
+            <img src="/assets/images/new-about/street-1x.webp" srcset="/assets/images/new-about/street-1x.webp 1523w, /assets/images/new-about/street-2x.webp 3046w" sizes="(max-width: 767px) 100vw, 1523px" alt="" fetchpriority="high">
             <div class="shade"></div>
           </div>
           <p class="about-hero-layer about-hero-layer--est about-hero-text" data-layer="est">Est. 2027</p>
           <div class="about-hero-layer about-hero-layer--buildings" data-layer="buildings">
-            <img src="/assets/images/new-about/buildings-2x.webp" srcset="/assets/images/new-about/buildings-1x.webp 1523w, /assets/images/new-about/buildings-2x.webp 3046w" sizes="1523px" alt="" fetchpriority="high">
+            <img src="/assets/images/new-about/buildings-1x.webp" srcset="/assets/images/new-about/buildings-1x.webp 1523w, /assets/images/new-about/buildings-2x.webp 3046w" sizes="(max-width: 767px) 100vw, 1523px" alt="" fetchpriority="high">
           </div>
           <div class="about-hero-layer about-hero-layer--cloud-right" data-layer="cloud-right">
             <img src="/assets/images/new-about/cloud-white-b.webp" alt="" decoding="async">
@@ -83,7 +83,7 @@
             <img class="flip-y" src="/assets/images/new-about/cloud-white-b.webp" alt="" decoding="async">
           </div>
           <div class="about-hero-layer about-hero-layer--bridge" data-layer="bridge">
-            <img src="/assets/images/new-about/bridge-2x.webp" srcset="/assets/images/new-about/bridge-1x.webp 1519w, /assets/images/new-about/bridge-2x.webp 3038w" sizes="1519px" alt="" fetchpriority="high">
+            <img src="/assets/images/new-about/bridge-1x.webp" srcset="/assets/images/new-about/bridge-1x.webp 1519w, /assets/images/new-about/bridge-2x.webp 3038w" sizes="(max-width: 767px) 100vw, 1519px" alt="" fetchpriority="high">
             <!-- Bridge light streaks: autonomous, randomized traffic powered by new-about.js -->
             <div class="about-hero__trails" data-trails="" aria-hidden="true"></div>
           </div>
@@ -404,8 +404,6 @@
   </main>
   <div id="page-footer" style="display: contents"></div>
 
-  <!-- Three.js r128 (loaded per the reference; deferred, runs before the modules below) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <!-- Shared header + footer + Lenis -->
   <script type="module" src="/js/page.js"></script>
   <!-- jQuery, imagesLoaded, GSAP + SplitText + ScrollTrigger, Splitting as globals -->
@@ -417,6 +415,11 @@
 (function () {
         function startIntro() {
           if (typeof gsap === 'undefined' || !window.__aboutHero) return;
+          // On phones or reduced motion, skip the scroll-blocking intro fade so the hero is instant.
+          if (window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
+            window.__aboutHero.introEnd();
+            return;
+          }
           window.__aboutHero.introBegin();
           gsap.from('.about-hero-layer--clouds-back', { y: "+=25", opacity: 0, duration: .7, ease: "power2.out", delay: 0.2 });
           gsap.from('.about-hero-layer--skyline',     { y: "+=40", opacity: 0, duration: .8, ease: "power2.out", delay: 0.3 });

@@ -34,7 +34,11 @@ export function initFounder() {
     calm: '(prefers-reduced-motion: reduce)',
   }, (ctx) => {
     const { wide, calm } = ctx.conditions;
-    if (calm) return;
+    if (calm) {
+      gsap.set('.founder-title, .founder-card--lead', { autoAlpha: 1 });
+      gsap.set(info, { autoAlpha: 1, y: 0, '--line': 1 });
+      return;
+    }
 
     // Card slots: a row of four on wide screens, two by two on small ones.
     const slot = wide
@@ -57,6 +61,7 @@ export function initFounder() {
         start: 'top top',
         end: () => '+=' + H() * (wide ? 3.4 : 2.4),
         pin: true,
+        anticipatePin: 1,
         scrub: 0.6,
         invalidateOnRefresh: true,
       },

@@ -23,7 +23,6 @@
   color: var(--color-black);
   font-size: clamp(2.9rem, 6.2vw, 7.4rem);
   letter-spacing: -.03em;
-  visibility: hidden;
 }
 .founder-title h2 { font-size: inherit; }
 .founder-title em { color: var(--color-primary); padding-right: .16em; margin-right: -.12em; }
@@ -115,4 +114,15 @@
   .founder-credits { margin-top: 24px; }
   .founder-credits div { padding: 13px 0 11px; }
   .founder-links { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-title { visibility: visible; position: relative; inset: auto; padding: calc(var(--studio-height) + 24px) 20px 16px; color: var(--color-white); }
+  .founder-reveal { display: none; }
+  .founder-stage { height: auto; padding-bottom: 24px; }
+  .founder-dark { clip-path: none; }
+  .founder-card { visibility: visible; }
+  .founder-card:not(.founder-card--lead) { display: none; }
+  .founder-card--lead { position: relative; left: auto; top: auto; bottom: auto; margin: 0 auto; }
+  .founder-snap { display: none; }
 }

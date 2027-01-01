@@ -17,7 +17,8 @@ Object.assign(window, { jQuery, $: jQuery, imagesLoaded, Splitting, gsap, Scroll
 // body.no-scroll holds the page still during the hero intro. The reference notes say the
 // script removes it after the intro, but new-about.js has no such line, and our shared
 // base.css makes .no-scroll a hard lock, so release it here when the intro finishes.
-stopScroll();
+// On mobile phones or reduced motion, never lock scrolling behind the hero intro.
+const isMobileOrCalm = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
 let released = false;
 function release() {
   if (released) return;
@@ -26,10 +27,15 @@ function release() {
   startScroll();
   ScrollTrigger.refresh();
 }
-window.addEventListener('about-hero:ready', () => {
-  const done = window.__aboutHero && window.__aboutHero.introDonePromise;
-  if (done) done.then(release);
-  else release();
-}, { once: true });
-// Safety net: never leave the page locked (same 4s cap new-about.js uses for the sections).
-setTimeout(release, 6000);
+if (isMobileOrCalm) {
+  release();
+} else {
+  stopScroll();
+  window.addEventListener('about-hero:ready', () => {
+    const done = window.__aboutHero && window.__aboutHero.introDonePromise;
+    if (done) done.then(release);
+    else release();
+  }, { once: true });
+  // Safety net: never leave the page locked if intro stalls.
+  setTimeout(release, 2800);
+}

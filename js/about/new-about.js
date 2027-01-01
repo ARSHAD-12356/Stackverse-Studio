@@ -334,15 +334,25 @@
         gsap.set(L.city, { y: -F.city * V, scale: kW });
 
         const d = seg(p, G.estP0, G.estP1);
-        const haze = smooth(seg(d, 0.00, 0.70));
-        gsap.set(L.est, {
-          scale: 1 / kW,
-          y: V / kW,
-          opacity: 1 - smooth(seg(d, 0.25, 1)),
-          color: estColor(smooth(seg(d, 0, 0.8))),
-          filter: haze > 0.001 ? `blur(${(8 * haze).toFixed(2)}px)` : 'none',
-        });
-        L.est.style.setProperty('--est-mask', `${(200 * smooth(seg(d, 0.1, 1))).toFixed(1)}%`);
+        if (smallQuery.matches) {
+          gsap.set(L.est, {
+            scale: 1 / kW,
+            y: V / kW,
+            opacity: 1 - smooth(seg(d, 0.15, 0.95)),
+            color: estColor(smooth(seg(d, 0, 0.8))),
+            filter: 'none',
+          });
+        } else {
+          const haze = smooth(seg(d, 0.00, 0.70));
+          gsap.set(L.est, {
+            scale: 1 / kW,
+            y: V / kW,
+            opacity: 1 - smooth(seg(d, 0.25, 1)),
+            color: estColor(smooth(seg(d, 0, 0.8))),
+            filter: haze > 0.001 ? `blur(${(8 * haze).toFixed(2)}px)` : 'none',
+          });
+          L.est.style.setProperty('--est-mask', `${(200 * smooth(seg(d, 0.1, 1))).toFixed(1)}%`);
+        }
 
         gsap.set(L.cloudRight, { x: FG_CLOUD.xRight * dV, y: -FG_CLOUD.y * dV });
         gsap.set(L.cloudLeft,  { x: FG_CLOUD.xLeft  * dV, y: -FG_CLOUD.y * dV });
@@ -398,18 +408,24 @@
           });
         }));
         const revealHero = () => {
-
+          document.body.classList.remove('no-scroll');
           window.dispatchEvent(new Event('about-hero:ready'));
           world.classList.add('is-ready');
         };
-        Promise.race([imagesReady, new Promise((r) => setTimeout(r, 1000))]).then(revealHero);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          designFrame();
+          revealHero();
+          introEnd();
+          return;
+        }
+        Promise.race([imagesReady, new Promise((r) => setTimeout(r, 800))]).then(revealHero);
 
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: hero,
             start: 'top top',
-            end: () => `+=${Math.round(window.innerHeight * scrollLength())}`,
+            end: () => `+=${Math.round((hero.clientHeight || window.innerHeight) * scrollLength())}`,
             pin: true,
             anticipatePin: 1,
             scrub: 0.35,
@@ -456,7 +472,8 @@
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
     const grid = document.querySelector('.tl-stagger-grid');
-    if (!grid) return;
+    if (!grid || grid.dataset.gridInit) return;
+    grid.dataset.gridInit = '1';
 
     const gridImages = grid.querySelectorAll('.tl-stagger-grid-imgwrap, .grid__item-imgwrap');
     const marqueeInner = document.querySelector('.tl-stagger-mark > .tl-stagger-mark-inner, .mark > .mark__inner');
@@ -561,9 +578,10 @@
       });
 
       const tick = () => {
-        const y = window.pageYOffset;
+        const y = window.scrollY || window.pageYOffset || 0;
         for (let i = 0; i < items.length; i++) {
           const it = items[i];
+          if (!it.st || it.st.end <= it.st.start) continue;
           const u = clamp01((y - it.st.start) / (it.st.end - it.st.start));
           if (u === it.last) continue;
           it.last = u;
@@ -606,6 +624,8 @@
   function initSelectiveScrollAnimation() {
 
     const section = document.querySelector('.selective-scroll-animation');
+    if (!section || section.dataset.selInit) return;
+    section.dataset.selInit = '1';
     const tabs = document.querySelectorAll('.pin-tab');
     const descriptions = document.querySelectorAll('.selective-des-item');
 
@@ -737,27 +757,74 @@
 
 
   function bootHero() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      if (bootHero._tries < 20) {
+        bootHero._tries = (bootHero._tries || 0) + 1;
+        setTimeout(bootHero, 80);
+      } else {
+        document.body.classList.remove('no-scroll');
+        document.querySelector('.about-hero__world')?.classList.add('is-ready');
+      }
+      return;
+    }
     try {
       initHeroScrollAnimation();
     } catch (e) {
+      document.body.classList.remove('no-scroll');
+      document.querySelector('.about-hero__world')?.classList.add('is-ready');
       console.warn('[bootHero] initHeroScrollAnimation failed:', e);
     }
   }
+  bootHero._tries = 0;
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootHero);
   } else {
     bootHero();
   }
 
-  function initSectionsAfterIntro() {
-    const done = (window.__aboutHero && window.__aboutHero.introDonePromise) || Promise.resolve();
-    Promise.race([Promise.resolve(done), new Promise((r) => setTimeout(r, 4000))])
-      .then(initAllAboutAnimations);
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => { if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); }, 250);
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      document.body.classList.remove('no-scroll');
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+  });
+
+  function initSectionsImmediately() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof window.initFounder !== 'function') {
+      if (initSectionsImmediately._tries < 30) {
+        initSectionsImmediately._tries += 1;
+        setTimeout(initSectionsImmediately, 80);
+        return;
+      }
+    }
+    initAllAboutAnimations();
   }
-  if (document.readyState === 'complete') {
-    initSectionsAfterIntro();
+  initSectionsImmediately._tries = 0;
+
+  if (window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
+    // Never block mobile Chrome on slow window.load / image downloads.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSectionsImmediately);
+    } else {
+      initSectionsImmediately();
+    }
+    window.addEventListener('load', () => {
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }, { once: true });
   } else {
-    window.addEventListener('load', initSectionsAfterIntro);
+    function initSectionsAfterIntro() {
+      const done = (window.__aboutHero && window.__aboutHero.introDonePromise) || Promise.resolve();
+      Promise.race([Promise.resolve(done), new Promise((r) => setTimeout(r, 2500))])
+        .then(initAllAboutAnimations);
+    }
+    if (document.readyState === 'complete') {
+      initSectionsAfterIntro();
+    } else {
+      window.addEventListener('load', initSectionsAfterIntro);
+    }
   }
 
 })();
