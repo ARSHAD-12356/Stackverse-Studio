@@ -22,7 +22,12 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.3",
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/manrope": "^6.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
     "@fontsource/instrument-serif": "^6.0.0",
     "@react-three/fiber": "^9.8.2",
     "@studio-freight/lenis": "^1.0.42",
@@ -30,6 +35,7 @@
     "gsap": "^3.15.0",
     "imagesloaded": "^4.1.4",
     "jquery": "^3.7.1",
+    "lucide-react": "^1.98.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "simple-icons": "^16.42.0",

@@ -5,7 +5,20 @@ import { featureRoutes, features } from './site-features.js';
 import { heroMarkup } from './js/hero/markup.js';
 
 // Each route is <route>/index.html.
-const allRoutes = ['design-development', 'app-development', 'digital-marketing-services', 'automation-services', 'data-analytics', 'latest-work', 'about', 'contact'];
+const allRoutes = [
+  'design-development',
+  'app-development',
+  'digital-marketing-services',
+  'automation-services',
+  'data-analytics',
+  'latest-work',
+  'about',
+  'contact',
+  'real-estate-templates',
+  'demo/classic-professional',
+  'demo/luxury-estate',
+  'demo/modern-animated',
+];
 const isHidden = (route) => route in featureRoutes && !features[featureRoutes[route]];
 const routes = allRoutes.filter((r) => !isHidden(r));
 
@@ -101,6 +114,14 @@ const copyRuntimeFiles = () => {
 
 export default defineConfig({
   plugins: [innerPages(), copyRuntimeFiles()],
+  resolve: {
+    alias: {
+      '@': resolve('src/re-template'),
+      'next/image': resolve('src/re-template/shims/image.tsx'),
+      'next/link': resolve('src/re-template/shims/link.tsx'),
+      'next/navigation': resolve('src/re-template/shims/navigation.ts'),
+    },
+  },
   server: { port: 3000, strictPort: true, host: '127.0.0.1' },
   preview: { port: 4173, strictPort: true, host: '127.0.0.1' },
   build: {

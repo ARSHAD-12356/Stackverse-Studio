@@ -1,0 +1,19 @@
+@import "tailwindcss" source("../");
+:root { color-scheme: light; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:white; color:#0c1830; font-family:Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+body:has(dialog[open]) { overflow:hidden; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button, select { cursor:pointer; }
+button, a { touch-action:manipulation; }
+a { color:inherit; text-decoration:none; }
+button:disabled { cursor:default; }
+svg { flex-shrink:0; }
+:focus-visible { outline:3px solid #5285ff; outline-offset:4px; }
+dialog { margin:auto; max-height:90dvh; overscroll-behavior:contain; }
+dialog::backdrop { background:rgba(4,11,22,.75); backdrop-filter:blur(6px); }
+.skip { position:fixed; left:12px; top:-100px; padding:10px; background:white; color:black; z-index:100; }
+.skip:focus { top:15px; }
+@media (prefers-reduced-motion:reduce) {
+  *, *::after, *::before { animation-duration:0s!important; transition-duration:0s!important; scroll-behavior:auto!important; }
+}

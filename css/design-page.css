@@ -249,6 +249,25 @@
 
 .dd-hero-btn:is(:hover, :focus-visible) svg { transform: translate(2.5px, -2.5px); }
 
+.dd-hero-btn--ghost {
+  background: color-mix(in srgb, var(--dd-accent) 12%, transparent);
+  color: var(--dd-ink);
+  border: 1px solid color-mix(in srgb, var(--dd-accent) 42%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+
+.dd-hero-btn--ghost:is(:hover, :focus-visible) {
+  background: var(--dd-accent);
+  border-color: var(--dd-accent);
+  color: #120822;
+  box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--dd-accent) 55%, transparent);
+}
+
+:root[data-studio-theme="light"] .dd-hero-btn--ghost:is(:hover, :focus-visible) {
+  color: #ffffff;
+}
+
 .dd-hero-link {
   position: relative;
   display: inline-flex;
