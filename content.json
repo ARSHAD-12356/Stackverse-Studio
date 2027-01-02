@@ -26,7 +26,7 @@
             "feature": "digitalMarketing",
             "status": "Coming Soon"
           },
-          { "label": "Automation Services", "href": "/automation-services", "status": "Coming Soon" }
+          { "label": "AI Automation", "href": "/automation-services", "status": "Coming Soon" }
         ]
       },
       {
@@ -57,7 +57,7 @@
           "feature": "digitalMarketing",
           "status": "Coming Soon"
         },
-        { "label": "Automation Services", "href": "/automation-services", "status": "Coming Soon" },
+        { "label": "AI Automation", "href": "/automation-services", "status": "Coming Soon" },
         {
           "label": "Work",
           "href": "/latest-work"
@@ -101,7 +101,7 @@
         "kind": "systems",
         "headline": ["Automate the", "busywork and", "scale with"],
         "headlineAccent": "ease.",
-        "description": "We connect your CRM, sheets and apps so daily tasks run on autopilot."
+        "description": "AI-powered workflows connecting your CRM, sheets and apps on autopilot."
       },
       {
         "kind": "analytics",
@@ -284,11 +284,11 @@
         "items": ["Google & Meta Ads", "SEO, AEO & GEO", "Analytics & Tracking"]
       },
       {
-        "title": "Automation <br>Services",
+        "title": "AI <br>Automation",
         "href": "/automation-services",
         "status": "Coming Soon",
         "sculpture": 3,
-        "items": ["Workflow Automation", "API Integration", "CRM Automation"]
+        "items": ["AI Workflow Automation", "API Integration", "CRM Automation"]
       }
     ]
   },
@@ -434,7 +434,7 @@
           { "label": "Web Design & Development", "href": "/design-development" },
           { "label": "App Development", "href": "/app-development" },
           { "label": "Digital Marketing", "href": "/digital-marketing-services", "feature": "digitalMarketing" },
-          { "label": "Automation Services", "href": "/automation-services" },
+          { "label": "AI Automation", "href": "/automation-services" },
           { "label": "Data Analytics", "href": "/data-analytics" }
         ]
       },
